@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14213D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Gunners Tee"><title>Gunners Tee</title>
+<style>
+@font-face{font-family:Teko;font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+@font-face{font-family:Teko;font-weight:600;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
+:root{--chalk:#F4F5F0;--card:#FFF;--ink:#14213D;--ink2:#4B576C;--rule:#D3D8CF;--red:#C3202F;--green:#2B6A49;--greenbg:#E4EFE7;--redbg:#FBE9EA;--brass:#A07C24;--num:Teko,'Arial Narrow',sans-serif;--ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}html{background:#DDE0D9}
+body{font-family:var(--ui);color:var(--ink);font-size:16px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--chalk);padding-bottom:96px;position:relative}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5B8DEF;outline-offset:2px}
+input,select,textarea{font:inherit;color:inherit}
+.bar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid var(--rule);background:var(--card);position:sticky;top:0;z-index:5}
+.bar .back{display:flex;align-items:center;gap:4px;font-weight:500;height:48px;padding-right:12px}
+.saved{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--green);font-weight:500}
+.brand{display:flex;align-items:center;gap:10px}.brand b{font-family:var(--num);font-weight:600;font-size:27px;line-height:1;padding-top:4px}
+.who{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
+.who .h{font-family:var(--num);font-size:22px;line-height:1;background:var(--ink);color:#fff;border-radius:6px;padding:5px 7px 1px;min-width:34px;text-align:center}
+.hole{display:flex;gap:20px;padding:14px 20px 0;align-items:flex-start}
+.hole .n{font-family:var(--num);font-weight:600;font-size:150px;line-height:.72;letter-spacing:-.02em;padding-top:12px;min-width:78px;height:108px}
+.hole .w{font-size:15px;color:var(--ink2);margin-bottom:-2px}
+.facts{padding-top:4px}.facts .par{font-family:var(--num);font-weight:500;font-size:40px;line-height:1}.facts p{font-size:16px;color:var(--ink2);margin-top:2px}
+.shot{margin:8px 0 0;display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:500;color:var(--green)}.shot i{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:16px 20px 0}
+.key{height:64px;background:var(--card);border:1.5px solid var(--ink);border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.key b{font-family:var(--num);font-weight:500;font-size:40px;line-height:.9;padding-top:6px}.key span{font-size:12.5px;color:var(--ink2);line-height:1.1;height:14px}
+.key.on{background:var(--ink);color:#fff}.key.on span{color:#C9D0DC}.key.par{border-width:3px}.key:active{background:#E7EAF0}
+.pad2{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px 20px 0}
+.pad2 .key{height:52px;flex-direction:row;gap:9px;border-color:#8892A3}.pad2 .key b{font-size:30px}.pad2 .key span{height:auto;font-size:14px}
+.res{margin:14px 20px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--ink);display:flex;gap:14px;align-items:center;min-height:62px}
+.res p{font-size:15.5px;line-height:1.35}.res.bad{border-color:var(--red);background:var(--redbg)}
+.strip{margin:14px 20px 0;display:grid;grid-template-columns:repeat(9,1fr) 46px;border:1px solid var(--rule);background:var(--card)}
+.strip>*{height:52px;border-right:1px solid var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.strip small{font-size:11.5px;color:var(--ink2);line-height:1}.strip .cur{background:var(--ink);color:#fff}.strip .cur small{color:#C9D0DC}
+.strip>:last-child{border-right:0;background:var(--chalk)}.strip .dif{box-shadow:inset 0 -4px 0 var(--red)}
+.tot{margin:9px 20px 0;font-size:15.5px;color:var(--ink2)}.tot b{color:var(--ink)}
+.foot{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;padding:12px 20px 18px;display:flex;align-items:center;gap:10px;background:var(--chalk);border-top:1px solid var(--rule);z-index:6}
+.btn{min-height:52px;border-radius:9px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;text-align:center}
+.btn.pri{background:var(--ink);color:#fff}.btn.alt{border:1.5px solid var(--ink);background:var(--card)}.btn.go{background:var(--green);color:#fff}.btn.warn{border:1.5px solid var(--red);color:var(--red);background:var(--card)}
+.btn.grow{flex:1}.btn.wide{width:100%}.btn.sm{min-height:44px;font-size:15px;padding:0 14px}.btn[disabled]{opacity:.45}
+.mk{font-family:var(--num);font-weight:500;font-size:22px;line-height:1;width:23px;height:23px;display:inline-flex;align-items:center;justify-content:center;padding-top:3px;position:relative}
+.mk.bi,.mk.ea{color:var(--red)}.mk.bi::before,.mk.ea::before{content:"";position:absolute;inset:0;border:1.5px solid var(--red);border-radius:50%}.mk.ea::after{content:"";position:absolute;inset:-3px;border:1.5px solid var(--red);border-radius:50%}
+.mk.bo::before,.mk.db::before{content:"";position:absolute;inset:0;border:1.5px solid currentColor}.mk.db::after{content:"";position:absolute;inset:-3px;border:1.5px solid currentColor}
+.mk.big{font-size:44px;width:54px;height:54px;padding-top:7px;flex:none}.mk.big::before{border-width:2.2px}
+.pagehd{padding:16px 20px 8px}.pagehd h1{font-family:var(--num);font-weight:600;font-size:40px;line-height:1}.pagehd p{color:var(--ink2);font-size:15.5px;margin-top:2px}
+.sc{margin:8px 12px 0;background:var(--card);border:1px solid var(--ink)}
+.sc table{width:100%;border-collapse:collapse;table-layout:fixed}
+.sc th,.sc td{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:center;padding:0;height:30px;font-size:13px;font-weight:400}
+.sc th:first-child,.sc td:first-child{width:50px;text-align:left;padding-left:8px;color:var(--ink2);font-size:12.5px}
+.sc th:last-child,.sc td:last-child{border-right:0;width:44px;background:var(--chalk);font-weight:700}
+.sc tr:last-child td{border-bottom:0}
+.sc tr.hn th{background:var(--ink);color:#fff;font-family:var(--num);font-size:20px;font-weight:500;padding-top:3px;border-color:#33415E}
+.sc tr.hn th:first-child,.sc tr.hn th:last-child{color:#C9D0DC;font-family:var(--ui);font-size:12.5px;padding-top:0;background:var(--ink)}
+.sc tr.s td{height:42px}.sc tr.s td:last-child,.sc tr.p td{font-family:var(--num);font-size:22px;font-weight:500;padding-top:3px}
+.sc tr.p td:first-child,.sc tr.m td:first-child{font-family:var(--ui);font-size:12.5px;padding-top:0}
+.sc tr.m td{font-family:var(--num);font-size:19px;color:var(--ink2);padding-top:3px}.sc td.dif{background:var(--redbg);color:var(--red)}
+.sc.off{opacity:.4}.sc td[data-a]{cursor:pointer}
+.sum{margin:12px 12px 0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);background:var(--card)}
+.sum div{padding:9px 0 7px;text-align:center;border-right:1px solid var(--rule)}.sum div:last-child{border:0;background:var(--ink);color:#fff}
+.sum b{font-family:var(--num);font-weight:500;font-size:38px;line-height:.9;display:block;padding-top:5px}.sum span{font-size:13px;color:var(--ink2)}.sum div:last-child span{color:#C9D0DC}
+.note{margin:12px 20px 0;font-size:14.5px;color:var(--ink2)}.note.bad{color:var(--red);font-weight:500}.note.ok{color:var(--green);font-weight:500}
+.legend{margin:12px 20px 0;display:flex;gap:16px;font-size:13px;color:var(--ink2);align-items:center;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}.legend .mk{font-size:18px;width:21px;height:21px}
+.date{padding:14px 20px 0;font-size:15.5px;color:var(--ink2)}
+.sec{margin:16px 20px 0}.sec h2{font-family:var(--num);font-weight:600;font-size:25px;line-height:1.1;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec h2 button{font-family:var(--ui);font-size:14.5px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.box{background:var(--card);border:1px solid var(--ink);padding:14px;margin-top:6px}.box p+*{margin-top:12px}.box .btn+.btn{margin-top:8px}
+.rows{background:var(--card);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:6px}
+.row{display:flex;align-items:center;min-height:50px;padding:6px 12px;border-bottom:1px solid var(--rule);gap:10px;width:100%;text-align:left}.row:last-child{border-bottom:0}
+.row .pos{font-family:var(--num);font-size:24px;width:24px;line-height:1;padding-top:4px;color:var(--ink2);flex:none}
+.row .nm{flex:1;font-size:16px;font-weight:500;min-width:0}.row .nm small{display:block;font-weight:400;font-size:13.5px;color:var(--ink2);line-height:1.25}
+.row .th{font-size:14px;color:var(--ink2);width:40px;text-align:center;flex:none}.row .gr{font-size:14px;color:var(--ink2);width:48px;text-align:right;flex:none}.row .gr.u{color:var(--red);font-weight:500}
+.row .pt{font-family:var(--num);font-size:30px;min-width:40px;text-align:right;line-height:1;padding-top:5px;flex:none}
+.row.me{background:var(--greenbg)}.row.win .pos{color:var(--brass)}.row .chev{color:var(--ink2);flex:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;display:inline-block}
+.live{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-size:13.5px;font-weight:500;color:var(--red)}
+.nav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;height:66px;background:var(--card);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);z-index:6}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;color:var(--ink2);font-weight:500}
+.nav button.on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px 0 var(--ink)}
+.seg{margin:14px 20px 0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--ink);border-radius:9px;overflow:hidden;background:var(--card)}
+.seg button{min-height:44px;font-size:14.5px;font-weight:500;border-right:1px solid var(--ink);padding:0 4px}.seg button:last-child{border:0}.seg button.on{background:var(--ink);color:#fff}
+.colh{display:flex;padding:0 20px 0;gap:10px;font-size:12.5px;color:var(--ink2);margin-top:14px}.colh span:nth-child(1){width:24px}.colh span:nth-child(2){flex:1}.colh span:nth-child(3){width:40px;text-align:center}.colh span:nth-child(4){width:48px;text-align:right}.colh span:nth-child(5){width:40px;text-align:right}
+.fine{margin:10px 20px 0;font-size:13.5px;color:var(--ink2)}
+.fld{display:block;margin-top:12px}.fld>span{display:block;font-size:14px;color:var(--ink2);margin-bottom:4px}
+.in{width:100%;height:50px;border:1.5px solid var(--ink);border-radius:9px;background:var(--card);padding:0 12px;font-size:17px}textarea.in{height:80px;padding:10px 12px}
+.in.pin{letter-spacing:.5em;font-size:22px;text-align:center}.err{color:var(--red);font-size:14.5px;font-weight:500;min-height:20px;margin-top:8px}
+.hero{padding:44px 24px 8px;text-align:center}.hero h1{font-family:var(--num);font-weight:600;font-size:56px;line-height:.9;margin-top:14px}.hero p{color:var(--ink2);margin-top:4px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}.cal span{font-size:12px;color:var(--ink2);text-align:center}
+.cal button{height:44px;border:1px solid var(--rule);background:var(--card);border-radius:6px;font-family:var(--num);font-size:21px;padding-top:3px;position:relative}
+.cal button.td{border:2px solid var(--ink)}.cal button.pl{background:var(--ink);color:#fff}.cal button.pn{background:var(--greenbg);border-color:var(--green)}.cal button.sel{outline:3px solid var(--brass)}
+.cal button i{position:absolute;right:3px;top:2px;font:500 10px var(--ui);color:var(--ink2)}.cal button.pl i{color:#C9D0DC}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);background:var(--card);margin-top:6px}.stat div{padding:9px 4px 7px;text-align:center;border-right:1px solid var(--rule)}.stat div:last-child{border:0}
+.stat b{font-family:var(--num);font-weight:500;font-size:32px;line-height:.9;display:block;padding-top:5px}.stat span{font-size:12.5px;color:var(--ink2)}
+.chip{display:inline-block;font-size:12.5px;font-weight:500;border:1px solid var(--ink2);border-radius:20px;padding:1px 8px;margin:2px 4px 0 0;color:var(--ink2)}.chip.ok{border-color:var(--green);color:var(--green)}.chip.bad{border-color:var(--red);color:var(--red)}
+.demo{margin:12px 20px 0;padding:10px 12px;border:1px dashed var(--ink2);font-size:14px;color:var(--ink2)}
+.gl dt{font-weight:700;margin-top:10px}.gl dd{color:var(--ink2);font-size:15px}
+.hgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px}.hgrid label{font-size:12px;color:var(--ink2)}.hgrid input{width:100%;height:40px;border:1px solid var(--ink);border-radius:6px;text-align:center;padding:0;background:var(--card)}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:9px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90%}#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- v3.1 colour: regimental navy and red, fairway green, brass ---- */
+:root{--chalk:#EEF2E8;--rule:#CBD3C4;--green:#1F6B45;--fair:#17553A;--greenbg:#DCEBDD;--brass:#B8892B;--brassbg:#F6ECD2;--red:#C8202F}
+html{background:#C9D2C3}
+.bar{background:var(--ink);color:#fff;border-bottom:0;box-shadow:inset 0 -4px 0 var(--red),0 2px 0 var(--brass)}
+.bar .saved{color:#9FE0BC}.bar .who .h{background:var(--brass);color:var(--ink)}.bar .btn.alt{background:transparent;color:#fff;border-color:#fff}
+.bar .brand svg circle:first-child{fill:#fff}.bar .brand svg circle:nth-child(2){fill:var(--ink)}.bar .brand svg g{stroke:#FF6B77}
+.hero{background:var(--ink);color:#fff;padding-bottom:26px;box-shadow:inset 0 -5px 0 var(--red),0 3px 0 var(--brass)}.hero p{color:#C9D0DC}
+.hero svg circle:first-child{fill:#fff}.hero svg circle:nth-child(2){fill:var(--ink)}.hero svg g{stroke:#FF6B77}
+.hole{background:linear-gradient(160deg,#1F6B45,#134A32);color:#fff;margin:12px 12px 0;padding:14px 16px 12px;border-radius:12px}
+.hole .w{color:#BFE3CD}.facts p{color:#D5EBDD}.shot{color:#FFE08A}.shot i{background:#FFE08A}
+.key.par{background:var(--greenbg);border-color:var(--green)}.key.par span{color:var(--green);font-weight:700}
+.key.on,.key.par.on{background:var(--ink);border-color:var(--ink);color:#fff}.key.on span,.key.par.on span{color:#FFE08A}
+.res{border-left-color:var(--green);background:#fff}.res.bad{border-left-color:var(--red)}
+.strip .cur{background:var(--fair)}.strip>:last-child{background:var(--brassbg)}
+.sec h2{border-left:5px solid var(--red);padding-left:9px}
+.box{border:0;border-top:4px solid var(--green);box-shadow:0 1px 0 var(--rule),0 0 0 1px var(--rule)}
+.rows{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.row .pt{color:var(--fair)}.row.win{background:var(--brassbg)}.row.win .pt,.row.win .pos{color:#8A6410}.row.me{background:var(--greenbg);box-shadow:inset 4px 0 0 var(--green)}
+.row .pos{color:var(--ink)}
+.sc{border-color:var(--fair)}.sc tr.hn th,.sc tr.hn th:first-child,.sc tr.hn th:last-child{background:var(--fair);border-color:#2E7A55}.sc tr.hn th:first-child,.sc tr.hn th:last-child{color:#CFE8D8}
+.sc th:last-child,.sc td:last-child{background:var(--brassbg)}.sc tr.p td{color:var(--fair)}
+.sum{border-color:var(--fair)}.sum div:last-child{background:var(--brass);color:var(--ink)}.sum div:last-child span{color:#3B2C06}
+.nav{border-top:2px solid var(--ink)}.nav button.on{color:var(--red);box-shadow:inset 0 4px 0 var(--red)}
+.seg button.on{background:var(--fair)}.seg{border-color:var(--fair)}.seg button{border-right-color:var(--fair)}
+.cal button.pl{background:var(--fair)}.cal button.td{border-color:var(--red)}
+.stat{border:0;border-top:4px solid var(--brass);box-shadow:0 0 0 1px var(--rule)}.stat b{color:var(--fair)}
+.foot{background:#fff;border-top:2px solid var(--ink)}
+.pagehd h1{color:var(--ink)}.pagehd{border-bottom:3px solid var(--brass);margin:0 20px;padding:16px 0 8px}
+.live{color:var(--red)}
+.box.tour{border-top-color:var(--brass);background:var(--brassbg)}.box.tour b{font:600 30px/1 var(--num)}
+</style></head><body><div id="app"></div><div id="toast" role="status"></div>
+<script>
+/* Gunners Tee v3 — scoring rules. No screen code here, so it can be tested on its own and reused by a server later. */
+var E = (function () {
+  var RANGE = { '18': [0, 18], F9: [0, 9], B9: [9, 18] };
+  var COURSE = { id: 'c1', name: 'AEPDTA course', lat: '', lng: '', radius: 1500, holes: [
+    { d: 345, si: 18, par: 4 }, { d: 295, si: 17, par: 4 }, { d: 520, si: 1, par: 5 }, { d: 170, si: 11, par: 3 }, { d: 460, si: 7, par: 5 }, { d: 481, si: 13, par: 5 },
+    { d: 350, si: 5, par: 4 }, { d: 140, si: 15, par: 3 }, { d: 280, si: 3, par: 4 }, { d: 208, si: 12, par: 3 }, { d: 130, si: 14, par: 3 }, { d: 360, si: 2, par: 4 },
+    { d: 120, si: 8, par: 4 }, { d: 268, si: 9, par: 4 }, { d: 445, si: 6, par: 5 }, { d: 310, si: 10, par: 4 }, { d: 410, si: 4, par: 4 }, { d: 125, si: 16, par: 3 }] };
+
+  // handicap strokes a player receives on a hole with this stroke index
+  function strokesRec(h, si) {
+    h = Math.round(+h || 0);
+    if (h >= 0) return Math.floor(h / 18) + (si <= h % 18 ? 1 : 0);
+    var p = -h; return -(Math.floor(p / 18) + (si > 18 - (p % 18) ? 1 : 0));
+  }
+  // score per hole: null = not played, -1 = "0 / no score" (0 points), else strokes.
+  // The player's own entry counts; where he entered nothing, his marker's entry counts.
+  function eff(r) { var o = []; for (var i = 0; i < 18; i++) { var g = r.gross[i], m = r.mk ? r.mk[i] : null; o.push(g != null ? g : (m != null ? m : null)); } return o; }
+  function differs(r) { var o = []; if (!r.mk) return o; for (var i = 0; i < 18; i++) if (r.gross[i] != null && r.mk[i] != null && r.gross[i] !== r.mk[i]) o.push(i); return o; }
+  function rangeOf(r) { return RANGE[r.kind] || RANGE['18']; }
+  function complete(r) { var g = eff(r), rg = rangeOf(r); for (var i = rg[0]; i < rg[1]; i++) if (g[i] == null) return false; return true; }
+  function markerFull(r) { if (!r.mk) return false; var rg = rangeOf(r); for (var i = rg[0]; i < rg[1]; i++) if (r.mk[i] == null) return false; return true; }
+
+  function calc(holes, ph, gross, kind) {
+    var rg = RANGE[kind] || RANGE['18'], rows = [], T = { out: { g: 0, n: 0, p: 0, par: 0 }, inn: { g: 0, n: 0, p: 0, par: 0 }, thru: 0 };
+    for (var i = 0; i < 18; i++) {
+      var h = holes[i], sr = strokesRec(ph, h.si), g = gross[i], r = { sr: sr, g: null, n: null, p: null, off: i < rg[0] || i >= rg[1] };
+      if (!r.off) {
+        if (g === -1) { r.g = 'X'; r.ga = h.par + 2 + sr; r.n = h.par + 2; r.p = 0; }
+        else if (g != null && g !== '' && Number(g) > 0) { r.g = Number(g); r.ga = r.g; r.n = r.g - sr; r.p = Math.max(0, h.par + 2 - r.n); }
+        if (r.p !== null) { var b = i < 9 ? T.out : T.inn; b.g += r.ga; b.n += r.n; b.p += r.p; b.par += h.par; T.thru++; }
+      }
+      rows.push(r);
+    }
+    T.g = T.out.g + T.inn.g; T.n = T.out.n + T.inn.n; T.p = T.out.p + T.inn.p; T.parThru = T.out.par + T.inn.par; T.holes = rg[1] - rg[0];
+    var sum = function (a, b) { var s = 0; for (var k = a; k < b; k++) s += rows[k].p || 0; return s; }, e = rg[1];
+    // ties: back nine, last 6, last 3, last hole (for a 9-hole round: last 6, last 3, last hole of that nine)
+    T.cb = kind && kind !== '18' ? [sum(e - 6, e), sum(e - 3, e), sum(e - 1, e)] : [T.inn.p, sum(12, 18), sum(15, 18), sum(17, 18)];
+    return { rows: rows, T: T };
+  }
+  function calcRound(r) { return calc(r.holes, r.ph, eff(r), r.kind); }
+  function mark(g, par) { if (g === 'X' || g == null) return ''; var d = g - par; return d <= -2 ? 'ea' : d === -1 ? 'bi' : d === 1 ? 'bo' : d >= 2 ? 'db' : ''; }
+  function word(g, par) { if (g === 'X') return 'No score'; var d = g - par; return g === 1 ? 'Hole in one' : d <= -3 ? 'Albatross' : d === -2 ? 'Eagle' : d === -1 ? 'Birdie' : d === 0 ? 'Par' : d === 1 ? 'Bogey' : d === 2 ? 'Double bogey' : d === 3 ? 'Triple bogey' : (d + ' over par'); }
+
+  // ---- handicap: differential = adjusted gross - par; adjusted = each hole capped at net double bogey ----
+  var WHS = { 3: [1, -2], 4: [1, -1], 5: [1, 0], 6: [2, -1], 7: [2, 0], 8: [2, 0], 9: [3, 0], 10: [3, 0], 11: [3, 0], 12: [4, 0], 13: [4, 0], 14: [4, 0], 15: [5, 0], 16: [5, 0], 17: [6, 0], 18: [6, 0], 19: [7, 0], 20: [8, 0] };
+  function whsIndex(diffs) { var d = diffs.slice(-20), n = d.length; if (n < 3) return null; var t = WHS[n], low = d.slice().sort(function (a, b) { return a - b; }).slice(0, t[0]); var avg = low.reduce(function (a, b) { return a + b; }, 0) / low.length + t[1]; return Math.min(54, Math.round(avg * 10 + 1e-9) / 10); }
+  function last8Index(diffs) { var d = diffs.slice(-8), n = d.length; if (n < 3) return null; var avg = d.reduce(function (a, b) { return a + b; }, 0) / n; return Math.min(54, Math.round(avg * 10 + 1e-9) / 10); }
+  function byDate(a, b) { return String(a.date).localeCompare(String(b.date)) || String(a.created).localeCompare(String(b.created)); }
+  function handicaps(db) {
+    var H = {}, meth = db.settings.hcp === 'whs' ? whsIndex : last8Index;
+    db.players.forEach(function (p) { H[p.id] = { index: null, auto: null, rounds: 0, hist: [], diffs: [], pend: null, manual: p.fixed != null && p.fixed !== '' ? Number(p.fixed) : null }; });
+    db.rounds.filter(function (r) { return r.approved && complete(r); }).sort(byDate).forEach(function (r) {
+      var h = H[r.playerId]; if (!h) return;
+      var cur = h.manual != null ? h.manual : h.auto, g = eff(r), rg = rangeOf(r), adj = 0, par = 0;
+      for (var i = rg[0]; i < rg[1]; i++) { var hl = r.holes[i], cap = cur == null ? hl.par + 5 : hl.par + 2 + strokesRec(Math.round(cur), hl.si); adj += g[i] === -1 ? cap : Math.min(g[i], cap); par += hl.par; }
+      var d = adj - par;
+      if (r.kind !== '18') { if (h.pend == null) { h.pend = d; return; } d += h.pend; h.pend = null; } // two nines make one 18-hole score
+      h.diffs.push(d); h.auto = meth(h.diffs); h.rounds = h.diffs.length; h.hist.push({ date: r.date, diff: d, index: h.auto });
+    });
+    for (var k in H) H[k].index = H[k].manual != null ? H[k].manual : H[k].auto;
+    return H;
+  }
+  function playing(H, pid) { var h = H[pid]; return h && h.index != null ? Math.round(h.index) : 0; }
+
+  // ---- fair-play checks on one card ----
+  function distM(a, b) { var R = 6371000, t = Math.PI / 180, dl = (b.lat - a.lat) * t, dg = (b.lng - a.lng) * t, x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * R * Math.asin(Math.sqrt(x)); }
+  function localDay(ms) { var d = new Date(ms), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function checks(r, course) {
+    var flags = [], t = (r.times || []).concat(r.mkTimes || []).filter(Boolean).map(function (x) { return new Date(x).getTime(); }).filter(function (x) { return !isNaN(x); }).sort(function (a, b) { return a - b; });
+    var own = (r.times || []).filter(Boolean).map(function (x) { return new Date(x).getTime(); }).sort(function (a, b) { return a - b; });
+    if (own.length >= 6) { var span = Math.round((own[own.length - 1] - own[0]) / 60000); if (span / (own.length - 1) < 3) flags.push(own.length + ' holes entered within ' + span + ' min, faster than play on the course'); }
+    if (t.length && (localDay(t[0]) !== r.date || localDay(t[t.length - 1]) !== r.date)) flags.push('Entered on a different day');
+    var c = course || {};
+    if (c.lat !== '' && c.lat != null && c.lng !== '' && c.lng != null) {
+      var L = r.locs || [], w = L.filter(function (x) { return x && x.lat != null; }), away = 0, far = 0, ctr = { lat: Number(c.lat), lng: Number(c.lng) }, rad = Number(c.radius) || 1500;
+      w.forEach(function (x) { var d = distM(ctr, x) - Math.min(Number(x.acc) || 0, 100); if (d > rad) { away++; far = Math.max(far, d); } });
+      if (away) flags.push(away + ' of ' + L.length + ' saves made away from the course (up to ' + (far / 1000).toFixed(1) + ' km)');
+      if (!w.length) flags.push('No location on any save (GPS off or not allowed)');
+    }
+    return flags;
+  }
+  // '' when a sent card may be approved without the admin; otherwise the reason he should look at it
+  function cleanReason(db, r) {
+    if (!complete(r)) return 'not every hole has a score';
+    var df = differs(r); if (df.length) return 'player and marker differ on hole ' + df.map(function (i) { return i + 1; }).join(', ');
+    if (r.end === 'disputed') return 'marker disputed the card' + (r.endNote ? ': "' + r.endNote + '"' : '');
+    // a marker is needed only in a tournament; on other days the player marks his own card and the admin approves it
+    if (r.markerId) { if (r.end !== 'ok') return 'not endorsed yet'; }
+    else if (r.matchId) return 'no marker allotted for this tournament';
+    if (!r.matchId) return 'daily card, admin approves'; // only tournament cards can approve themselves
+    var c = db.courses.filter(function (x) { return x.id === r.courseId; })[0], f = checks(r, c);
+    return f.length ? f[0] : '';
+  }
+  // called after every change to a card: endorses by itself when the marker's own entries cover the card and agree; approves clean cards
+  function settle(db, r, now) {
+    if (r.markerId && r.end !== 'disputed' && markerFull(r) && !differs(r).length && complete(r)) { if (r.end !== 'ok') { r.end = 'ok'; r.endAuto = true; r.endAt = now; } }
+    else if (r.end === 'ok' && r.endAuto) { r.end = null; r.endAuto = false; }
+    if (r.sent && !r.approved && db.settings.auto && !cleanReason(db, r)) { r.approved = true; r.approvedAt = now; r.autoApproved = true; }
+    return r;
+  }
+
+  // ---- tables ----
+  function rank(list) { // list of {p (points), cb[]}; most points first, then countback
+    list.sort(function (a, b) { if (b.p !== a.p) return b.p - a.p; for (var i = 0; i < a.cb.length; i++) if (b.cb[i] !== a.cb[i]) return b.cb[i] - a.cb[i]; return 0; });
+    list.forEach(function (x, i) { var q = list[i - 1]; x.pos = q && q.p === x.p && String(q.cb) === String(x.cb) ? q.pos : i + 1; });
+    return list;
+  }
+  function dayBoard(db, date, kind) {
+    var out = []; db.rounds.forEach(function (r) { if (r.date !== date || (kind === '18') !== (r.kind === '18')) return; var c = calcRound(r); if (!c.T.thru) return; out.push({ r: r, playerId: r.playerId, p: c.T.p, cb: c.T.cb, T: c.T, done: c.T.thru === c.T.holes }); });
+    return rank(out);
+  }
+  // month ('2026-12') or season ('2026'): each player's best 3 approved 18-hole rounds added up
+  function standings(db, prefix) {
+    var by = {}; db.rounds.forEach(function (r) { if (!r.approved || r.kind !== '18' || String(r.date).indexOf(prefix) !== 0 || !complete(r)) return; (by[r.playerId] = by[r.playerId] || []).push(calcRound(r).T.p); });
+    var out = []; for (var k in by) { var a = by[k].sort(function (x, y) { return y - x; }), best = a.slice(0, 3); out.push({ playerId: k, p: best.reduce(function (x, y) { return x + y; }, 0), best: best, n: a.length, cb: [best[0] || 0, best[1] || 0, best[2] || 0] }); }
+    return rank(out);
+  }
+  return { RANGE: RANGE, COURSE: COURSE, strokesRec: strokesRec, eff: eff, differs: differs, complete: complete, markerFull: markerFull, calc: calc, calcRound: calcRound, mark: mark, word: word, whsIndex: whsIndex, last8Index: last8Index, handicaps: handicaps, playing: playing, checks: checks, cleanReason: cleanReason, settle: settle, rank: rank, dayBoard: dayBoard, standings: standings, localDay: localDay, distM: distM };
+})();
+if (typeof module !== 'undefined') module.exports = E;
+</script>
+<script>
+'use strict';
+/* Gunners Tee online — screens. The club's Google Sheet is the master copy; this phone keeps a working copy and sends changes. */
+const API = 'https://script.google.com/macros/s/AKfycbyK-9qA8qU6cbVIFnaD7YOSVE63OhCLsGwr-SfnyfETHfoM_lhgUlnzT1qXniwqnZTszQ/exec';
+const KEY = 'gt4_cache_v1', MEKEY = 'gt4_cred';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const p2 = n => String(n).padStart(2, '0'), ymd = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const TODAY = () => ymd(new Date()), addDays = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
+const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const fmtD = s => { const d = new Date(s + 'T12:00'); return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
+const shortD = s => { const d = new Date(s + 'T12:00'); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; };
+const hhmm = iso => { const d = new Date(iso); return `${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+const uid = () => 'x' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const toPar = n => n === 0 ? 'E' : n > 0 ? '+' + n : '\u2212' + Math.abs(n);
+const KIND = { '18': '18 holes', F9: 'Front nine', B9: 'Back nine' };
+const IC = {
+  back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+  chev: '<svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+  ok: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  badge: '<svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#14213D"/><circle cx="32" cy="30" r="15" fill="#fff"/><g stroke="#C3202F" stroke-width="2.6" fill="none" stroke-linecap="round"><circle cx="32" cy="30" r="7"/><path d="M32 9v9M32 42v9M11 30h9M44 30h9"/></g></svg>',
+  home: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>',
+  play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V3l10 4.500L7 12"/><path d="M4 21h8"/></svg>',
+  tables: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
+  me: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.800"/><path d="M4.500 20.500c.9-4 4-6 7.500-6s6.600 2 7.500 6"/></svg>'
+};
+
+// ---------- data ----------
+let DB, H = {}, S = { me: null, tab: 'home', play: null, view: null, tb: 'today', adm: false, at: 'inbox', cal: TODAY().slice(0, 7), day: TODAY(), tm: TODAY().slice(0, 7), edit: null, pos: null };
+const P = id => DB.players.find(p => p.id === id), nm = id => (P(id) || {}).name || 'Removed player';
+const course = id => DB.courses.find(c => c.id === id) || DB.courses[0];
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { toast('This phone could not save. Free some space.'); } };
+const save = () => { H = E.handicaps(DB); store(); later(1500); };
+const roundOn = (pid, date) => DB.rounds.find(r => r.playerId === pid && r.date === date);
+const matchOn = date => DB.matches.find(m => m.date === date);
+const blank = () => Array(18).fill(null);
+function newRound(pid, o) {
+  const c = course(o.courseId), r = { id: pid + '_' + o.date, playerId: pid, date: o.date, courseId: c.id, holes: c.holes.map(h => ({ d: h.d, si: h.si, par: h.par })), kind: o.kind || '18', matchId: o.matchId || null, markerId: o.markerId || null,
+    ph: E.playing(H, pid), gross: blank(), mk: blank(), times: blank(), mkTimes: blank(), drives: blank(), locs: [], sent: false, end: null, endNote: '', approved: false, created: new Date().toISOString() };
+  DB.rounds.push(r); return r;
+}
+function touch(r) { E.settle(DB, r, new Date().toISOString()); save(); }
+
+const fresh = () => ({ v: 4, settings: { auto: true, hcp: 'last8' }, courses: [JSON.parse(JSON.stringify(E.COURSE))], players: [], matches: [], rounds: [], plans: [], names: [], since: '', rev: null, snap: {}, asnap: '', dels: [] });
+function load() {
+  try { DB = JSON.parse(localStorage.getItem(KEY)); } catch (e) { DB = null; }
+  if (!DB || DB.v !== 4) DB = fresh();
+  try { CRED = JSON.parse(localStorage.getItem(MEKEY)); } catch (e) { CRED = null; }
+  if (CRED && CRED.who === 'admin') { S.ao = true; S.adm = true; S.tab = 'admin'; } else if (CRED && P(CRED.who)) S.me = CRED.who; else CRED = null;
+  H = E.handicaps(DB);
+}
+
+// ---------- link to the club sheet ----------
+let CRED = null; const NET = { busy: false, off: false, t: null, err: '', again: false, newPin: null, newAdminPin: null };
+const sig = r => [r.kind, r.gross, r.mk, r.drives, r.sent ? 1 : 0, r.end || '', r.endNote || '', r.approved ? 1 : 0, r.markerId || '', r.matchId || '', r.heldByAdmin ? 1 : 0].join('|');
+const asig = () => JSON.stringify([DB.players, DB.matches, DB.courses[0], DB.settings]);
+const dirty = () => DB.rounds.filter(r => DB.snap[r.id] !== sig(r));
+const pending = () => dirty().length + (DB.dels || []).length + (CRED && CRED.who === 'admin' && DB.asnap && DB.asnap !== asig() ? 1 : 0) + (NET.newPin || NET.newAdminPin ? 1 : 0);
+const netLabel = () => { const n = pending(); return NET.off ? (n ? `Offline, ${n} to send` : 'Offline') : n ? 'Sending' : 'Saved'; };
+function later(ms) { clearTimeout(NET.t); NET.t = setTimeout(sync, ms); }
+async function call(body) { const res = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); if (!res.ok) throw new Error('http ' + res.status); return res.json(); }
+function typing() { const a = document.activeElement; return !!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || !!S.edit || !!S.dispute; }
+function paint() { const e = document.querySelector('[data-net]'); if (e) e.textContent = netLabel(); }
+async function sync() {
+  if (!CRED) return 'none'; if (NET.busy) { NET.again = true; return 'busy'; }
+  NET.busy = true; clearTimeout(NET.t);
+  const cred = CRED, d = dirty(), sent = {}, dels = (DB.dels || []).slice(); d.forEach(r => { sent[r.id] = sig(r); });
+  const body = { op: 'sync', who: cred.who, pin: cred.pin, since: DB.since || '', rev: DB.rev, rounds: d.concat(dels.map(id => ({ id, deleted: true }))) };
+  let aS = null; const isA = cred.who === 'admin';
+  if (isA && DB.since) { aS = asig(); if (aS !== DB.asnap || NET.newAdminPin) { body.admin = { players: DB.players, matches: DB.matches, course: DB.courses[0], settings: DB.settings }; if (NET.newAdminPin) body.admin.adminPin = NET.newAdminPin; } }
+  const np = NET.newPin, nap = NET.newAdminPin; if (np && !isA) body.newPin = np;
+  let out = 'ok';
+  try {
+    const res = await call(body);
+    if (CRED !== cred) out = 'stale';
+    else if (!res.ok) { out = res.err || 'server'; NET.err = res.msg || ''; if (res.err === 'auth' && DB.since) { A.logout(true); toast('Signed out. Sign in again.'); } }
+    else {
+      NET.off = false; NET.err = '';
+      if (np && !isA) { CRED.pin = np; NET.newPin = null; } if (nap && isA) { CRED.pin = nap; NET.newAdminPin = null; }
+      if (np || nap) { try { localStorage.setItem(MEKEY, JSON.stringify(CRED)); } catch (e) { } }
+      if (!res.same) apply(res, sent, aS, dels, isA);
+    }
+  } catch (e) { NET.off = true; out = 'offline'; }
+  NET.busy = false; paint();
+  if (NET.again || (out === 'ok' && pending())) { NET.again = false; later(800); }
+  return out;
+}
+function apply(res, sent, aS, dels, isA) {
+  let ch = false;
+  if (!isA || !DB.asnap || aS === asig()) { const b = asig(); DB.players = res.players; DB.matches = res.matches; DB.courses = [res.course]; DB.settings = res.settings; DB.asnap = asig(); if (DB.asnap !== b) ch = true; }
+  DB.names = res.players.filter(p => p.active).map(p => ({ id: p.id, name: p.name }));
+  (res.rounds || []).forEach(sr => {
+    const i = DB.rounds.findIndex(r => r.id === sr.id), loc = i >= 0 ? DB.rounds[i] : null;
+    if (loc) { const base = sent[sr.id] != null ? sent[sr.id] : DB.snap[sr.id]; if (sig(loc) !== base) return; } // changed here while the request was away: keep ours, it goes next
+    if (sr.deleted) { if (loc) { DB.rounds.splice(i, 1); ch = true; } delete DB.snap[sr.id]; return; }
+    if (loc) { if (sig(loc) !== sig(sr) || !!loc.autoApproved !== !!sr.autoApproved) ch = true; DB.rounds[i] = sr; } else { DB.rounds.push(sr); ch = true; }
+    DB.snap[sr.id] = sig(sr);
+  });
+  if (dels.length) DB.dels = (DB.dels || []).filter(id => dels.indexOf(id) < 0);
+  DB.since = res.now; DB.rev = res.rev; H = E.handicaps(DB); store();
+  if (S.me && !P(S.me)) { A.logout(true); return; }
+  if (ch && !typing() && (S.me || S.ao)) R(true);
+}
+async function names() { try { const r = await call({ op: 'names' }); if (r.ok) { DB.names = r.players; store(); NET.off = false; if (!CRED && !typing()) R(true); } } catch (e) { NET.off = true; if (!CRED) R(true); } }
+
+// ---------- small pieces ----------
+let toastT; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
+const mkSpan = (g, par, big) => `<span class="mk ${E.mark(g, par)}${big ? ' big' : ''}">${g == null ? '' : g === 'X' ? '0' : g}</span>`;
+const shown = v => v === -1 ? 'X' : v;
+function bar(title, right) { return `<div class="bar"><span class="brand">${IC.badge}<b>${esc(title)}</b></span>${right != null ? right : whoChip()}</div>`; }
+function whoChip() { const p = P(S.me); return p ? `<span class="who">${esc(p.name)}<span class="h" title="Playing handicap">${E.playing(H, p.id)}</span></span>` : ''; }
+function nav() { if (S.ao) return ''; const t = [['home', 'Home'], ['play', 'Play'], ['tables', 'Tables'], ['me', 'Me']]; return `<nav class="nav">${t.map(x => `<button data-a="tab" data-t="${x[0]}" class="${S.tab === x[0] || (x[0] === 'me' && S.tab === 'admin') || (x[0] === 'home' && S.tab === 'tour') ? 'on' : ''}">${IC[x[0]]}${x[1]}</button>`).join('')}</nav>`; }
+function status(r) { return r.approved ? ['ok', 'Approved'] : r.end === 'disputed' ? ['bad', 'Disputed'] : r.sent ? (r.end === 'ok' ? ['', 'Endorsed, with admin'] : ['', r.markerId ? 'With ' + nm(r.markerId) : 'With admin']) : ['', 'In play']; }
+function boardRows(list, opt) { opt = opt || {};
+  return list.map(x => { const r = x.r, T = x.T, gr = x.done ? T.g : toPar(T.g - T.parThru), st = status(r);
+    return `<button class="row${x.playerId === S.me ? ' me' : ''}" data-a="view" data-id="${r.id}"><span class="pos">${x.pos}</span><div class="nm">${x.playerId === S.me ? 'You' : esc(nm(x.playerId))}${opt.sub && r.sent ? `<small>${esc(st[1])}</small>` : ''}</div><span class="th">${x.done ? 'F' : T.thru}</span>${opt.gross ? `<span class="gr${!x.done && T.g < T.parThru ? ' u' : ''}">${gr}</span>` : ''}<span class="pt">${T.p}</span></button>`; }).join('');
+}
+
+// ---------- sign in ----------
+function vLogin() {
+  return `<div class="hero">${IC.badge.replace(/34/g, '84')}<h1>Gunners Tee</h1><p>AEPDTA golf scores</p></div>
+  <div class="sec"><label class="fld"><span>Name</span><select class="in" id="lgN"><option value="">Select name</option>${(DB.names || []).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}<option value="admin">Admin</option></select></label>
+  <label class="fld"><span>PIN</span><input class="in pin" id="lgP" type="password" inputmode="numeric" maxlength="8" autocomplete="off" data-i="pin"></label>
+  <p class="err" id="lgE" role="alert"></p><button class="btn pri wide" data-a="login">Sign in</button></div>
+  <div class="demo">${NET.off ? 'No connection. Check the internet and <button data-a="retry" style="text-decoration:underline">try again</button>.' : 'Scores are saved to the club sheet.'}</div>`;
+}
+
+// ---------- home ----------
+function todo() {
+  const t = TODAY(), out = [], m = matchOn(t);
+  DB.rounds.forEach(r => {
+    if (r.markerId === S.me && r.sent && !r.approved && r.end == null) out.push([`Check ${nm(r.playerId)}'s card`, `${shortD(r.date)}, ${E.calcRound(r).T.p} points${r.sentAt ? ', sent at ' + hhmm(r.sentAt) : ''}`, 'mark', r.playerId, r.date]);
+    if (r.playerId === S.me && !r.approved && r.end === 'disputed') out.push([`${nm(r.markerId)} disputed your card`, r.endNote || 'Open card', 'mycard', r.id]);
+    if (r.playerId === S.me && !r.approved && r.end !== 'disputed' && E.differs(r).length) out.push([`Marker differs on hole ${E.differs(r).map(i => i + 1).join(', ')}`, 'Agree and correct', 'mycard', r.id]);
+  });
+  if (m) Object.keys(m.markers).forEach(pid => { if (m.markers[pid] !== S.me || !P(pid) || !P(pid).active) return; const r = roundOn(pid, t); if (!r || (!r.sent && !E.markerFull(r))) out.push([`Mark ${nm(pid)}'s card`, `${esc(m.name)}`, 'mark', pid, t]); });
+  return out;
+}
+function vHome() {
+  const t = TODAY(), r = roundOn(S.me, t), m = matchOn(t), c = course(), td = todo();
+  let rd;
+  if (!r) rd = `<p>${m ? `<b>${esc(m.name)} today.</b>` : 'No round today.'}</p><button class="btn pri wide" data-a="tab" data-t="play">${m ? 'Start card' : 'Start round'}</button>`;
+  else { const T = E.calcRound(r).T, st = status(r), rg = E.RANGE[r.kind], g = E.eff(r); let nx = -1; for (let i = rg[0]; i < rg[1]; i++) if (g[i] == null) { nx = i; break; }
+    rd = `<p><b>${T.p} pts, ${T.thru} hole${T.thru === 1 ? '' : 's'}.</b> ${r.sent || r.approved ? esc(st[1]) + '.' : nx < 0 ? 'All holes in.' : `Next: hole ${nx + 1}.`}</p><button class="btn pri wide" data-a="tab" data-t="play">${r.sent || r.approved || nx < 0 ? 'Open card' : 'Continue, hole ' + (nx + 1)}</button>`; }
+  const b18 = E.dayBoard(DB, t, '18'), b9 = E.dayBoard(DB, t, '9'), top = b18.slice(0, 3), mine = b18.find(x => x.playerId === S.me); if (mine && top.indexOf(mine) < 0) top.push(mine);
+    const nx = DB.matches.filter(x => x.date > t).sort((a, b) => a.date.localeCompare(b.date))[0];
+  return bar('Gunners Tee') + `<p class="date">${fmtD(t)}, ${esc(c.name)}${NET.off || pending() ? ` \u00b7 <b data-net>${netLabel()}</b>` : ''}</p>
+  <div class="sec"><h2>Tournament</h2>${m || nx ? `<div class="box tour"><p><b>${esc((m || nx).name)}</b><br>${m ? 'Today. ' + (m.markers[S.me] ? 'Marker: ' + esc(nm(m.markers[S.me])) + '.' : 'No marker allotted.') : fmtD(nx.date)}</p></div>` : ''}<div class="rows"><button class="row" data-a="tours"><div class="nm">Tournaments<small>${m || nx ? 'Dates, markers and results' : 'None planned.'}</small></div>${IC.chev}</button></div></div>
+  <div class="sec"><h2>Your round</h2><div class="box">${rd}</div></div>
+  ${td.length ? `<div class="sec"><h2>To do</h2><div class="rows">${td.map(x => `<button class="row" data-a="${x[2]}" data-id="${x[3]}" data-d="${x[4] || ''}"><i class="dot"></i><div class="nm">${esc(x[0])}<small>${esc(x[1])}</small></div>${IC.chev}</button>`).join('')}</div></div>` : ''}
+  ${b18.length + b9.length ? `<div class="sec"><h2>On course <span class="live"><i class="dot"></i>Live</span></h2><div class="rows">${boardRows(top) || '<div class="row"><div class="nm"><small>9-hole rounds only. See Tables.</small></div></div>'}</div></div>` : ''}
+` + nav();
+}
+
+// ---------- play ----------
+function vStart() {
+  const t = TODAY(), m = matchOn(t), others = DB.players.filter(p => p.active && p.id !== S.me);
+  if (m) return bar('Play') + `<div class="pagehd"><h1>${esc(m.name)}</h1><p>${fmtD(t)}, ${esc(course(m.courseId).name)}, 18 holes</p></div>
+    <div class="sec"><div class="box"><p>Marker: <b>${esc(nm(m.markers[S.me]))}</b>. Both enter scores; the two are compared.</p><button class="btn pri wide" data-a="start" data-k="18">Start</button></div></div>` + nav();
+  return bar('Play') + `<div class="pagehd"><h1>Start round</h1><p>${fmtD(t)}, ${esc(course().name)}</p></div>
+    <div class="sec"><p>Self-marked. Admin approves.</p>
+    <div class="box" style="margin-top:14px"><button class="btn pri wide" data-a="start" data-k="18">18 holes</button><button class="btn alt wide" data-a="start" data-k="F9">Front nine, 1 to 9</button><button class="btn alt wide" data-a="start" data-k="B9">Back nine, 10 to 18</button></div>
+    <p class="fine" style="margin-left:0">Two 9-hole rounds make one handicap score.</p></div>` + nav();
+}
+function marking() { const t = TODAY(), m = matchOn(t), ids = []; DB.rounds.forEach(r => { if (r.date === t && r.markerId === S.me && !r.approved) ids.push(r.playerId); }); if (m) Object.keys(m.markers).forEach(pid => { if (m.markers[pid] === S.me && ids.indexOf(pid) < 0 && P(pid) && P(pid).active) ids.push(pid); }); return ids; }
+function vPlay() {
+  const t = TODAY(), pl = S.play || (S.play = { who: S.me, hole: null, mode: 'hole', date: t });
+  let r = roundOn(pl.who, pl.date);
+  if (!r && pl.who === S.me) return vStart();
+  if (!r) { const m = matchOn(pl.date); r = newRound(pl.who, { date: pl.date, matchId: m ? m.id : null, markerId: S.me, courseId: m ? m.courseId : null }); save(); }
+  const rg = E.RANGE[r.kind]; if (pl.hole == null) { const g = pl.who === S.me ? E.eff(r) : r.mk; pl.hole = rg[0]; for (let i = rg[0]; i < rg[1]; i++) if (g[i] == null) { pl.hole = i; break; } if (pl.who === S.me ? (r.sent || E.complete(r)) : (r.sent && pl.mode !== 'hole')) pl.mode = 'card'; }
+  return pl.mode === 'card' ? vCard(r) : vHole(r);
+}
+function vHole(r) {
+  const pl = S.play, asM = pl.who !== S.me, i = pl.hole, h = r.holes[i], rg = E.RANGE[r.kind], arr = asM ? r.mk : r.gross, oth = asM ? r.gross : r.mk, v = arr[i], locked = r.approved || (!asM && r.sent);
+  const c = E.calc(r.holes, r.ph, arr, r.kind), row = c.rows[i], T = c.T, mids = marking(), sr = row.sr;
+  const seg = mids.length || asM ? `<div class="seg" style="margin-top:10px"><button data-a="who" data-id="${S.me}" class="${asM ? '' : 'on'}">My score</button>${(asM && mids.indexOf(pl.who) < 0 ? [pl.who] : []).concat(mids).map(id => `<button data-a="who" data-id="${id}" class="${pl.who === id ? 'on' : ''}">${esc(nm(id))}</button>`).join('')}</div>` : '';
+  const cap = n => n === h.par - 2 ? 'Eagle' : n === h.par - 1 ? 'Birdie' : n === h.par ? 'Par' : n === h.par + 1 ? 'Bogey' : n === h.par + 2 ? 'Double' : '';
+  const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key${v === n ? ' on' : ''}${n === h.par ? ' par' : ''}" data-a="score" data-v="${n}" ${locked ? 'disabled' : ''}><b>${n}</b><span>${n >= 2 || h.par > 3 ? cap(n) : ''}</span></button>`).join('');
+  let res = `<div class="res"><p>${locked ? 'Card ' + (r.approved ? 'approved' : 'sent') + '. Locked.' : asM ? `Tap ${esc(nm(pl.who))}'s score.` : 'Tap score.'}</p></div>`;
+  if (v != null) { const g = shown(v), d = oth[i] != null && oth[i] !== v;
+    res = d ? `<div class="res bad">${mkSpan(g, h.par, 1)}<p><b>${asM ? esc(nm(pl.who)) + ' has' : 'Marker has'} ${oth[i] === -1 ? 0 : oth[i]}.</b><br>Agree and correct.</p></div>`
+      : `<div class="res">${mkSpan(g, h.par, 1)}<p><b>${E.word(g, h.par)}, ${row.p} pt${row.p === 1 ? '' : 's'}.</b>${sr > 0 && g !== 'X' ? `<br>Net ${E.word(row.n, h.par).toLowerCase()}, ${sr} shot${sr > 1 ? 's' : ''}.` : ''}${v >= 10 && !locked ? `<br><button class="btn alt sm" style="display:inline-flex;margin-top:6px" data-a="score" data-v="${v - 1}">One less</button> <button class="btn alt sm" style="display:inline-flex;margin-top:6px" data-a="score" data-v="${v + 1}">One more</button>` : ''}</p></div>`; }
+  const n0 = i < 9 ? 0 : 9; let strip = '', sg = 0;
+  for (let k = n0; k < n0 + 9; k++) { const x = arr[k], rr = c.rows[k]; if (rr.ga) sg += rr.ga; strip += `<button data-a="jump" data-h="${k}" class="${k === i ? 'cur' : ''}${x != null && oth[k] != null && oth[k] !== x ? ' dif' : ''}" ${rr.off ? 'disabled' : ''}><small>${k + 1}</small>${mkSpan(x == null ? null : shown(x), r.holes[k].par)}</button>`; }
+  strip += `<div><small>${n0 ? 'In' : 'Out'}</small><span class="mk">${sg || ''}</span></div>`;
+  const last = i === rg[1] - 1, first = i === rg[0];
+  return `<div class="bar"><button class="back" data-a="mode" data-m="card">${IC.back}Card</button><span class="saved" data-net>${netLabel()}</span></div>${seg}
+  <div class="hole"><div><div class="w">Hole</div><div class="n">${i + 1}</div></div><div class="facts"><div class="par">Par ${h.par}</div><p>${h.d} yds, SI ${h.si}</p>${sr > 0 ? `<div class="shot"><i></i>${sr} shot${sr > 1 ? 's' : ''} here</div>` : ''}</div></div>
+  <div class="pad">${keys}</div><div class="pad2"><button class="key${v === -1 ? ' on' : ''}" data-a="score" data-v="-1" ${locked ? 'disabled' : ''}><b>0</b><span>No score</span></button><button class="key${v >= 10 ? ' on' : ''}" data-a="score" data-v="10" ${locked ? 'disabled' : ''}><b>${v >= 10 ? v : 10}</b><span>or more</span></button></div>
+  ${res}<div class="strip">${strip}</div><p class="tot"><b>${T.p} pts</b>, ${T.thru} hole${T.thru === 1 ? '' : 's'}${T.thru ? ', ' + T.g + ' strokes' : ''}</p>
+  ${!asM && h.par > 3 ? `<label class="fld" style="margin:10px 20px 0;display:flex;align-items:center;gap:10px"><span style="margin:0">Drive, yards</span><input class="in" style="width:110px;height:44px" inputmode="numeric" maxlength="3" data-i="drive" value="${r.drives[i] || ''}" ${locked ? 'disabled' : ''}></label>` : ''}
+  <div class="foot">${first ? '' : `<button class="btn alt" data-a="jump" data-h="${i - 1}">Hole ${i}</button>`}<button class="btn pri grow" data-a="${last ? 'mode' : 'jump'}" data-m="card" data-h="${i + 1}">${last ? 'Card' : 'Next, hole ' + (i + 2)}</button></div>`;
+}
+function cardTable(r, a, b, lab, tap) {
+  const c = E.calcRound(r), g = E.eff(r), df = E.differs(r), anyM = r.mk.some(x => x != null), cells = f => { let s = ''; for (let i = a; i < b; i++) s += f(i); return s; }, sum = f => { let s = 0; for (let i = a; i < b; i++) s += f(i) || 0; return s; }, off = c.rows[a].off;
+  return `<div class="sc${off ? ' off' : ''}"><table><tr class="hn"><th>Hole</th>${cells(i => `<th>${i + 1}</th>`)}<th>${lab}</th></tr>
+  <tr><td>Yards</td>${cells(i => `<td>${r.holes[i].d}</td>`)}<td>${sum(i => r.holes[i].d)}</td></tr><tr><td>Par</td>${cells(i => `<td>${r.holes[i].par}</td>`)}<td>${sum(i => r.holes[i].par)}</td></tr><tr><td>Index</td>${cells(i => `<td>${r.holes[i].si}</td>`)}<td></td></tr>
+  <tr class="s"><td>Score</td>${cells(i => `<td class="${df.indexOf(i) >= 0 ? 'dif' : ''}"${tap && !off ? ` data-a="jump" data-h="${i}"` : ''}>${off ? '' : mkSpan(g[i] == null ? null : shown(g[i]), r.holes[i].par)}</td>`)}<td>${off ? '' : sum(i => c.rows[i].ga) || ''}</td></tr>
+  ${anyM && !off ? `<tr class="m"><td>Marker</td>${cells(i => `<td class="${df.indexOf(i) >= 0 ? 'dif' : ''}">${r.mk[i] == null ? '' : r.mk[i] === -1 ? 0 : r.mk[i]}</td>`)}<td></td></tr>` : ''}
+  <tr class="p"><td>Points</td>${cells(i => `<td>${c.rows[i].p == null ? '' : c.rows[i].p}</td>`)}<td>${off ? '' : sum(i => c.rows[i].p)}</td></tr></table></div>`;
+}
+function vCard(r, ro) {
+  const mine = r.playerId === S.me, asM = !ro && !mine, T = E.calcRound(r).T, done = E.complete(r), df = E.differs(r), st = status(r), left = T.holes - T.thru, own = r.gross.some(x => x != null);
+  const notes = [];
+  if (r.approved) notes.push(['ok', `Approved${r.autoApproved ? ' on marker endorsement' : ' by admin'}.`]);
+  if (df.length) notes.push(['bad', `Differ on hole ${df.map(i => i + 1).join(', ')}. Agree and correct.`]);
+  if (r.end === 'disputed') notes.push(['bad', `Disputed by ${nm(r.markerId)}: ${r.endNote || 'no reason'}`]);
+  if (r.end === 'ok' && !r.approved) notes.push(['ok', `Endorsed by ${nm(r.markerId)}.`]);
+  if (!r.approved && r.sent) { const why = E.cleanReason(DB, r); notes.push(['', !r.matchId ? 'With admin for approval.' : why ? `Waiting: ${why}.` : 'With admin.']); }
+  if (!r.sent && !r.approved) notes.push(['', r.markerId ? `${mine ? 'Marker: ' + nm(r.markerId) + '.' : 'You are the marker.'} ${mine ? 'Tap a hole to correct.' : ''}` : (r.matchId ? 'No marker allotted. Admin checks.' : 'Daily round. Goes to admin. Tap a hole to correct.')]);
+  let foot = '';
+  if (S.dispute === r.id) foot = `<div class="sec"><label class="fld"><span>Reason, e.g. hole 7 was 6, not 5</span><textarea class="in" id="dsN" maxlength="200"></textarea></label><p class="err" id="dsE"></p></div><div class="foot"><button class="btn alt" data-a="nodispute">Cancel</button><button class="btn warn grow" data-a="disputeSend" data-id="${r.id}">Send dispute</button></div>`;
+  else if (ro) foot = '';
+  else if (mine) foot = r.approved ? '' : r.sent ? `<div class="foot"><button class="btn alt grow" data-a="unsend" data-id="${r.id}">Take back to correct</button></div>` : `<div class="foot"><button class="btn alt" data-a="mode" data-m="hole">Holes</button><button class="btn go grow" data-a="send" data-id="${r.id}" ${done ? '' : 'disabled'}>${done ? (r.markerId ? 'Send to ' + esc(nm(r.markerId)) : 'Send to admin') : left + ' to go'}</button></div>`;
+  else if (asM) foot = r.approved ? '' : `<div class="foot"><button class="btn alt" data-a="mode" data-m="hole">Holes</button>${r.end === 'ok' ? '' : `<button class="btn warn" data-a="dispute" data-id="${r.id}" ${done ? '' : 'disabled'}>Dispute</button>`}<button class="btn go grow" data-a="endorse" data-id="${r.id}" ${done && !df.length && (r.end !== 'ok' || (!r.sent && !own)) ? '' : 'disabled'}>${!done ? left + ' to go' : !own && !r.sent ? 'Endorse and send' : r.end === 'ok' ? 'Endorsed' : 'Endorse'}</button></div>`;
+  return `<div class="bar"><button class="back" data-a="${ro ? 'closeview' : 'tab'}" data-t="home">${IC.back}${ro ? 'Back' : 'Home'}</button><span class="saved">${r.approved ? IC.ok + 'Approved' : esc(st[1])}</span></div>
+  <div class="pagehd"><h1>${mine ? 'Your card' : esc(nm(r.playerId))}</h1><p>${fmtD(r.date)}, ${KIND[r.kind].toLowerCase()}, handicap ${r.ph}</p></div>
+  ${cardTable(r, 0, 9, 'Out', !ro && !r.approved)}<div style="height:2px"></div>${cardTable(r, 9, 18, 'In', !ro && !r.approved)}
+  <div class="sum"><div><b>${T.thru ? T.g : '\u2013'}</b><span>Gross</span></div><div><b>${r.ph}</b><span>Handicap</span></div><div><b>${T.thru ? T.n : '\u2013'}</b><span>Net</span></div><div><b>${T.p}</b><span>Points</span></div></div>
+  <div class="legend"><span><span class="mk bi">3</span>Birdie</span><span><span class="mk bo">5</span>Bogey</span><span><span class="mk db">6</span>Double+</span></div>
+  ${notes.map(n => `<p class="note ${n[0]}">${esc(n[1])}</p>`).join('')}${foot}`;
+}
+
+// ---------- tournaments ----------
+function vTour() {
+  const t = TODAY(), all = DB.matches.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const blk = m => { const mine = m.markers[S.me], iMark = Object.keys(m.markers).filter(pid => m.markers[pid] === S.me && P(pid)), out = [];
+    DB.rounds.forEach(r => { if (r.matchId !== m.id) return; const c = E.calcRound(r); if (!c.T.thru) return; out.push({ r, playerId: r.playerId, p: c.T.p, cb: c.T.cb, T: c.T, done: c.T.thru === c.T.holes }); }); E.rank(out);
+    return `<div class="sec"><div class="box tour"><p><b>${esc(m.name)}</b><br>${m.date === t ? 'Today' : fmtD(m.date)}${m.date >= t ? '<br>' + (mine ? 'Marker: ' + esc(nm(mine)) + '.' : 'No marker allotted.') + (iMark.length ? ' You mark ' + iMark.map(x => esc(nm(x))).join(', ') + '.' : '') : ''}</p></div>
+    ${out.length ? `<div class="colh"><span></span><span>Player</span><span>Thru</span><span>Gross</span><span>Pts</span></div><div class="rows" style="margin-top:2px">${boardRows(out, { gross: 1, sub: 1 })}</div>` : `<p class="fine" style="margin:8px 0 0">${m.date > t ? 'Not played yet.' : m.date === t ? 'No card yet.' : 'No cards.'}</p>`}</div>`; };
+  const now = all.filter(m => m.date === t), nxt = all.filter(m => m.date > t), old = all.filter(m => m.date < t).reverse();
+  const grp = (h, l) => l.length ? `<div class="sec"><h2>${h}</h2></div>` + l.map(blk).join('') : '';
+  return `<div class="bar"><button class="back" data-a="tab" data-t="home">${IC.back}Home</button></div><div class="pagehd"><h1>Tournaments</h1><p>Created by admin.</p></div>`
+    + (all.length ? grp('Today', now) + grp('Coming', nxt) + grp('Played', old) : '<p class="fine">None planned.</p>') + nav();
+}
+
+// ---------- tables ----------
+function vTables() {
+  const t = TODAY(), tb = S.tb, seg = `<div class="seg">${[['today', 'Today'], ['month', 'Month'], ['season', 'Season'], ['hcp', 'Handicaps']].map(x => `<button data-a="tb" data-t="${x[0]}" class="${tb === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>`;
+  let body = '';
+  if (tb === 'today') { const a = E.dayBoard(DB, t, '18'), b = E.dayBoard(DB, t, '9'), sent = DB.rounds.filter(r => r.date === t && r.sent).length;
+    body = `<p class="date">${fmtD(t)}. ${a.length + b.length} player${a.length + b.length === 1 ? '' : 's'} out, ${sent} card${sent === 1 ? '' : 's'} in.</p>` + (a.length ? `<div class="colh"><span></span><span>Player</span><span>Thru</span><span>Gross</span><span>Pts</span></div><div class="rows" style="margin:2px 8px 0">${boardRows(a, { gross: 1, sub: 1 })}</div>` : '<p class="fine">No 18-hole round today.</p>')
+      + (b.length ? `<div class="sec"><h2>9-hole rounds</h2></div><div class="rows" style="margin:6px 8px 0">${boardRows(b, { gross: 1, sub: 1 })}</div>` : '') + `<p class="fine">Most points leads. Gross: to par, total at finish. Red: under par. Ties: back 9, then last 6, 3, 1.</p>`; }
+  else if (tb === 'month' || tb === 'season') { const key = tb === 'month' ? S.tm : S.tm.slice(0, 4), st = E.standings(DB, key), lab = tb === 'month' ? `${MON[+key.slice(5, 7) - 1]} ${key.slice(0, 4)}` : 'Season ' + key;
+    body = `<div class="sec"><h2><button data-a="tm" data-n="${tb === 'month' ? -1 : -12}">Earlier</button><span>${lab}</span><button data-a="tm" data-n="${tb === 'month' ? 1 : 12}">Later</button></h2></div>` + (st.length ? `<div class="rows" style="margin:8px 8px 0">${st.map(x => `<div class="row${x.pos === 1 ? ' win' : ''}${x.playerId === S.me ? ' me' : ''}"><span class="pos">${x.pos}</span><div class="nm">${esc(nm(x.playerId))}<small>Best ${x.best.length} of ${x.n} round${x.n > 1 ? 's' : ''}: ${x.best.join(', ')}</small></div><span class="pt">${x.p}</span></div>`).join('')}</div>` : '<p class="fine">No approved 18-hole rounds.</p>') + '<p class="fine">Best 3 approved 18-hole rounds count.</p>'; }
+  else { const a = DB.players.filter(p => p.active).map(p => ({ p, h: H[p.id] })).sort((x, y) => (x.h.index == null ? 99 : x.h.index) - (y.h.index == null ? 99 : y.h.index));
+    body = `<div class="rows" style="margin:14px 8px 0">${a.map(x => `<div class="row${x.p.id === S.me ? ' me' : ''}"><div class="nm">${esc(x.p.name)}<small>${x.h.manual != null ? 'Set by admin' : x.h.rounds >= 3 ? 'From ' + Math.min(x.h.rounds, DB.settings.hcp === 'whs' ? 20 : 8) + ' round' + (x.h.rounds > 1 ? 's' : '') : (3 - x.h.rounds) + ' more round' + (3 - x.h.rounds > 1 ? 's' : '') + ' needed'}</small></div><span class="pt" style="min-width:64px">${x.h.index == null ? '\u2013' : x.h.index.toFixed(1)}</span></div>`).join('')}</div><p class="fine">${DB.settings.hcp === 'whs' ? 'Handicap: WHS, best of last 20.' : 'Handicap: average of last 8 approved rounds, from the 3rd.'} Hole capped at net double bogey.</p>`; }
+  return bar('Tables') + seg + body + nav();
+}
+
+// ---------- me ----------
+function stats(pid) {
+  const rs = DB.rounds.filter(r => r.playerId === pid && r.approved), r18 = rs.filter(r => r.kind === '18'), pts = r18.map(r => E.calcRound(r).T), d = { bi: 0, pa: 0, bo: 0, db: 0, n: 0 }; let drive = 0;
+  rs.forEach(r => { const g = E.eff(r), rg = E.RANGE[r.kind]; for (let i = rg[0]; i < rg[1]; i++) { const x = g[i] === -1 ? 99 : g[i] - r.holes[i].par; d.n++; if (x < 0) d.bi++; else if (x === 0) d.pa++; else if (x === 1) d.bo++; else d.db++; drive = Math.max(drive, +r.drives[i] || 0); } });
+  return { n: rs.length, n18: r18.length, avg: pts.length ? (pts.reduce((a, b) => a + b.p, 0) / pts.length).toFixed(1) : '\u2013', best: pts.length ? Math.max(...pts.map(x => x.p)) : '\u2013', gross: pts.length ? Math.round(pts.reduce((a, b) => a + b.g, 0) / pts.length) : '\u2013', d, drive };
+}
+function vMe() {
+  const p = P(S.me), h = H[p.id], s = stats(p.id), [y, mo] = S.cal.split('-').map(Number), first = new Date(y, mo - 1, 1), dim = new Date(y, mo, 0).getDate(), t = TODAY();
+  let cal = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span>${x}</span>`).join('') + '<i></i>'.repeat((first.getDay() + 6) % 7);
+  for (let d = 1; d <= dim; d++) { const ds = `${y}-${p2(mo)}-${p2(d)}`, played = roundOn(p.id, ds), mt = matchOn(ds); cal += `<button data-a="day" data-d="${ds}" class="${ds === t ? 'td ' : ''}${played ? 'pl ' : ''}${ds === S.day ? 'sel' : ''}" aria-label="${fmtD(ds)}">${d}${mt ? '<i>T</i>' : ''}</button>`; }
+  const dr = DB.rounds.filter(r => r.date === S.day), mt = matchOn(S.day), pct = k => s.d.n ? Math.round(s.d[k] / s.d.n * 100) + '%' : '\u2013';
+  return bar('Me') + `<div class="pagehd"><h1>${esc(p.name)}</h1><p>${h.index == null ? `No handicap. ${3 - h.rounds} more approved round${3 - h.rounds > 1 ? 's' : ''} needed. Playing off 0.` : `Handicap ${h.index.toFixed(1)}. Playing off ${E.playing(H, p.id)}.`}</p></div>
+  <div class="sec"><h2><button data-a="cal" data-n="-1">Earlier</button><span>${MON[mo - 1]} ${y}</span><button data-a="cal" data-n="1">Later</button></h2><div class="cal">${cal}</div>
+  <div class="box"><p><b>${fmtD(S.day)}</b>${mt ? `. ${esc(mt.name)}` : ''}</p>${dr.length ? `<p>${dr.map(r => `${esc(nm(r.playerId))} ${E.calcRound(r).T.p}${r.kind !== '18' ? ' (9 holes)' : ''}`).join(', ')}</p>` : ''}${dr.length ? '' : `<p>${S.day > t ? 'Nothing yet.' : 'No rounds.'}</p>`}</div>
+  <p class="fine" style="margin-left:0">Dark: played. T: tournament.</p></div>
+  <div class="sec"><h2>Stats</h2><div class="stat"><div><b>${s.n18}</b><span>18-hole rounds</span></div><div><b>${s.avg}</b><span>Average points</span></div><div><b>${s.best}</b><span>Best points</span></div></div>
+  <div class="stat" style="grid-template-columns:repeat(4,1fr)"><div><b>${pct('bi')}</b><span>Birdies</span></div><div><b>${pct('pa')}</b><span>Pars</span></div><div><b>${pct('bo')}</b><span>Bogeys</span></div><div><b>${pct('db')}</b><span>Worse</span></div></div>
+  ${h.hist.length ? `<p class="fine" style="margin-left:0">Last scores to par: ${h.hist.slice(-8).map(x => toPar(x.diff)).join(', ')}.${s.drive ? ' Longest drive ' + s.drive + ' yards.' : ''}</p>` : ''}</div>
+  <div class="sec"><h2>Change PIN</h2><label class="fld"><span>Current PIN</span><input class="in pin" id="cp0" type="password" inputmode="numeric" maxlength="4"></label><label class="fld"><span>New 4-digit PIN</span><input class="in pin" id="cp1" type="password" inputmode="numeric" maxlength="4"></label><p class="err" id="cpE"></p><button class="btn alt wide" data-a="pin">Change PIN</button></div>
+  <div class="sec"><h2>Glossary</h2><dl class="gl"><dt>Par</dt><dd>Strokes expected on a hole: 3, 4 or 5.</dd><dt>Stroke index</dt><dd>Hole difficulty, 1 hardest to 18 easiest. Decides where shots fall.</dd><dt>Handicap</dt><dd>Usual shots over par. Off 19: one shot a hole, two on the hardest.</dd><dt>Gross, net, points</dt><dd>Gross: strokes. Net: gross less shots. Points: 2 for net par, 1 more per stroke under, 1 less per stroke over, minimum 0.</dd><dt>Marker</dt><dd>Tournament only. Allotted by admin to record and endorse your card.</dd><dt>0, no score</dt><dd>Hole not finished. 0 points.</dd></dl></div>
+  <div class="sec"><button class="btn alt wide" data-a="logout">Sign out</button></div>` + nav();
+}
+
+// ---------- admin ----------
+function vAdmin() {
+  if (!S.adm) return bar('Admin', '') + `<div class="sec"><label class="fld"><span>Admin PIN</span><input class="in pin" id="adP" type="password" inputmode="numeric" maxlength="8"></label><p class="err" id="adE"></p><button class="btn pri wide" data-a="adLogin">Open admin</button></div>` + nav();
+  const seg = `<div class="seg">${[['inbox', 'Cards'], ['matches', 'Tournaments'], ['players', 'Players'], ['course', 'Course'], ['settings', 'Settings']].map(x => `<button data-a="at" data-t="${x[0]}" class="${S.at === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>`;
+  let b = '';
+  if (S.at === 'inbox') { const w = DB.rounds.filter(r => !r.approved && (r.sent || r.end === 'disputed')).sort((a, c) => c.date.localeCompare(a.date)), open = DB.rounds.filter(r => !r.approved && !r.sent && r.date < TODAY()), rec = DB.rounds.filter(r => r.approved).sort((a, c) => String(c.approvedAt).localeCompare(String(a.approvedAt))).slice(0, 8), isClean = r => E.complete(r) && !E.checks(r, course(r.courseId)).length && (!r.matchId || !E.cleanReason(DB, r)), clean = w.filter(isClean);
+    const row = (r, btns) => { const T = E.calcRound(r).T, why = r.approved || !r.matchId ? '' : E.cleanReason(DB, r), fl = E.checks(r, course(r.courseId)); return `<div class="row" style="flex-wrap:wrap"><div class="nm">${esc(nm(r.playerId))}<small>${shortD(r.date)}, ${KIND[r.kind].toLowerCase()}, ${T.thru} of ${T.holes} holes</small>${r.approved ? `<span class="chip ok">Approved${r.autoApproved ? ' on marker' : ''}</span>` : why ? `<span class="chip bad">${esc(why)}</span>` : fl.length ? '' : `<span class="chip ok">${r.matchId ? 'Clean' : 'Daily card, clean'}</span>`}${fl.slice(why && fl[0] === why ? 1 : 0).map(f => `<span class="chip bad">${esc(f)}</span>`).join('')}</div><span class="pt">${T.p}</span><div style="display:flex;gap:8px;width:100%;padding-bottom:6px">${btns}</div></div>`; };
+    b = `<div class="sec"><h2>Pending <span style="font:500 14px var(--ui)">${w.length}</span></h2>${clean.length > 1 ? `<button class="btn go wide" style="margin-top:6px" data-a="apAll">Approve ${clean.length} clean cards</button>` : ''}<div class="rows">${w.map(r => row(r, `<button class="btn go sm grow" data-a="ap" data-id="${r.id}" ${E.complete(r) ? '' : 'disabled'}>Approve</button><button class="btn alt sm" data-a="ret" data-id="${r.id}">Return</button><button class="btn alt sm" data-a="view" data-id="${r.id}">Card</button>`)).join('') || '<div class="row"><div class="nm"><small>None.</small></div></div>'}</div></div>
+    ${open.length ? `<div class="sec"><h2>Not sent</h2><div class="rows">${open.map(r => row(r, `<button class="btn alt sm" data-a="view" data-id="${r.id}">Card</button><button class="btn warn sm" data-a="delR" data-id="${r.id}">Delete</button>`)).join('')}</div></div>` : ''}
+    <div class="sec"><h2>Approved</h2><div class="rows">${rec.map(r => row(r, `<button class="btn alt sm" data-a="view" data-id="${r.id}">Card</button><button class="btn alt sm" data-a="ret" data-id="${r.id}">Reopen</button>`)).join('') || '<div class="row"><div class="nm"><small>None.</small></div></div>'}</div></div>`; }
+  else if (S.at === 'matches') { const e = S.edit, act = DB.players.filter(p => p.active);
+    b = e ? `<div class="sec"><h2>${e.id ? 'Edit tournament' : 'New tournament'}</h2><label class="fld"><span>Name</span><input class="in" id="mN" value="${esc(e.name)}" maxlength="40"></label><label class="fld"><span>Date</span><input class="in" id="mD" type="date" value="${e.date}"></label>
+      <h2 style="margin-top:16px">Markers <button data-a="pair">Auto pair</button></h2><p class="fine" style="margin:0">Marker enters and endorses. Auto pair: two players mark each other.</p>${act.map(p => `<label class="fld"><span>${esc(p.name)}: marker</span><select class="in" data-mk="${p.id}"><option value="">None</option>${act.filter(q => q.id !== p.id).map(q => `<option value="${q.id}"${e.markers[p.id] === q.id ? ' selected' : ''}>${esc(q.name)}</option>`).join('')}</select></label>`).join('')}
+      <p class="err" id="mE"></p><div style="display:flex;gap:8px"><button class="btn alt" data-a="mCancel">Cancel</button><button class="btn pri grow" data-a="mSave">Save</button></div></div>`
+      : `<div class="sec"><button class="btn pri wide" data-a="mNew">New tournament</button><div class="rows" style="margin-top:10px">${DB.matches.slice().sort((a, c) => c.date.localeCompare(a.date)).map(m => `<div class="row"><div class="nm">${esc(m.name)}<small>${fmtD(m.date)}, ${Object.values(m.markers).filter(Boolean).length} markers</small></div><button class="btn alt sm" data-a="mEdit" data-id="${m.id}">Edit</button><button class="btn warn sm" data-a="mDel" data-id="${m.id}">Delete</button></div>`).join('') || '<div class="row"><div class="nm"><small>None.</small></div></div>'}</div><p class="fine" style="margin-left:0">Other days: self-marked cards come to you.</p></div>`; }
+  else if (S.at === 'players') { const e = S.edit;
+    b = `<div class="sec"><h2>${e && e.id ? 'Edit player' : 'Add player'}</h2><label class="fld"><span>Name with rank</span><input class="in" id="pN" maxlength="40" value="${e ? esc(e.name) : ''}"></label><div style="display:flex;gap:10px"><label class="fld" style="flex:1"><span>4-digit PIN</span><input class="in" id="pP" inputmode="numeric" maxlength="4" value="${e ? esc(e.pin) : ''}"></label><label class="fld" style="flex:1"><span>Fixed handicap</span><input class="in" id="pF" inputmode="decimal" maxlength="4" placeholder="Automatic" value="${e ? esc(e.fixed) : ''}"></label></div><p class="err" id="pE"></p><div style="display:flex;gap:8px">${e ? '<button class="btn alt" data-a="pCancel">Cancel</button>' : ''}<button class="btn pri grow" data-a="pSave">${e && e.id ? 'Save player' : 'Add player'}</button></div>
+    <div class="rows" style="margin-top:14px">${DB.players.map(p => `<div class="row"><div class="nm">${esc(p.name)}${p.active ? '' : ' (removed)'}<small>PIN ${esc(p.pin)}, handicap ${H[p.id].index == null ? 'not yet' : H[p.id].index.toFixed(1)}${H[p.id].manual != null ? ' fixed' : ''}</small></div><button class="btn alt sm" data-a="pEdit" data-id="${p.id}">Edit</button><button class="btn ${p.active ? 'warn' : 'alt'} sm" data-a="pTog" data-id="${p.id}">${p.active ? 'Remove' : 'Restore'}</button></div>`).join('')}</div></div>`; }
+  else if (S.at === 'course') { const c = course();
+    b = `<div class="sec"><label class="fld"><span>Course name</span><input class="in" id="cN" value="${esc(c.name)}" maxlength="40"></label><h2 style="margin-top:14px">Holes</h2><p class="fine" style="margin:0">Yards, par, stroke index. Applies to new rounds only.</p>
+    ${c.holes.map((h, i) => `<div style="display:flex;gap:6px;align-items:center;margin-top:6px"><b style="font:500 24px var(--num);width:26px;padding-top:3px">${i + 1}</b><input class="in" style="height:42px" data-h="d${i}" inputmode="numeric" value="${h.d}" aria-label="Hole ${i + 1} yards"><input class="in" style="height:42px" data-h="p${i}" inputmode="numeric" value="${h.par}" aria-label="Hole ${i + 1} par"><input class="in" style="height:42px" data-h="s${i}" inputmode="numeric" value="${h.si}" aria-label="Hole ${i + 1} stroke index"></div>`).join('')}
+    <h2 style="margin-top:16px">Place check</h2><p class="fine" style="margin:0">Optional. If set, scores saved away from the course are flagged.</p><div style="display:flex;gap:8px"><label class="fld" style="flex:1"><span>Latitude</span><input class="in" id="cLa" value="${esc(c.lat)}"></label><label class="fld" style="flex:1"><span>Longitude</span><input class="in" id="cLo" value="${esc(c.lng)}"></label></div><button class="btn alt wide" style="margin-top:8px" data-a="cHere">Use my location</button>
+    <p class="err" id="cE"></p><button class="btn pri wide" data-a="cSave">Save course</button></div>`; }
+  else b = `<div class="sec"><h2>Approval</h2><div class="rows"><div class="row"><div class="nm">Auto-approve endorsed tournament cards<small>Only if complete and unflagged. Daily cards always come to you.</small></div><button class="btn ${DB.settings.auto ? 'go' : 'alt'} sm" data-a="setAuto">${DB.settings.auto ? 'On' : 'Off'}</button></div></div></div>
+    <div class="sec"><h2>Handicap method</h2><div class="seg" style="margin:6px 0 0"><button data-a="setH" data-t="last8" class="${DB.settings.hcp !== 'whs' ? 'on' : ''}">Average of last 8</button><button data-a="setH" data-t="whs" class="${DB.settings.hcp === 'whs' ? 'on' : ''}">WHS best of 20</button></div></div>
+    <div class="sec"><h2>Admin PIN</h2><label class="fld"><span>New PIN, 4 to 8 digits</span><input class="in" id="apN" inputmode="numeric" maxlength="8"></label><p class="err" id="apE"></p><button class="btn alt wide" data-a="setPin">Change admin PIN</button></div>
+    <div class="sec"><h2>Data</h2><button class="btn alt wide" data-a="csv">Export cards (CSV)</button><button class="btn alt wide" style="margin-top:8px" data-a="backup">Backup</button><p class="fine" style="margin-left:0">Master copy: the club Google Sheet. <span data-net>${netLabel()}</span>.</p></div>`;
+  return bar('Admin', `<button class="btn alt sm" data-a="adOut">${S.ao ? 'Sign out' : 'Close admin'}</button>`) + seg + b + nav();
+}
+
+// ---------- render ----------
+function R(keep) {
+  const y = window.scrollY; let h;
+  if (S.ao) { const r = S.view && DB.rounds.find(x => x.id === S.view); h = r ? vCard(r, true) : (S.view = null, vAdmin()); }
+  else if (!S.me) h = vLogin();
+  else if (S.view) { const r = DB.rounds.find(x => x.id === S.view); h = r ? vCard(r, true) + nav() : (S.view = null, vHome()); }
+  else h = S.tab === 'home' ? vHome() : S.tab === 'play' ? vPlay() : S.tab === 'tables' ? vTables() : S.tab === 'admin' ? vAdmin() : S.tab === 'tour' ? vTour() : vMe();
+  $('#app').innerHTML = h; window.scrollTo(0, keep ? y : 0);
+}
+const val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; }, msg = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+const curRound = () => S.play && roundOn(S.play.who, S.play.date);
+let advT;
+function locNow(r) { r.locs.push(S.pos ? { lat: S.pos.lat, lng: S.pos.lng, acc: S.pos.acc, t: Date.now() } : { lat: null, t: Date.now() }); if (r.locs.length > 60) r.locs.shift(); }
+function geo() { try { navigator.geolocation && navigator.geolocation.getCurrentPosition(p => { S.pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }; }, () => { }, { enableHighAccuracy: true, maximumAge: 60000, timeout: 15000 }); } catch (e) { } }
+
+const A_del = id => A.delR({ id });
+const A = {
+  async login() {
+    const who = val('lgN'), pin = val('lgP'); if (!who) return msg('lgE', 'Select name.'); if (!pin) return msg('lgE', 'Enter PIN.'); if (S.wait) return;
+    S.wait = true; msg('lgE', 'Signing in\u2026'); const keep = DB.names; DB = fresh(); DB.names = keep; CRED = { who, pin };
+    const out = await sync(); S.wait = false;
+    if (out !== 'ok') { CRED = null; DB = fresh(); DB.names = keep; return msg('lgE', out === 'auth' ? 'Wrong PIN.' : out === 'offline' ? 'No connection.' : 'Server error. Try again.' + (NET.err ? ' ' + NET.err : '')); }
+    try { localStorage.setItem(MEKEY, JSON.stringify(CRED)); } catch (e) { }
+    S.view = null; S.edit = null; S.play = null;
+    if (who === 'admin') { S.ao = true; S.adm = true; S.me = null; S.tab = 'admin'; } else { S.me = who; S.tab = 'home'; }
+    R();
+  },
+  logout(force) { if (force !== true && pending() && !confirm(pending() + ' change(s) not sent yet. Sign out and lose them?')) return; CRED = null; const keep = DB.names; DB = fresh(); DB.names = keep; store(); S.me = null; S.adm = false; S.ao = false; S.edit = null; S.play = null; S.view = null; NET.newPin = NET.newAdminPin = null; try { localStorage.removeItem(MEKEY); } catch (e) { } R(); names(); },
+  retry() { names(); },
+  tab(d) { S.tab = d.t; S.view = null; S.dispute = null; clearTimeout(advT); if (d.t === 'play') S.play = { who: S.me, hole: null, mode: 'hole', date: TODAY() }; R(); },
+  tours() { S.tab = 'tour'; S.view = null; R(); },
+  tables(d) { S.tab = 'tables'; S.tb = d.t; R(); }, tb(d) { S.tb = d.t; S.tm = TODAY().slice(0, 7); R(); },
+  tm(d) { const [y, m] = S.tm.split('-').map(Number), x = new Date(y, m - 1 + (+d.n), 1); S.tm = ymd(x).slice(0, 7); R(true); },
+  cal(d) { const [y, m] = S.cal.split('-').map(Number), x = new Date(y, m - 1 + (+d.n), 1); S.cal = ymd(x).slice(0, 7); R(true); }, day(d) { S.day = d.d; R(true); },
+  plan(d) { const i = DB.plans.findIndex(x => x.date === d.d && x.playerId === S.me); if (i >= 0) DB.plans.splice(i, 1); else DB.plans.push({ date: d.d, playerId: S.me, time: val('plT') }); DB.plans = DB.plans.filter(x => x.date >= addDays(TODAY(), -1)); save(); toast(i >= 0 ? 'Your name is off' : 'Your name is down for ' + fmtD(d.d)); R(true); },
+  start(d) { const t = TODAY(), m = matchOn(t); if (roundOn(S.me, t)) return R(); newRound(S.me, { date: t, kind: m ? '18' : d.k, matchId: m ? m.id : null, markerId: m ? m.markers[S.me] || null : null, courseId: m ? m.courseId : null }); save(); geo(); S.play = { who: S.me, hole: null, mode: 'hole', date: t }; R(); },
+  who(d) { clearTimeout(advT); S.play = { who: d.id, hole: S.play && S.play.mode === 'hole' ? S.play.hole : null, mode: 'hole', date: TODAY() }; const r = curRound(); if (r && S.play.hole != null) { const rg = E.RANGE[r.kind]; if (S.play.hole < rg[0] || S.play.hole >= rg[1]) S.play.hole = null; } if (!r && d.id === S.me) S.play.hole = null; R(); },
+  mark(d) { S.tab = 'play'; S.play = { who: d.id, hole: null, mode: 'hole', date: d.d || TODAY() }; const r = roundOn(d.id, S.play.date); if (r && (r.sent || E.complete(r))) S.play.mode = 'card'; R(); },
+  mycard(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r) return; S.tab = 'play'; S.play = { who: S.me, hole: null, mode: 'card', date: r.date }; R(); },
+  mode(d) { clearTimeout(advT); S.play.mode = d.m; if (d.m === 'hole' && S.play.hole == null) S.play.hole = E.RANGE[curRound().kind][0]; R(); },
+  jump(d) { clearTimeout(advT); const r = curRound(), rg = E.RANGE[r.kind], h = +d.h; if (h < rg[0] || h >= rg[1]) return; S.play.hole = h; S.play.mode = 'hole'; R(); },
+  score(d) { const r = curRound(), pl = S.play, asM = pl.who !== S.me, i = pl.hole, v = +d.v; if (!r || r.approved || (!asM && r.sent)) return; const arr = asM ? r.mk : r.gross, was = arr[i]; if (v < -1 || v === 0 || v > 30) return;
+    arr[i] = v; (asM ? r.mkTimes : r.times)[i] = new Date().toISOString(); locNow(r); if (r.end === 'disputed' || (r.end === 'ok' && !r.endAuto)) { r.end = null; r.endNote = ''; } touch(r); if (navigator.vibrate) navigator.vibrate(15); R(true);
+    clearTimeout(advT); const rg = E.RANGE[r.kind]; if (was == null && v < 10 && i < rg[1] - 1 && !(( asM ? r.gross : r.mk)[i] != null && (asM ? r.gross : r.mk)[i] !== v)) advT = setTimeout(() => { if (S.tab === 'play' && S.play === pl && pl.hole === i && pl.mode === 'hole') { pl.hole = i + 1; R(); } }, 1100); },
+  send(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || !E.complete(r)) return; r.sent = true; r.sentAt = new Date().toISOString(); touch(r); toast(r.approved ? 'Sent and approved' : r.markerId ? 'Sent to ' + nm(r.markerId) : 'Sent to admin'); R(); },
+  unsend(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || r.approved) return; r.sent = false; if (r.end === 'ok' && !r.endAuto) r.end = null; touch(r); R(); },
+  endorse(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || r.markerId !== S.me || !E.complete(r) || E.differs(r).length) return; r.end = 'ok'; r.endAuto = false; r.endAt = new Date().toISOString(); r.endNote = ''; if (!r.sent) { r.sent = true; r.sentAt = r.endAt; } touch(r); toast(r.approved ? 'Endorsed and approved' : 'Endorsed'); R(); },
+  dispute(d) { S.dispute = d.id; R(); setTimeout(() => { const e = $('#dsN'); if (e) e.focus(); }, 50); }, nodispute() { S.dispute = null; R(); },
+  disputeSend(d) { const r = DB.rounds.find(x => x.id === d.id), n = val('dsN'); if (!n) return msg('dsE', 'Give a reason.'); r.end = 'disputed'; r.endAuto = false; r.endNote = n.slice(0, 200); r.sent = false; S.dispute = null; touch(r); toast('Dispute sent'); S.tab = 'home'; R(); },
+  view(d) { S.view = d.id; R(); }, closeview() { S.view = null; R(); },
+  async pin() { const a = val('cp0'), b = val('cp1'); if (CRED.pin !== a) return msg('cpE', 'Wrong current PIN.'); if (!/^\d{4}$/.test(b)) return msg('cpE', 'New PIN: 4 digits.'); NET.newPin = b; msg('cpE', 'Saving\u2026'); const o = await sync(); if (NET.newPin) { NET.newPin = null; return msg('cpE', o === 'offline' ? 'No connection.' : 'Not saved. Try again.'); } toast('PIN changed'); R(true); },
+  admin() { S.tab = 'admin'; R(); }, adLogin() { if (val('adP') !== DB.settings.adminPin) return msg('adE', 'Wrong PIN.'); S.adm = true; R(); }, adOut() { if (S.ao) return A.logout(); S.adm = false; S.tab = 'me'; S.edit = null; R(); }, at(d) { S.at = d.t; S.edit = null; R(); },
+  ap(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || !E.complete(r)) return; r.approved = true; r.sent = true; r.autoApproved = false; r.approvedAt = new Date().toISOString(); save(); toast('Approved'); R(true); },
+  apAll() { let n = 0; DB.rounds.forEach(r => { if (!r.approved && r.sent && E.complete(r) && !E.checks(r, course(r.courseId)).length && (!r.matchId || !E.cleanReason(DB, r))) { r.approved = true; r.approvedAt = new Date().toISOString(); n++; } }); save(); toast(n + ' cards approved'); R(true); },
+  ret(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r) return; r.approved = false; r.autoApproved = false; r.sent = false; if (r.end === 'ok' && !r.endAuto) r.end = null; r.heldByAdmin = true; save(); toast('Returned to ' + nm(r.playerId)); R(true); },
+  delR(d) { if (!confirm('Delete this card?')) return; DB.rounds = DB.rounds.filter(x => x.id !== d.id); delete DB.snap[d.id]; (DB.dels = DB.dels || []).push(d.id); save(); R(true); },
+  mNew() { S.edit = { id: '', name: '', date: TODAY(), markers: {} }; R(); }, mEdit(d) { S.edit = JSON.parse(JSON.stringify(DB.matches.find(m => m.id === d.id))); R(); }, mCancel() { S.edit = null; R(); },
+  mRead() { const e = S.edit; e.name = val('mN'); e.date = val('mD'); document.querySelectorAll('[data-mk]').forEach(s => { e.markers[s.dataset.mk] = s.value; }); },
+  pair() { A.mRead(); const a = DB.players.filter(p => p.active).map(p => p.id), e = S.edit; e.markers = {}; for (let i = 0; i + 1 < a.length; i += 2) { e.markers[a[i]] = a[i + 1]; e.markers[a[i + 1]] = a[i]; } if (a.length % 2 && a.length > 2) { const n = a.length; e.markers[a[n - 1]] = a[n - 3]; e.markers[a[n - 2]] = a[n - 1]; } R(true); },
+  mSave() { A.mRead(); const e = S.edit; if (!e.name) return msg('mE', 'Name required.'); if (!/^\d{4}-\d\d-\d\d$/.test(e.date)) return msg('mE', 'Date required.'); if (DB.matches.some(m => m.date === e.date && m.id !== e.id)) return msg('mE', 'Date already has a tournament.');
+    if (!e.id) { e.id = 't' + uid(); e.courseId = course().id; DB.matches.push(e); } else Object.assign(DB.matches.find(m => m.id === e.id), e);
+    DB.rounds.forEach(r => { if (r.date !== e.date || r.approved) return; r.matchId = e.id; const mk = e.markers[r.playerId] || null; if (mk !== r.markerId) { r.markerId = mk; r.mk = blank(); r.mkTimes = blank(); r.end = null; E.settle(DB, r, new Date().toISOString()); } }); S.edit = null; save(); toast('Tournament saved'); R(); },
+  mDel(d) { if (!confirm('Delete tournament? Cards stay.')) return; DB.matches = DB.matches.filter(m => m.id !== d.id); save(); R(); },
+  pEdit(d) { S.edit = Object.assign({}, P(d.id)); R(); }, pCancel() { S.edit = null; R(); },
+  pSave() { const n = val('pN'), pin = val('pP'), f = val('pF'), id = S.edit && S.edit.id; if (!n) return msg('pE', 'Name required.'); if (!/^\d{4}$/.test(pin)) return msg('pE', 'PIN: 4 digits.'); if (f !== '' && (isNaN(+f) || +f < -5 || +f > 54)) return msg('pE', 'Fixed handicap: up to 54, or blank.');
+    if (id) Object.assign(P(id), { name: n, pin, fixed: f }); else DB.players.push({ id: 'p' + uid(), name: n, pin, fixed: f, active: true }); S.edit = null; save(); toast('Saved'); R(); },
+  pTog(d) { const p = P(d.id); p.active = !p.active; save(); R(true); },
+  cHere() { if (!navigator.geolocation) return msg('cE', 'No location on this device.'); navigator.geolocation.getCurrentPosition(p => { $('#cLa').value = p.coords.latitude.toFixed(5); $('#cLo').value = p.coords.longitude.toFixed(5); }, () => msg('cE', 'Location off.')); },
+  cSave() { const c = course(), hs = []; for (let i = 0; i < 18; i++) { const g = k => +(($(`[data-h="${k}${i}"]`) || {}).value); hs.push({ d: g('d'), par: g('p'), si: g('s') }); }
+    if (hs.some(h => !(h.d > 0 && h.d < 800) || [3, 4, 5, 6].indexOf(h.par) < 0)) return msg('cE', 'Each hole: yards and par 3 to 6.'); if (hs.map(h => h.si).sort((a, b) => a - b).join() !== Array.from({ length: 18 }, (_, i) => i + 1).join()) return msg('cE', 'Stroke index: 1 to 18, once each.');
+    const la = val('cLa'), lo = val('cLo'); if ((la === '') !== (lo === '') || (la !== '' && (isNaN(+la) || isNaN(+lo)))) return msg('cE', 'Give both latitude and longitude, or neither.'); c.name = val('cN') || c.name; c.holes = hs; c.lat = la; c.lng = lo; save(); toast('Course saved'); R(true); },
+  setAuto() { DB.settings.auto = !DB.settings.auto; save(); R(true); }, setH(d) { DB.settings.hcp = d.t; save(); R(true); },
+  async setPin() { const n = val('apN'); if (!/^\d{4,8}$/.test(n)) return msg('apE', '4 to 8 digits.'); NET.newAdminPin = n; msg('apE', 'Saving\u2026'); const o = await sync(); if (NET.newAdminPin) { NET.newAdminPin = null; return msg('apE', o === 'offline' ? 'No connection.' : 'Not saved. Try again.'); } toast('Admin PIN changed'); R(true); },
+  csv() { const q = s => '"' + String(s).replace(/"/g, '""') + '"', L = [['Date', 'Player', 'Round', 'Handicap', 'Gross', 'Net', 'Points', 'Marker', 'Status'].concat(Array.from({ length: 18 }, (_, i) => 'H' + (i + 1))).join(',')];
+    DB.rounds.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(r => { const T = E.calcRound(r).T, g = E.eff(r); L.push([r.date, q(nm(r.playerId)), KIND[r.kind], r.ph, T.g, T.n, T.p, q(r.markerId ? nm(r.markerId) : ''), q(status(r)[1])].concat(g.map(x => x == null ? '' : x === -1 ? 0 : x)).join(',')); }); dl('GunnersTee_cards.csv', L.join('\n'), 'text/csv'); },
+  backup() { dl('GunnersTee_backup_' + TODAY() + '.json', JSON.stringify(DB), 'application/json'); }
+};
+function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const f = A[b.dataset.a]; if (f) f(b.dataset, b); });
+document.addEventListener('input', e => { const t = e.target, k = t.dataset && t.dataset.i; if (k === 'pin') { const ad = val('lgN') === 'admin'; t.value = t.value.replace(/\D/g, '').slice(0, ad ? 8 : 4); if (!ad && t.value.length === 4 && val('lgN')) A.login(); } if (k === 'drive') { t.value = t.value.replace(/\D/g, '').slice(0, 3); const r = curRound(); if (r && !r.sent && !r.approved && S.play.who === S.me) { r.drives[S.play.hole] = t.value ? +t.value : null; save(); } } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lgP') A.login(); if (e.key === 'Enter' && e.target.id === 'adP') A.adLogin(); });
+load(); R(); if (CRED) sync(); else names();
+setInterval(() => { if (CRED && !document.hidden) sync(); }, 40000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && CRED) sync(); });
+window.addEventListener('online', () => { if (CRED) sync(); else names(); });
+</script></body></html>
