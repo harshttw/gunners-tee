@@ -126,7 +126,52 @@ html{background:#C9D2C3}
 .pagehd h1{color:var(--ink)}.pagehd{border-bottom:3px solid var(--brass);margin:0 20px;padding:16px 0 8px}
 .live{color:var(--red)}
 .box.tour{border-top-color:var(--brass);background:var(--brassbg)}.box.tour b{font:600 30px/1 var(--num)}
-</style></head><body><div id="app"></div><div id="toast" role="status"></div>
+
+.seg.seg3{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}.seg.seg3 button:nth-child(3n){border-right:0}.seg.seg3 button:nth-child(-n+3){border-bottom:1px solid var(--fair)}
+
+/* opening animation: plays once when the app is opened, about 1.8 s, tap to skip */
+#splash{position:fixed;inset:0;z-index:1000;background:var(--ink);display:flex;align-items:center;justify-content:center;transition:opacity .32s ease,transform .32s ease}
+#splash.out{opacity:0;transform:translateY(-14px);pointer-events:none}
+#splash .sp-in{text-align:center;color:#fff;padding-bottom:8vh}
+#splash h1{font-family:var(--num);font-weight:600;font-size:60px;line-height:.9;margin-top:16px;opacity:0;animation:spUp .42s cubic-bezier(.2,.7,.2,1) .62s forwards}
+#splash p{color:#C9D0DC;margin-top:6px;opacity:0;animation:spUp .42s cubic-bezier(.2,.7,.2,1) .74s forwards}
+#splash .sp-l{display:block;height:5px;width:168px;margin:14px auto 0;background:var(--red);transform:scaleX(0);transform-origin:left;animation:spBar .4s cubic-bezier(.2,.7,.2,1) .8s forwards}
+#splash .sp-l.g{height:3px;margin-top:0;background:var(--brass);animation-delay:.9s}
+#splash svg{overflow:visible}#splash svg *{transform-box:fill-box;transform-origin:center}
+#splash .d{opacity:0;animation:spDisc .38s cubic-bezier(.2,.8,.2,1) forwards}
+#splash .n{opacity:0;animation:spDisc .34s cubic-bezier(.2,.8,.2,1) .1s forwards}
+#splash .rg{stroke-dasharray:44;stroke-dashoffset:44;animation:spDraw .4s ease-out .24s forwards}
+#splash .t{opacity:0;animation:spTick .3s ease-out .3s forwards}
+#splash .t1{--x:0px;--y:-7px}#splash .t2{--x:0px;--y:7px}#splash .t3{--x:-7px;--y:0px}#splash .t4{--x:7px;--y:0px}
+#splash .bx{opacity:0;animation:spX .5s cubic-bezier(.3,.5,.5,1) .5s forwards}
+#splash .ball{animation:spY .62s linear .5s both}
+@keyframes spUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes spBar{to{transform:scaleX(1)}}
+@keyframes spDisc{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spTick{from{opacity:0;transform:translate(var(--x),var(--y))}to{opacity:1;transform:none}}
+@keyframes spX{0%{opacity:0;transform:translateX(-44px)}12%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes spY{0%{transform:translateY(-34px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}62%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.5,1)}80%{transform:translateY(-4px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+
+/* v4.3 readable text: nothing a player reads is under 13.5 px; the dense score table keeps its size so it still fits a small phone */
+.key span{font-size:13.5px;height:15px}.strip small{font-size:12.5px}
+.sum span,.legend,.live{font-size:14px}.row .nm small{font-size:14.5px}.nav button{font-size:13.5px}.colh{font-size:13.5px}
+.fine{font-size:14.5px}.cal span{font-size:13.5px}.stat span{font-size:13.5px}.chip{font-size:13.5px}.hgrid label{font-size:13.5px}
+.sec h2 button{padding:14px 2px;margin:-14px 0}
+html.big #app{zoom:1.12}
+
+/* v4.5 */
+button,.key,.btn,a,select,input{touch-action:manipulation} /* quick taps do not zoom the page */
+button.saved{min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+
+/* share: the picture shown before it is sent */
+#shareBox{position:fixed;inset:0;z-index:900;background:rgba(10,16,30,.86);display:flex;align-items:center;justify-content:center;padding:14px}
+#shareBox .sb-in{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;max-height:100%}
+#shareBox img{width:100%;height:auto;max-height:calc(100vh - 150px);object-fit:contain;border-radius:10px}
+#shareBox .sb-btn{display:flex;gap:8px;flex-wrap:wrap}#shareBox .btn{min-height:48px}#shareBox .btn.alt{background:#fff}
+#shareBox a.btn{text-decoration:none;color:#fff}#shareBox a.btn.alt{color:var(--ink)}
+</style></head><body><div id="splash" aria-hidden="true"><div class="sp-in"><svg width="124" height="124" viewBox="0 0 64 64"><circle class="d" cx="32" cy="32" r="31" fill="#fff"/><circle class="n" cx="32" cy="30" r="15" fill="#14213D"/><g stroke="#FF6B77" stroke-width="2.6" fill="none" stroke-linecap="round"><circle class="rg" cx="32" cy="30" r="7"/><path class="t t1" d="M32 9v9"/><path class="t t2" d="M32 42v9"/><path class="t t3" d="M11 30h9"/><path class="t t4" d="M44 30h9"/></g><g class="bx"><circle class="ball" cx="32" cy="30" r="3.4" fill="#fff" stroke="#14213D" stroke-width="0.9"/></g></svg><h1>Gunners Tee</h1><p>AEPDTA golf scores</p><i class="sp-l"></i><i class="sp-l g"></i></div></div><div id="app"></div><div id="toast" role="status"></div>
 <script>
 /* Gunners Tee v3 — scoring rules. No screen code here, so it can be tested on its own and reused by a server later. */
 var E = (function () {
@@ -178,34 +223,41 @@ var E = (function () {
   function byDate(a, b) { return String(a.date).localeCompare(String(b.date)) || String(a.created).localeCompare(String(b.created)); }
   function handicaps(db) {
     var H = {}, meth = db.settings.hcp === 'whs' ? whsIndex : last8Index;
-    db.players.forEach(function (p) { H[p.id] = { index: null, auto: null, rounds: 0, hist: [], diffs: [], pend: null, manual: p.fixed != null && p.fixed !== '' ? Number(p.fixed) : null }; });
+    db.players.forEach(function (p) { H[p.id] = { index: null, auto: null, rounds: 0, hist: [], diffs: [], pend: null, manual: p.fixed != null && p.fixed !== '' ? Number(p.fixed) : null, start: p.start != null && p.start !== '' ? Number(p.start) : null }; });
     db.rounds.filter(function (r) { return r.approved && complete(r); }).sort(byDate).forEach(function (r) {
       var h = H[r.playerId]; if (!h) return;
-      var cur = h.manual != null ? h.manual : h.auto, g = eff(r), rg = rangeOf(r), adj = 0, par = 0;
+      var cur = h.manual != null ? h.manual : h.auto != null ? h.auto : h.start, g = eff(r), rg = rangeOf(r), adj = 0, par = 0;
       for (var i = rg[0]; i < rg[1]; i++) { var hl = r.holes[i], cap = cur == null ? hl.par + 5 : hl.par + 2 + strokesRec(Math.round(cur), hl.si); adj += g[i] === -1 ? cap : Math.min(g[i], cap); par += hl.par; }
       var d = adj - par;
       if (r.kind !== '18') { if (h.pend == null) { h.pend = d; return; } d += h.pend; h.pend = null; } // two nines make one 18-hole score
       h.diffs.push(d); h.auto = meth(h.diffs); h.rounds = h.diffs.length; h.hist.push({ date: r.date, diff: d, index: h.auto });
     });
-    for (var k in H) H[k].index = H[k].manual != null ? H[k].manual : H[k].auto;
+    for (var k in H) H[k].index = H[k].manual != null ? H[k].manual : H[k].auto != null ? H[k].auto : H[k].start;
     return H;
   }
   function playing(H, pid) { var h = H[pid]; return h && h.index != null ? Math.round(h.index) : 0; }
 
   // ---- fair-play checks on one card ----
   function distM(a, b) { var R = 6371000, t = Math.PI / 180, dl = (b.lat - a.lat) * t, dg = (b.lng - a.lng) * t, x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * R * Math.asin(Math.sqrt(x)); }
-  function localDay(ms) { var d = new Date(ms), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function localDay(ms) { return new Date(ms + 330 * 60000).toISOString().slice(0, 10); } // the date in India, whatever time zone the device or server is set to
   function checks(r, course) {
     var flags = [], t = (r.times || []).concat(r.mkTimes || []).filter(Boolean).map(function (x) { return new Date(x).getTime(); }).filter(function (x) { return !isNaN(x); }).sort(function (a, b) { return a - b; });
-    var own = (r.times || []).filter(Boolean).map(function (x) { return new Date(x).getTime(); }).sort(function (a, b) { return a - b; });
+    var own = []; for (var j = 0; j < 18; j++) { var tm = (r.times && r.times[j]) || (r.rx && r.rx[j]); if (tm) { tm = new Date(tm).getTime(); if (!isNaN(tm)) own.push(tm); } } own.sort(function (a, b) { return a - b; }); // the phone's time for each score, or the server's if the phone sent none
     if (own.length >= 6) { var span = Math.round((own[own.length - 1] - own[0]) / 60000); if (span / (own.length - 1) < 3) flags.push(own.length + ' holes entered within ' + span + ' min, faster than play on the course'); }
+    var rxs = (r.rx || []).concat(r.mrx || []).filter(Boolean).map(function (x) { return new Date(x).getTime(); }).filter(function (x) { return !isNaN(x); });
+    t = t.concat(rxs).sort(function (a, b) { return a - b; });
     if (t.length && (localDay(t[0]) !== r.date || localDay(t[t.length - 1]) !== r.date)) flags.push('Entered on a different day');
+    var late = 0, ahead = 0;
+    [[r.times, r.rx], [r.mkTimes, r.mrx]].forEach(function (p) { if (!p[0] || !p[1]) return; for (var i = 0; i < 18; i++) { var a = p[0][i] ? new Date(p[0][i]).getTime() : NaN, b = p[1][i] ? new Date(p[1][i]).getTime() : NaN; if (isNaN(a) || isNaN(b)) continue; if (b - a > 20 * 60000) late++; else if (a - b > 5 * 60000) ahead++; } });
+    if (late) flags.push(late + ' score' + (late > 1 ? 's' : '') + ' sent over 20 min after entry (no signal, or entered later)');
+    if (ahead) flags.push('Phone clock ahead on ' + ahead + ' score' + (ahead > 1 ? 's' : ''));
     var c = course || {};
     if (c.lat !== '' && c.lat != null && c.lng !== '' && c.lng != null) {
       var L = r.locs || [], w = L.filter(function (x) { return x && x.lat != null; }), away = 0, far = 0, ctr = { lat: Number(c.lat), lng: Number(c.lng) }, rad = Number(c.radius) || 1500;
       w.forEach(function (x) { var d = distM(ctr, x) - Math.min(Number(x.acc) || 0, 100); if (d > rad) { away++; far = Math.max(far, d); } });
       if (away) flags.push(away + ' of ' + L.length + ' saves made away from the course (up to ' + (far / 1000).toFixed(1) + ' km)');
       if (!w.length) flags.push('No location on any save (GPS off or not allowed)');
+      else if (w.length * 2 < L.length) flags.push((L.length - w.length) + ' of ' + L.length + ' saves had no position');
     }
     return flags;
   }
@@ -257,11 +309,11 @@ const KEY = 'gt4_cache_v1', MEKEY = 'gt4_cred';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const p2 = n => String(n).padStart(2, '0'), ymd = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
-const TODAY = () => ymd(new Date()), addDays = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
+const TODAY = () => new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10), addDays = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return ymd(d); };
 const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const fmtD = s => { const d = new Date(s + 'T12:00'); return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`; };
 const shortD = s => { const d = new Date(s + 'T12:00'); return `${d.getDate()} ${MON[d.getMonth()].slice(0, 3)}`; };
-const hhmm = iso => { const d = new Date(iso); return `${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+const hhmm = iso => { const t = new Date(iso).getTime(); return isNaN(t) ? '' : new Date(t + 330 * 60000).toISOString().slice(11, 16); };
 const uid = () => 'x' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
 const toPar = n => n === 0 ? 'E' : n > 0 ? '+' + n : '\u2212' + Math.abs(n);
 const KIND = { '18': '18 holes', F9: 'Front nine', B9: 'Back nine' };
@@ -292,7 +344,7 @@ function newRound(pid, o) {
 }
 function touch(r) { E.settle(DB, r, new Date().toISOString()); save(); }
 
-const fresh = () => ({ v: 4, settings: { auto: true, hcp: 'last8' }, courses: [JSON.parse(JSON.stringify(E.COURSE))], players: [], matches: [], rounds: [], plans: [], names: [], since: '', rev: null, snap: {}, asnap: '', dels: [] });
+const fresh = () => ({ v: 4, settings: { auto: true, hcp: 'last8' }, courses: [JSON.parse(JSON.stringify(E.COURSE))], players: [], matches: [], rounds: [], plans: [], names: [], notices: [], rej: [], since: '', rev: null, epoch: null, owner: '', snap: {}, asnap: '', dels: [] });
 function load() {
   try { DB = JSON.parse(localStorage.getItem(KEY)); } catch (e) { DB = null; }
   if (!DB || DB.v !== 4) DB = fresh();
@@ -302,57 +354,83 @@ function load() {
 }
 
 // ---------- link to the club sheet ----------
-let CRED = null; const NET = { busy: false, off: false, t: null, err: '', again: false, newPin: null, newAdminPin: null };
-const sig = r => [r.kind, r.gross, r.mk, r.drives, r.sent ? 1 : 0, r.end || '', r.endNote || '', r.approved ? 1 : 0, r.markerId || '', r.matchId || '', r.heldByAdmin ? 1 : 0].join('|');
-const asig = () => JSON.stringify([DB.players, DB.matches, DB.courses[0], DB.settings]);
+let CRED = null; const NET = { busy: false, off: false, t: null, err: '', again: false, newPin: null, pinOld: null, newAdminPin: null, pinErr: '', archive: false, archived: null };
+const sig = r => [r.kind, r.gross, r.mk, r.drives, r.sent ? 1 : 0, r.end || '', r.endNote || '', r.approved ? 1 : 0, r.markerId || '', r.matchId || '', r.heldByAdmin ? 1 : 0, (r.edits || []).length, (r.locs || []).filter(l => l && l.lat != null).length + '/' + (r.locs || []).length].join('|');
+const asig = () => JSON.stringify([DB.players, DB.matches, DB.courses[0], DB.settings, DB.notices || []]);
 const dirty = () => DB.rounds.filter(r => DB.snap[r.id] !== sig(r));
-const pending = () => dirty().length + (DB.dels || []).length + (CRED && CRED.who === 'admin' && DB.asnap && DB.asnap !== asig() ? 1 : 0) + (NET.newPin || NET.newAdminPin ? 1 : 0);
+const unsent = () => dirty().length + (DB.dels || []).length;
+const pending = () => unsent() + (CRED && CRED.who === 'admin' && DB.asnap && DB.asnap !== asig() ? 1 : 0) + (NET.newPin || NET.newAdminPin || NET.archive ? 1 : 0);
 const netLabel = () => { const n = pending(); return NET.off ? (n ? `Offline, ${n} to send` : 'Offline') : n ? 'Sending' : 'Saved'; };
 function later(ms) { clearTimeout(NET.t); NET.t = setTimeout(sync, ms); }
-async function call(body) { const res = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); if (!res.ok) throw new Error('http ' + res.status); return res.json(); }
+const LOCALMODE = API === 'local'; // the offline demo carries its own copy of the server rules
+async function call(body) {
+  if (LOCALMODE) return LOCAL.post(body);
+  const res = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); // fails only when the server cannot be reached at all
+  let tx = ''; try { tx = await res.text(); } catch (e) { }
+  try { const o = JSON.parse(tx); if (o && typeof o === 'object') return o; } catch (e) { }
+  return { ok: false, err: 'server', msg: res.ok ? 'unexpected reply' : 'error ' + res.status };
+}
+const offMsg = () => typeof navigator !== 'undefined' && navigator.onLine === false ? 'No internet connection.' : 'Internet is on, but the score server did not answer. Tell the admin.';
 function typing() { const a = document.activeElement; return !!(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) || !!S.edit || !!S.dispute; }
 function paint() { const e = document.querySelector('[data-net]'); if (e) e.textContent = netLabel(); }
+function signedOut(text) { // the server no longer accepts this phone: back to sign-in, but unsent scores stay on the phone and go up after the next sign-in
+  CRED = null; try { localStorage.removeItem(MEKEY); } catch (e) { } store(); S.me = null; S.adm = false; S.ao = false; S.needPin = false; S.edit = null; S.play = null; S.view = null; S.stats = null; S.lg = null; R(); toast(text || 'Signed out. Sign in again.');
+}
 async function sync() {
   if (!CRED) return 'none'; if (NET.busy) { NET.again = true; return 'busy'; }
   NET.busy = true; clearTimeout(NET.t);
-  const cred = CRED, d = dirty(), sent = {}, dels = (DB.dels || []).slice(); d.forEach(r => { sent[r.id] = sig(r); });
-  const body = { op: 'sync', who: cred.who, pin: cred.pin, since: DB.since || '', rev: DB.rev, rounds: d.concat(dels.map(id => ({ id, deleted: true }))) };
-  let aS = null; const isA = cred.who === 'admin';
-  if (isA && DB.since) { aS = asig(); if (aS !== DB.asnap || NET.newAdminPin) { body.admin = { players: DB.players, matches: DB.matches, course: DB.courses[0], settings: DB.settings }; if (NET.newAdminPin) body.admin.adminPin = NET.newAdminPin; } }
-  const np = NET.newPin, nap = NET.newAdminPin; if (np && !isA) body.newPin = np;
+  const cred = CRED, isA = cred.who === 'admin', first = isA && S.needPin, d = first ? [] : dirty(), sent = {}, dels = first ? [] : (DB.dels || []).slice(); d.forEach(r => { sent[r.id] = sig(r); });
+  const body = { op: 'sync', who: cred.who, since: DB.since || '', rev: DB.rev, epoch: DB.epoch, rounds: d.concat(dels.map(id => ({ id, deleted: true }))) };
+  if (cred.tok) body.tok = cred.tok; else { body.pin = cred.pin; body.login = true; }
+  let aS = null; const np = NET.newPin, nap = NET.newAdminPin, arc = NET.archive;
+  if (first) { if (nap) body.admin = { adminPin: nap }; }
+  else if (isA && DB.since) { aS = asig(); if (aS !== DB.asnap) body.admin = { players: DB.players, matches: DB.matches, course: DB.courses[0], settings: DB.settings, notices: DB.notices || [], rejected: (DB.rej || []).slice() }; if (nap) body.admin = Object.assign(body.admin || {}, { adminPin: nap }); if (arc) body.admin = Object.assign(body.admin || {}, { archive: true }); }
+  if (np && !isA) { body.newPin = np; body.pinOld = NET.pinOld; }
   let out = 'ok';
   try {
     const res = await call(body);
     if (CRED !== cred) out = 'stale';
-    else if (!res.ok) { out = res.err || 'server'; NET.err = res.msg || ''; if (res.err === 'auth' && DB.since) { A.logout(true); toast('Signed out. Sign in again.'); } }
+    else if (!res.ok) { out = res.err || 'server'; NET.err = res.msg || ''; if (res.err === 'auth' && DB.since && !S.wait) signedOut(); }
     else {
-      NET.off = false; NET.err = '';
-      if (np && !isA) { CRED.pin = np; NET.newPin = null; } if (nap && isA) { CRED.pin = nap; NET.newAdminPin = null; }
-      if (np || nap) { try { localStorage.setItem(MEKEY, JSON.stringify(CRED)); } catch (e) { } }
+      NET.off = false; NET.err = ''; NET.pinErr = res.pinErr || '';
+      if (res.tok) { cred.tok = res.tok; delete cred.pin; try { localStorage.setItem(MEKEY, JSON.stringify(cred)); } catch (e) { } }
+      if (arc) { NET.archive = false; NET.archived = res.archived == null ? null : res.archived; }
+      if (isA) S.needPin = !!res.setPin;
       if (!res.same) apply(res, sent, aS, dels, isA);
     }
   } catch (e) { NET.off = true; out = 'offline'; }
+  if (np) { NET.newPin = null; NET.pinOld = null; } if (nap) NET.newAdminPin = null;
   NET.busy = false; paint();
   if (NET.again || (out === 'ok' && pending())) { NET.again = false; later(800); }
   return out;
 }
 function apply(res, sent, aS, dels, isA) {
   let ch = false;
-  if (!isA || !DB.asnap || aS === asig()) { const b = asig(); DB.players = res.players; DB.matches = res.matches; DB.courses = [res.course]; DB.settings = res.settings; DB.asnap = asig(); if (DB.asnap !== b) ch = true; }
+  if (res.full) { const ids = {}; (res.rounds || []).forEach(r => { ids[r.id] = 1; }); const n = DB.rounds.length; DB.rounds = DB.rounds.filter(r => ids[r.id] || DB.snap[r.id] !== sig(r)); if (DB.rounds.length !== n) ch = true; const live = {}; DB.rounds.forEach(r => { live[r.id] = 1; }); Object.keys(DB.snap).forEach(id => { if (!live[id]) delete DB.snap[id]; }); } // the server's list is complete: cards it no longer holds (archived) go, unsent ones stay
+  if (!isA || !DB.asnap || aS === asig()) { const b = asig(); DB.players = res.players; DB.matches = res.matches; DB.courses = [res.course]; DB.settings = res.settings; DB.notices = res.notices || []; DB.rej = []; DB.asnap = asig(); if (DB.asnap !== b) ch = true; }
   DB.names = res.players.filter(p => p.active).map(p => ({ id: p.id, name: p.name }));
   (res.rounds || []).forEach(sr => {
     const i = DB.rounds.findIndex(r => r.id === sr.id), loc = i >= 0 ? DB.rounds[i] : null;
     if (loc) { const base = sent[sr.id] != null ? sent[sr.id] : DB.snap[sr.id]; if (sig(loc) !== base) return; } // changed here while the request was away: keep ours, it goes next
     if (sr.deleted) { if (loc) { DB.rounds.splice(i, 1); ch = true; } delete DB.snap[sr.id]; return; }
-    if (loc) { if (sig(loc) !== sig(sr) || !!loc.autoApproved !== !!sr.autoApproved) ch = true; DB.rounds[i] = sr; } else { DB.rounds.push(sr); ch = true; }
+    if (loc) { if (sig(loc) !== sig(sr) || !!loc.autoApproved !== !!sr.autoApproved || loc.ph !== sr.ph) ch = true; DB.rounds[i] = sr; } else { DB.rounds.push(sr); ch = true; }
     DB.snap[sr.id] = sig(sr);
   });
   if (dels.length) DB.dels = (DB.dels || []).filter(id => dels.indexOf(id) < 0);
-  DB.since = res.now; DB.rev = res.rev; H = E.handicaps(DB); store();
+  DB.since = res.now; DB.rev = res.rev; if (res.epoch != null) DB.epoch = res.epoch; H = E.handicaps(DB); store();
   if (S.me && !P(S.me)) { A.logout(true); return; }
-  if (ch && !typing() && (S.me || S.ao)) R(true);
+  if (ch && !typing() && (S.me || S.ao) && !S.wait) R(true);
 }
-async function names() { try { const r = await call({ op: 'names' }); if (r.ok) { DB.names = r.players; store(); NET.off = false; if (!CRED && !typing()) R(true); } } catch (e) { NET.off = true; if (!CRED) R(true); } }
+function names() { if (!CRED) { NET.off = false; R(true); } }
+let findT, findN = 0;
+function findNames(q) { // ask the server for names holding these letters; nothing is listed before three letters
+  clearTimeout(findT); const L = S.lg || (S.lg = {}), k = q.trim().toLowerCase(); L.q = q; if (k.length < 3) { L.res = null; L.rq = ''; return paintList(); }
+  L.res = null; L.rq = k; L.state = 'Searching\u2026'; paintList(); const n = ++findN;
+  findT = setTimeout(async () => { let r; try { r = await call({ op: 'find', q: k }); if (r.err === 'op') { const o = await call({ op: 'names' }); r = { ok: !!o.ok, players: (o.players || []).filter(p => p.name.toLowerCase().indexOf(k) >= 0).slice(0, 6) }; } } catch (e) { r = { err: 'offline' }; }
+    if (n !== findN || !S.lg || S.lg.rq !== k) return; NET.off = r.err === 'offline'; const res = (r.players || []).slice(); if ('admin'.indexOf(k) >= 0) res.push({ id: 'admin', name: 'Admin' });
+    S.lg.res = res; S.lg.state = r.err === 'offline' ? offMsg() : r.err === 'server' ? 'Server error. Tell the admin.' : r.err === 'busy' ? 'Busy. Try again in a few minutes.' : res.length ? '' : 'No match.'; paintList(); }, 350);
+}
+function paintList() { const l = $('#lgL'); if (l) l.innerHTML = lgList(); }
 
 // ---------- small pieces ----------
 let toastT; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
@@ -368,12 +446,17 @@ function boardRows(list, opt) { opt = opt || {};
 }
 
 // ---------- sign in ----------
+const lgList = () => { const L = S.lg || {}, m = L.res || []; return m.length ? m.map(p => `<button class="row" data-a="lgPick" data-id="${esc(p.id)}" data-n="${esc(p.name)}"><div class="nm">${esc(p.name)}</div>${IC.chev}</button>`).join('') : L.rq && L.state ? `<div class="row"><div class="nm"><small>${esc(L.state)}</small></div></div>` : ''; };
 function vLogin() {
+  const L = S.lg || (S.lg = { q: '', who: '', name: '' });
+  if (L.reg) return `<div class="hero">${IC.badge.replace(/34/g, '84')}<h1>Gunners Tee</h1><p>AEPDTA golf scores</p></div><div class="sec"><h2>New player</h2>${L.done ? `<div class="box"><p><b>Request sent.</b> Sign in after the admin approves.</p></div><button class="btn pri wide" style="margin-top:10px" data-a="lgClear">Back to sign in</button>`
+    : `<label class="fld"><span>Name</span><input class="in" id="rgN" type="text" autocomplete="off" maxlength="40"></label><label class="fld"><span>Choose a 4-digit PIN</span><input class="in pin" id="rgP" type="password" inputmode="numeric" maxlength="4" autocomplete="off" data-i="pin"></label><p class="err" id="lgE" role="alert"></p><div style="display:flex;gap:8px"><button class="btn alt" data-a="lgClear">Back</button><button class="btn pri grow" data-a="reg">Send request</button></div><p class="fine" style="margin-left:0">The admin approves each request.</p>`}</div>`;
   return `<div class="hero">${IC.badge.replace(/34/g, '84')}<h1>Gunners Tee</h1><p>AEPDTA golf scores</p></div>
-  <div class="sec"><label class="fld"><span>Name</span><select class="in" id="lgN"><option value="">Select name</option>${(DB.names || []).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}<option value="admin">Admin</option></select></label>
+  <div class="sec">${L.who ? `<div class="rows"><div class="row"><div class="nm">${esc(L.name)}</div><button class="btn alt sm" data-a="lgClear">Change</button></div></div>
   <label class="fld"><span>PIN</span><input class="in pin" id="lgP" type="password" inputmode="numeric" maxlength="8" autocomplete="off" data-i="pin"></label>
-  <p class="err" id="lgE" role="alert"></p><button class="btn pri wide" data-a="login">Sign in</button></div>
-  <div class="demo">${NET.off ? 'No connection. Check the internet and <button data-a="retry" style="text-decoration:underline">try again</button>.' : 'Scores are saved to the club sheet.'}</div>`;
+  <p class="err" id="lgE" role="alert"></p><button class="btn pri wide" data-a="login">OK</button>`
+  : `<label class="fld"><span>Name (first 3 letters)</span><input class="in" id="lgQ" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" data-i="lgq" value="${esc(L.q || '')}"></label><div class="rows" id="lgL">${lgList()}</div><p class="err" id="lgE" role="alert"></p><button class="btn alt wide" style="margin-top:14px" data-a="lgReg">New player</button>`}</div>
+  <div class="demo">${LOCALMODE ? 'Offline demo. Data stays on this device. PINs: Harsh 1111, Admin 0000. <button data-a="demoReset" style="text-decoration:underline">Reset demo</button>' : NET.off ? esc(offMsg()) + ' <button data-a="retry" style="text-decoration:underline">Try again</button>' : 'Scores are saved to the club sheet.'}</div>`;
 }
 
 // ---------- home ----------
@@ -382,10 +465,15 @@ function todo() {
   DB.rounds.forEach(r => {
     if (r.markerId === S.me && r.sent && !r.approved && r.end == null) out.push([`Check ${nm(r.playerId)}'s card`, `${shortD(r.date)}, ${E.calcRound(r).T.p} points${r.sentAt ? ', sent at ' + hhmm(r.sentAt) : ''}`, 'mark', r.playerId, r.date]);
     if (r.playerId === S.me && !r.approved && r.end === 'disputed') out.push([`${nm(r.markerId)} disputed your card`, r.endNote || 'Open card', 'mycard', r.id]);
-    if (r.playerId === S.me && !r.approved && r.end !== 'disputed' && E.differs(r).length) out.push([`Marker differs on hole ${E.differs(r).map(i => i + 1).join(', ')}`, 'Agree and correct', 'mycard', r.id]);
+    if (r.playerId === S.me && !r.approved && r.end !== 'disputed' && E.differs(r).length) out.push([`Marker differs on hole ${E.differs(r).map(i => i + 1).join(', ')}`, 'The admin settles it', 'mycard', r.id]);
   });
   if (m) Object.keys(m.markers).forEach(pid => { if (m.markers[pid] !== S.me || !P(pid) || !P(pid).active) return; const r = roundOn(pid, t); if (!r || (!r.sent && !E.markerFull(r))) out.push([`Mark ${nm(pid)}'s card`, `${esc(m.name)}`, 'mark', pid, t]); });
   return out;
+}
+const seen = () => { try { return JSON.parse(localStorage.getItem('gt4_seen')) || []; } catch (e) { return []; } };
+function vNotices() {
+  const ns = (DB.notices || []).slice().sort((a, b) => String(b.created).localeCompare(String(a.created))), sn = seen(); if (!ns.length) return '';
+  return `<div class="sec"><h2>Notices</h2><div class="rows">${ns.map(n => `<button class="row" data-a="notice" data-id="${n.id}"><div class="nm">${esc(n.title)}${sn.indexOf(n.id) < 0 ? ' <span class="chip bad">New</span>' : ''}${S.nOpen === n.id ? `<small style="white-space:pre-wrap;margin-top:4px;font-size:15px;color:var(--ink)">${esc(n.text)}</small>` : ''}</div>${S.nOpen === n.id ? '' : IC.chev}</button>`).join('')}</div></div>`;
 }
 function vHome() {
   const t = TODAY(), r = roundOn(S.me, t), m = matchOn(t), c = course(), td = todo();
@@ -395,7 +483,7 @@ function vHome() {
     rd = `<p><b>${T.p} pts, ${T.thru} hole${T.thru === 1 ? '' : 's'}.</b> ${r.sent || r.approved ? esc(st[1]) + '.' : nx < 0 ? 'All holes in.' : `Next: hole ${nx + 1}.`}</p><button class="btn pri wide" data-a="tab" data-t="play">${r.sent || r.approved || nx < 0 ? 'Open card' : 'Continue, hole ' + (nx + 1)}</button>`; }
   const b18 = E.dayBoard(DB, t, '18'), b9 = E.dayBoard(DB, t, '9'), top = b18.slice(0, 3), mine = b18.find(x => x.playerId === S.me); if (mine && top.indexOf(mine) < 0) top.push(mine);
     const nx = DB.matches.filter(x => x.date > t).sort((a, b) => a.date.localeCompare(b.date))[0];
-  return bar('Gunners Tee') + `<p class="date">${fmtD(t)}, ${esc(c.name)}${NET.off || pending() ? ` \u00b7 <b data-net>${netLabel()}</b>` : ''}</p>
+  return bar('Gunners Tee') + `<p class="date">${fmtD(t)}, ${esc(c.name)}${NET.off || pending() ? ` \u00b7 <button data-a="syncNow" data-net style="font-weight:700;text-decoration:underline;text-underline-offset:3px">${netLabel()}</button>` : ''}</p>${vNotices()}
   <div class="sec"><h2>Tournament</h2>${m || nx ? `<div class="box tour"><p><b>${esc((m || nx).name)}</b><br>${m ? 'Today. ' + (m.markers[S.me] ? 'Marker: ' + esc(nm(m.markers[S.me])) + '.' : 'No marker allotted.') : fmtD(nx.date)}</p></div>` : ''}<div class="rows"><button class="row" data-a="tours"><div class="nm">Tournaments<small>${m || nx ? 'Dates, markers and results' : 'None planned.'}</small></div>${IC.chev}</button></div></div>
   <div class="sec"><h2>Your round</h2><div class="box">${rd}</div></div>
   ${td.length ? `<div class="sec"><h2>To do</h2><div class="rows">${td.map(x => `<button class="row" data-a="${x[2]}" data-id="${x[3]}" data-d="${x[4] || ''}"><i class="dot"></i><div class="nm">${esc(x[0])}<small>${esc(x[1])}</small></div>${IC.chev}</button>`).join('')}</div></div>` : ''}
@@ -407,7 +495,7 @@ function vHome() {
 function vStart() {
   const t = TODAY(), m = matchOn(t), others = DB.players.filter(p => p.active && p.id !== S.me);
   if (m) return bar('Play') + `<div class="pagehd"><h1>${esc(m.name)}</h1><p>${fmtD(t)}, ${esc(course(m.courseId).name)}, 18 holes</p></div>
-    <div class="sec"><div class="box"><p>Marker: <b>${esc(nm(m.markers[S.me]))}</b>. Both enter scores; the two are compared.</p><button class="btn pri wide" data-a="start" data-k="18">Start</button></div></div>` + nav();
+    <div class="sec"><div class="box"><p>${m.markers[S.me] && P(m.markers[S.me]) ? `Marker: <b>${esc(nm(m.markers[S.me]))}</b>. Both enter scores; the two are compared.` : 'No marker allotted. Admin checks.'}</p><button class="btn pri wide" data-a="start" data-k="18">Start</button></div></div>` + nav();
   return bar('Play') + `<div class="pagehd"><h1>Start round</h1><p>${fmtD(t)}, ${esc(course().name)}</p></div>
     <div class="sec"><p>Self-marked. Admin approves.</p>
     <div class="box" style="margin-top:14px"><button class="btn pri wide" data-a="start" data-k="18">18 holes</button><button class="btn alt wide" data-a="start" data-k="F9">Front nine, 1 to 9</button><button class="btn alt wide" data-a="start" data-k="B9">Back nine, 10 to 18</button></div>
@@ -423,31 +511,33 @@ function vPlay() {
   return pl.mode === 'card' ? vCard(r) : vHole(r);
 }
 function vHole(r) {
-  const pl = S.play, asM = pl.who !== S.me, i = pl.hole, h = r.holes[i], rg = E.RANGE[r.kind], arr = asM ? r.mk : r.gross, oth = asM ? r.gross : r.mk, v = arr[i], locked = r.approved || (!asM && r.sent);
-  const c = E.calc(r.holes, r.ph, arr, r.kind), row = c.rows[i], T = c.T, mids = marking(), sr = row.sr;
+  const pl = S.play, asM = pl.who !== S.me, i = pl.hole, h = r.holes[i], rg = E.RANGE[r.kind], arr = asM ? r.mk : r.gross, oth = asM ? r.gross : r.mk, v = arr[i], conf = v != null, closed = r.approved || (!asM && r.sent), locked = closed || conf;
+  const pk = !locked && pl.pick != null ? pl.pick : null, show = conf ? v : pk; // pk: tapped but not yet confirmed
+  const c = E.calc(r.holes, r.ph, arr, r.kind), T = c.T, row = pk != null ? E.calc(r.holes, r.ph, arr.map((x, k) => k === i ? pk : x), r.kind).rows[i] : c.rows[i], mids = marking(), sr = row.sr;
   const seg = mids.length || asM ? `<div class="seg" style="margin-top:10px"><button data-a="who" data-id="${S.me}" class="${asM ? '' : 'on'}">My score</button>${(asM && mids.indexOf(pl.who) < 0 ? [pl.who] : []).concat(mids).map(id => `<button data-a="who" data-id="${id}" class="${pl.who === id ? 'on' : ''}">${esc(nm(id))}</button>`).join('')}</div>` : '';
-  const cap = n => n === h.par - 2 ? 'Eagle' : n === h.par - 1 ? 'Birdie' : n === h.par ? 'Par' : n === h.par + 1 ? 'Bogey' : n === h.par + 2 ? 'Double' : '';
-  const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key${v === n ? ' on' : ''}${n === h.par ? ' par' : ''}" data-a="score" data-v="${n}" ${locked ? 'disabled' : ''}><b>${n}</b><span>${n >= 2 || h.par > 3 ? cap(n) : ''}</span></button>`).join('');
-  let res = `<div class="res"><p>${locked ? 'Card ' + (r.approved ? 'approved' : 'sent') + '. Locked.' : asM ? `Tap ${esc(nm(pl.who))}'s score.` : 'Tap score.'}</p></div>`;
-  if (v != null) { const g = shown(v), d = oth[i] != null && oth[i] !== v;
-    res = d ? `<div class="res bad">${mkSpan(g, h.par, 1)}<p><b>${asM ? esc(nm(pl.who)) + ' has' : 'Marker has'} ${oth[i] === -1 ? 0 : oth[i]}.</b><br>Agree and correct.</p></div>`
-      : `<div class="res">${mkSpan(g, h.par, 1)}<p><b>${E.word(g, h.par)}, ${row.p} pt${row.p === 1 ? '' : 's'}.</b>${sr > 0 && g !== 'X' ? `<br>Net ${E.word(row.n, h.par).toLowerCase()}, ${sr} shot${sr > 1 ? 's' : ''}.` : ''}${v >= 10 && !locked ? `<br><button class="btn alt sm" style="display:inline-flex;margin-top:6px" data-a="score" data-v="${v - 1}">One less</button> <button class="btn alt sm" style="display:inline-flex;margin-top:6px" data-a="score" data-v="${v + 1}">One more</button>` : ''}</p></div>`; }
+  const cap = n => n === 1 ? 'Hole in one' : n === h.par - 3 ? 'Albatross' : n === h.par - 2 ? 'Eagle' : n === h.par - 1 ? 'Birdie' : n === h.par ? 'Par' : n === h.par + 1 ? 'Bogey' : n === h.par + 2 ? 'Double' : '';
+  const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key${show === n ? ' on' : ''}${n === h.par + sr ? ' par' : ''}" data-a="pick" data-v="${n}" ${locked ? 'disabled' : ''}><b>${n}</b><span>${sr > 0 && n === h.par + sr ? 'Net par' : cap(n)}</span></button>`).join('');
+  let res = `<div class="res"><p>${closed ? 'Card ' + (r.approved ? 'approved' : 'submitted') + '. Locked.' : asM ? `Tap ${esc(nm(pl.who))}'s score, then Confirm.` : 'Tap score, then Confirm.'}</p></div>`;
+  if (show != null) { const g = shown(show), d = conf && oth[i] != null && oth[i] !== v;
+    res = d ? `<div class="res bad">${mkSpan(g, h.par, 1)}<p><b>${asM ? esc(nm(pl.who)) + ' has' : 'Marker has'} ${oth[i] === -1 ? 0 : oth[i]}.</b><br>The admin settles it.</p></div>`
+      : `<div class="res">${mkSpan(g, h.par, 1)}<p><b>${E.word(g, h.par)}, ${row.p} pt${row.p === 1 ? '' : 's'}.</b>${sr > 0 && g !== 'X' ? ` Net ${E.word(row.n, h.par).toLowerCase()}, ${sr} shot${sr > 1 ? 's' : ''}.` : ''}<br>${conf ? 'Confirmed. Only the admin can change it.' : 'Not saved yet.'}${pk != null && pk >= 10 ? `<br><button class="btn alt sm" style="display:inline-flex;margin-top:6px" data-a="pick" data-v="${pk - 1}">One less</button> <button class="btn alt sm" style="display:inline-flex;margin-top:6px" data-a="pick" data-v="${pk + 1}">One more</button>` : ''}</p></div>`; }
   const n0 = i < 9 ? 0 : 9; let strip = '', sg = 0;
   for (let k = n0; k < n0 + 9; k++) { const x = arr[k], rr = c.rows[k]; if (rr.ga) sg += rr.ga; strip += `<button data-a="jump" data-h="${k}" class="${k === i ? 'cur' : ''}${x != null && oth[k] != null && oth[k] !== x ? ' dif' : ''}" ${rr.off ? 'disabled' : ''}><small>${k + 1}</small>${mkSpan(x == null ? null : shown(x), r.holes[k].par)}</button>`; }
-  strip += `<div><small>${n0 ? 'In' : 'Out'}</small><span class="mk">${sg || ''}</span></div>`;
+  if (r.kind === '18') { let to = n0 ? 0 : 9; for (let k = to; k < to + 9; k++) if (arr[k] == null) { to = k; break; } strip += `<button data-a="jump" data-h="${to}" aria-label="Show the ${n0 ? 'front' : 'back'} nine"><small>${n0 ? 'In' : 'Out'} \u203a</small><span class="mk">${sg || ''}</span></button>`; }
+  else strip += `<div><small>${n0 ? 'In' : 'Out'}</small><span class="mk">${sg || ''}</span></div>`;
   const last = i === rg[1] - 1, first = i === rg[0];
-  return `<div class="bar"><button class="back" data-a="mode" data-m="card">${IC.back}Card</button><span class="saved" data-net>${netLabel()}</span></div>${seg}
+  return `<div class="bar"><button class="back" data-a="mode" data-m="card">${IC.back}Card</button><button class="saved" data-a="syncNow" data-net>${netLabel()}</button></div>${seg}
   <div class="hole"><div><div class="w">Hole</div><div class="n">${i + 1}</div></div><div class="facts"><div class="par">Par ${h.par}</div><p>${h.d} yds, SI ${h.si}</p>${sr > 0 ? `<div class="shot"><i></i>${sr} shot${sr > 1 ? 's' : ''} here</div>` : ''}</div></div>
-  <div class="pad">${keys}</div><div class="pad2"><button class="key${v === -1 ? ' on' : ''}" data-a="score" data-v="-1" ${locked ? 'disabled' : ''}><b>0</b><span>No score</span></button><button class="key${v >= 10 ? ' on' : ''}" data-a="score" data-v="10" ${locked ? 'disabled' : ''}><b>${v >= 10 ? v : 10}</b><span>or more</span></button></div>
+  <div class="pad">${keys}</div><div class="pad2"><button class="key${show === -1 ? ' on' : ''}" data-a="pick" data-v="-1" ${locked ? 'disabled' : ''}><b>0</b><span>No score</span></button><button class="key${show >= 10 ? ' on' : ''}" data-a="pick" data-v="10" ${locked ? 'disabled' : ''}><b>${show >= 10 ? show : 10}</b><span>or more</span></button></div>
   ${res}<div class="strip">${strip}</div><p class="tot"><b>${T.p} pts</b>, ${T.thru} hole${T.thru === 1 ? '' : 's'}${T.thru ? ', ' + T.g + ' strokes' : ''}</p>
-  ${!asM && h.par > 3 ? `<label class="fld" style="margin:10px 20px 0;display:flex;align-items:center;gap:10px"><span style="margin:0">Drive, yards</span><input class="in" style="width:110px;height:44px" inputmode="numeric" maxlength="3" data-i="drive" value="${r.drives[i] || ''}" ${locked ? 'disabled' : ''}></label>` : ''}
-  <div class="foot">${first ? '' : `<button class="btn alt" data-a="jump" data-h="${i - 1}">Hole ${i}</button>`}<button class="btn pri grow" data-a="${last ? 'mode' : 'jump'}" data-m="card" data-h="${i + 1}">${last ? 'Card' : 'Next, hole ' + (i + 2)}</button></div>`;
+  ${!asM && h.par > 3 ? `<label class="fld" style="margin:10px 20px 0;display:flex;align-items:center;gap:10px"><span style="margin:0">Drive, yards</span><input class="in" style="width:110px;height:44px" inputmode="numeric" maxlength="3" data-i="drive" value="${r.drives[i] || ''}" ${closed ? 'disabled' : ''}></label>` : ''}
+  <div class="foot">${first ? '' : `<button class="btn alt" data-a="jump" data-h="${i - 1}">Hole ${i}</button>`}${locked ? `<button class="btn pri grow" data-a="${last ? 'mode' : 'jump'}" data-m="card" data-h="${i + 1}">${last ? 'Card' : 'Next, hole ' + (i + 2)}</button>` : `<button class="btn go grow" data-a="holeOk" ${pk == null ? 'disabled' : ''}>Confirm hole ${i + 1}</button>`}</div>`;
 }
 function cardTable(r, a, b, lab, tap) {
   const c = E.calcRound(r), g = E.eff(r), df = E.differs(r), anyM = r.mk.some(x => x != null), cells = f => { let s = ''; for (let i = a; i < b; i++) s += f(i); return s; }, sum = f => { let s = 0; for (let i = a; i < b; i++) s += f(i) || 0; return s; }, off = c.rows[a].off;
   return `<div class="sc${off ? ' off' : ''}"><table><tr class="hn"><th>Hole</th>${cells(i => `<th>${i + 1}</th>`)}<th>${lab}</th></tr>
   <tr><td>Yards</td>${cells(i => `<td>${r.holes[i].d}</td>`)}<td>${sum(i => r.holes[i].d)}</td></tr><tr><td>Par</td>${cells(i => `<td>${r.holes[i].par}</td>`)}<td>${sum(i => r.holes[i].par)}</td></tr><tr><td>Index</td>${cells(i => `<td>${r.holes[i].si}</td>`)}<td></td></tr>
-  <tr class="s"><td>Score</td>${cells(i => `<td class="${df.indexOf(i) >= 0 ? 'dif' : ''}"${tap && !off ? ` data-a="jump" data-h="${i}"` : ''}>${off ? '' : mkSpan(g[i] == null ? null : shown(g[i]), r.holes[i].par)}</td>`)}<td>${off ? '' : sum(i => c.rows[i].ga) || ''}</td></tr>
+  <tr class="s"><td>Score</td>${cells(i => `<td class="${df.indexOf(i) >= 0 ? 'dif' : ''}"${tap && !off ? ` data-a="${tap === true ? 'jump' : tap}" data-h="${i}"` : ''}>${off ? '' : mkSpan(g[i] == null ? null : shown(g[i]), r.holes[i].par)}</td>`)}<td>${off ? '' : sum(i => c.rows[i].ga) || ''}</td></tr>
   ${anyM && !off ? `<tr class="m"><td>Marker</td>${cells(i => `<td class="${df.indexOf(i) >= 0 ? 'dif' : ''}">${r.mk[i] == null ? '' : r.mk[i] === -1 ? 0 : r.mk[i]}</td>`)}<td></td></tr>` : ''}
   <tr class="p"><td>Points</td>${cells(i => `<td>${c.rows[i].p == null ? '' : c.rows[i].p}</td>`)}<td>${off ? '' : sum(i => c.rows[i].p)}</td></tr></table></div>`;
 }
@@ -455,20 +545,26 @@ function vCard(r, ro) {
   const mine = r.playerId === S.me, asM = !ro && !mine, T = E.calcRound(r).T, done = E.complete(r), df = E.differs(r), st = status(r), left = T.holes - T.thru, own = r.gross.some(x => x != null);
   const notes = [];
   if (r.approved) notes.push(['ok', `Approved${r.autoApproved ? ' on marker endorsement' : ' by admin'}.`]);
-  if (df.length) notes.push(['bad', `Differ on hole ${df.map(i => i + 1).join(', ')}. Agree and correct.`]);
+  if (df.length) notes.push(['bad', `Player and marker differ on hole ${df.map(i => i + 1).join(', ')}. The admin settles it.`]);
+  if (r.edits && r.edits.length) notes.push(['', 'Changed by admin: ' + r.edits.slice(-6).map(e => `hole ${e.h + 1} ${e.from == null ? 'blank' : e.from === -1 ? 0 : e.from} to ${e.to === -1 ? 0 : e.to}`).join(', ') + '.']);
+  const adm = !!S.ao && !r.approved; if (adm) notes.push(['', 'Tap a hole to change its score.']);
   if (r.end === 'disputed') notes.push(['bad', `Disputed by ${nm(r.markerId)}: ${r.endNote || 'no reason'}`]);
   if (r.end === 'ok' && !r.approved) notes.push(['ok', `Endorsed by ${nm(r.markerId)}.`]);
   if (!r.approved && r.sent) { const why = E.cleanReason(DB, r); notes.push(['', !r.matchId ? 'With admin for approval.' : why ? `Waiting: ${why}.` : 'With admin.']); }
-  if (!r.sent && !r.approved) notes.push(['', r.markerId ? `${mine ? 'Marker: ' + nm(r.markerId) + '.' : 'You are the marker.'} ${mine ? 'Tap a hole to correct.' : ''}` : (r.matchId ? 'No marker allotted. Admin checks.' : 'Daily round. Goes to admin. Tap a hole to correct.')]);
+  if (!r.sent && !r.approved) notes.push(['', r.markerId ? `${mine ? 'Marker: ' + nm(r.markerId) + '.' : 'You are the marker.'} Confirmed holes cannot be changed.` : (r.matchId ? 'No marker allotted. Admin checks.' : 'Daily round. Check the card, then submit to admin. Confirmed holes cannot be changed.')]);
   let foot = '';
   if (S.dispute === r.id) foot = `<div class="sec"><label class="fld"><span>Reason, e.g. hole 7 was 6, not 5</span><textarea class="in" id="dsN" maxlength="200"></textarea></label><p class="err" id="dsE"></p></div><div class="foot"><button class="btn alt" data-a="nodispute">Cancel</button><button class="btn warn grow" data-a="disputeSend" data-id="${r.id}">Send dispute</button></div>`;
+  else if (S.ao) { const e = S.aedit && S.aedit.id === r.id && !r.approved ? S.aedit : null, cv = e ? r.gross[e.h] : null;
+    foot = (e ? `<div class="sec"><h2>Hole ${e.h + 1}, par ${r.holes[e.h].par} <button data-a="aeditX">Close</button></h2><p class="fine" style="margin:0 0 6px">Player ${r.gross[e.h] == null ? 'blank' : r.gross[e.h] === -1 ? 0 : r.gross[e.h]}${r.markerId ? ', marker ' + (r.mk[e.h] == null ? 'blank' : r.mk[e.h] === -1 ? 0 : r.mk[e.h]) : ''}. Tap the correct score.</p><div class="pad" style="padding:0">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button class="key${cv === n ? ' on' : ''}" data-a="ascore" data-v="${n}"><b>${n}</b><span></span></button>`).join('')}</div><div class="pad2" style="padding:8px 0 0"><button class="key${cv === -1 ? ' on' : ''}" data-a="ascore" data-v="-1"><b>0</b><span>No score</span></button><button class="key${cv >= 10 ? ' on' : ''}" data-a="ascore" data-v="${cv >= 10 ? cv + 1 : 10}"><b>${cv >= 10 ? cv + 1 : 10}</b><span>${cv >= 10 ? 'one more' : 'or more'}</span></button></div>${cv >= 10 ? `<button class="btn alt wide" style="margin-top:8px" data-a="ascore" data-v="${cv - 1}">One less (${cv - 1})</button>` : ''}</div>` : '')
+      + `<div class="foot">${r.approved ? `<button class="btn alt grow" data-a="ret" data-id="${r.id}">Reopen to change</button>` : `<button class="btn go grow" data-a="ap" data-id="${r.id}" ${done ? '' : 'disabled'}>${done ? 'Approve' : left + ' to go'}</button>`}</div>`; }
   else if (ro) foot = '';
-  else if (mine) foot = r.approved ? '' : r.sent ? `<div class="foot"><button class="btn alt grow" data-a="unsend" data-id="${r.id}">Take back to correct</button></div>` : `<div class="foot"><button class="btn alt" data-a="mode" data-m="hole">Holes</button><button class="btn go grow" data-a="send" data-id="${r.id}" ${done ? '' : 'disabled'}>${done ? (r.markerId ? 'Send to ' + esc(nm(r.markerId)) : 'Send to admin') : left + ' to go'}</button></div>`;
-  else if (asM) foot = r.approved ? '' : `<div class="foot"><button class="btn alt" data-a="mode" data-m="hole">Holes</button>${r.end === 'ok' ? '' : `<button class="btn warn" data-a="dispute" data-id="${r.id}" ${done ? '' : 'disabled'}>Dispute</button>`}<button class="btn go grow" data-a="endorse" data-id="${r.id}" ${done && !df.length && (r.end !== 'ok' || (!r.sent && !own)) ? '' : 'disabled'}>${!done ? left + ' to go' : !own && !r.sent ? 'Endorse and send' : r.end === 'ok' ? 'Endorsed' : 'Endorse'}</button></div>`;
+  else if (mine) foot = r.approved || r.sent ? '' : `<div class="foot"><button class="btn alt" data-a="mode" data-m="hole">Holes</button><button class="btn go grow" data-a="send" data-id="${r.id}" ${done ? '' : 'disabled'}>${done ? (r.markerId ? 'Submit to ' + esc(nm(r.markerId)) : 'Submit to admin') : left + ' to go'}</button></div>`;
+  else if (asM) foot = r.approved ? '' : `<div class="foot"><button class="btn alt" data-a="mode" data-m="hole">Holes</button>${r.end === 'ok' ? '' : `<button class="btn warn" data-a="dispute" data-id="${r.id}" ${done ? '' : 'disabled'}>Dispute</button>`}<button class="btn go grow" data-a="endorse" data-id="${r.id}" ${done && !df.length && (r.end !== 'ok' || (!r.sent && !own)) ? '' : 'disabled'}>${!done ? left + ' to go' : !own && !r.sent ? 'Endorse and submit' : r.end === 'ok' ? 'Endorsed' : 'Endorse'}</button></div>`;
   return `<div class="bar"><button class="back" data-a="${ro ? 'closeview' : 'tab'}" data-t="home">${IC.back}${ro ? 'Back' : 'Home'}</button><span class="saved">${r.approved ? IC.ok + 'Approved' : esc(st[1])}</span></div>
   <div class="pagehd"><h1>${mine ? 'Your card' : esc(nm(r.playerId))}</h1><p>${fmtD(r.date)}, ${KIND[r.kind].toLowerCase()}, handicap ${r.ph}</p></div>
-  ${cardTable(r, 0, 9, 'Out', !ro && !r.approved)}<div style="height:2px"></div>${cardTable(r, 9, 18, 'In', !ro && !r.approved)}
+  ${cardTable(r, 0, 9, 'Out', adm ? 'aedit' : !ro && !r.approved)}<div style="height:2px"></div>${cardTable(r, 9, 18, 'In', adm ? 'aedit' : !ro && !r.approved)}
   <div class="sum"><div><b>${T.thru ? T.g : '\u2013'}</b><span>Gross</span></div><div><b>${r.ph}</b><span>Handicap</span></div><div><b>${T.thru ? T.n : '\u2013'}</b><span>Net</span></div><div><b>${T.p}</b><span>Points</span></div></div>
+  ${T.thru ? `<div style="margin:10px 20px 0"><button class="btn alt sm" data-a="share" data-id="${r.id}">Share card</button></div>` : ''}
   <div class="legend"><span><span class="mk bi">3</span>Birdie</span><span><span class="mk bo">5</span>Bogey</span><span><span class="mk db">6</span>Double+</span></div>
   ${notes.map(n => `<p class="note ${n[0]}">${esc(n[1])}</p>`).join('')}${foot}`;
 }
@@ -496,7 +592,7 @@ function vTables() {
   else if (tb === 'month' || tb === 'season') { const key = tb === 'month' ? S.tm : S.tm.slice(0, 4), st = E.standings(DB, key), lab = tb === 'month' ? `${MON[+key.slice(5, 7) - 1]} ${key.slice(0, 4)}` : 'Season ' + key;
     body = `<div class="sec"><h2><button data-a="tm" data-n="${tb === 'month' ? -1 : -12}">Earlier</button><span>${lab}</span><button data-a="tm" data-n="${tb === 'month' ? 1 : 12}">Later</button></h2></div>` + (st.length ? `<div class="rows" style="margin:8px 8px 0">${st.map(x => `<div class="row${x.pos === 1 ? ' win' : ''}${x.playerId === S.me ? ' me' : ''}"><span class="pos">${x.pos}</span><div class="nm">${esc(nm(x.playerId))}<small>Best ${x.best.length} of ${x.n} round${x.n > 1 ? 's' : ''}: ${x.best.join(', ')}</small></div><span class="pt">${x.p}</span></div>`).join('')}</div>` : '<p class="fine">No approved 18-hole rounds.</p>') + '<p class="fine">Best 3 approved 18-hole rounds count.</p>'; }
   else { const a = DB.players.filter(p => p.active).map(p => ({ p, h: H[p.id] })).sort((x, y) => (x.h.index == null ? 99 : x.h.index) - (y.h.index == null ? 99 : y.h.index));
-    body = `<div class="rows" style="margin:14px 8px 0">${a.map(x => `<div class="row${x.p.id === S.me ? ' me' : ''}"><div class="nm">${esc(x.p.name)}<small>${x.h.manual != null ? 'Set by admin' : x.h.rounds >= 3 ? 'From ' + Math.min(x.h.rounds, DB.settings.hcp === 'whs' ? 20 : 8) + ' round' + (x.h.rounds > 1 ? 's' : '') : (3 - x.h.rounds) + ' more round' + (3 - x.h.rounds > 1 ? 's' : '') + ' needed'}</small></div><span class="pt" style="min-width:64px">${x.h.index == null ? '\u2013' : x.h.index.toFixed(1)}</span></div>`).join('')}</div><p class="fine">${DB.settings.hcp === 'whs' ? 'Handicap: WHS, best of last 20.' : 'Handicap: average of last 8 approved rounds, from the 3rd.'} Hole capped at net double bogey.</p>`; }
+    body = `<div class="rows" style="margin:14px 8px 0">${a.map(x => `<div class="row${x.p.id === S.me ? ' me' : ''}"><div class="nm">${esc(x.p.name)}<small>${x.h.manual != null ? 'Set by admin' : x.h.rounds < 3 && x.h.start != null ? 'Starting handicap, ' + (3 - x.h.rounds) + ' more round' + (3 - x.h.rounds > 1 ? 's' : '') + ' needed' : x.h.rounds >= 3 ? 'From ' + Math.min(x.h.rounds, DB.settings.hcp === 'whs' ? 20 : 8) + ' round' + (x.h.rounds > 1 ? 's' : '') : (3 - x.h.rounds) + ' more round' + (3 - x.h.rounds > 1 ? 's' : '') + ' needed'}</small></div><span class="pt" style="min-width:64px">${x.h.index == null ? '\u2013' : x.h.index.toFixed(1)}</span></div>`).join('')}</div><p class="fine">${DB.settings.hcp === 'whs' ? 'Handicap: WHS, best of last 20.' : 'Handicap: average of last 8 approved rounds, from the 3rd.'} Hole capped at net double bogey.</p>`; }
   return bar('Tables') + seg + body + nav();
 }
 
@@ -506,6 +602,9 @@ function stats(pid) {
   rs.forEach(r => { const g = E.eff(r), rg = E.RANGE[r.kind]; for (let i = rg[0]; i < rg[1]; i++) { const x = g[i] === -1 ? 99 : g[i] - r.holes[i].par; d.n++; if (x < 0) d.bi++; else if (x === 0) d.pa++; else if (x === 1) d.bo++; else d.db++; drive = Math.max(drive, +r.drives[i] || 0); } });
   return { n: rs.length, n18: r18.length, avg: pts.length ? (pts.reduce((a, b) => a + b.p, 0) / pts.length).toFixed(1) : '\u2013', best: pts.length ? Math.max(...pts.map(x => x.p)) : '\u2013', gross: pts.length ? Math.round(pts.reduce((a, b) => a + b.g, 0) / pts.length) : '\u2013', d, drive };
 }
+const isBig = () => { try { return localStorage.getItem('gt_big') === '1'; } catch (e) { return false; } };
+const bigRow = () => `<div class="rows"><div class="row"><div class="nm">Large text<small>Bigger letters on every screen</small></div><button class="btn ${isBig() ? 'go' : 'alt'} sm" data-a="big">${isBig() ? 'On' : 'Off'}</button></div></div>`;
+const byName = (a, b) => String(a.name).localeCompare(String(b.name), undefined, { sensitivity: 'base' });
 function vMe() {
   const p = P(S.me), h = H[p.id], s = stats(p.id), [y, mo] = S.cal.split('-').map(Number), first = new Date(y, mo - 1, 1), dim = new Date(y, mo, 0).getDate(), t = TODAY();
   let cal = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(x => `<span>${x}</span>`).join('') + '<i></i>'.repeat((first.getDay() + 6) % 7);
@@ -515,32 +614,63 @@ function vMe() {
   <div class="sec"><h2><button data-a="cal" data-n="-1">Earlier</button><span>${MON[mo - 1]} ${y}</span><button data-a="cal" data-n="1">Later</button></h2><div class="cal">${cal}</div>
   <div class="box"><p><b>${fmtD(S.day)}</b>${mt ? `. ${esc(mt.name)}` : ''}</p>${dr.length ? `<p>${dr.map(r => `${esc(nm(r.playerId))} ${E.calcRound(r).T.p}${r.kind !== '18' ? ' (9 holes)' : ''}`).join(', ')}</p>` : ''}${dr.length ? '' : `<p>${S.day > t ? 'Nothing yet.' : 'No rounds.'}</p>`}</div>
   <p class="fine" style="margin-left:0">Dark: played. T: tournament.</p></div>
+  <div class="sec"><div class="rows"><button class="row" data-a="stats"><div class="nm">My stats<small>Handicap trend, hole by hole, head-to-head</small></div>${IC.chev}</button></div></div>
   <div class="sec"><h2>Stats</h2><div class="stat"><div><b>${s.n18}</b><span>18-hole rounds</span></div><div><b>${s.avg}</b><span>Average points</span></div><div><b>${s.best}</b><span>Best points</span></div></div>
   <div class="stat" style="grid-template-columns:repeat(4,1fr)"><div><b>${pct('bi')}</b><span>Birdies</span></div><div><b>${pct('pa')}</b><span>Pars</span></div><div><b>${pct('bo')}</b><span>Bogeys</span></div><div><b>${pct('db')}</b><span>Worse</span></div></div>
   ${h.hist.length ? `<p class="fine" style="margin-left:0">Last scores to par: ${h.hist.slice(-8).map(x => toPar(x.diff)).join(', ')}.${s.drive ? ' Longest drive ' + s.drive + ' yards.' : ''}</p>` : ''}</div>
-  <div class="sec"><h2>Change PIN</h2><label class="fld"><span>Current PIN</span><input class="in pin" id="cp0" type="password" inputmode="numeric" maxlength="4"></label><label class="fld"><span>New 4-digit PIN</span><input class="in pin" id="cp1" type="password" inputmode="numeric" maxlength="4"></label><p class="err" id="cpE"></p><button class="btn alt wide" data-a="pin">Change PIN</button></div>
+  <div class="sec"><h2>Change PIN</h2><label class="fld"><span>Current PIN</span><input class="in pin" id="cp0" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label><label class="fld"><span>New 4-digit PIN</span><input class="in pin" id="cp1" type="password" inputmode="numeric" maxlength="4"></label><p class="err" id="cpE"></p><button class="btn alt wide" data-a="pin">Change PIN</button><p class="fine" style="margin-left:0">Forgot it? The admin can set a new one.</p></div>
+  <div class="sec"><h2>Display</h2>${bigRow()}</div>
   <div class="sec"><h2>Glossary</h2><dl class="gl"><dt>Par</dt><dd>Strokes expected on a hole: 3, 4 or 5.</dd><dt>Stroke index</dt><dd>Hole difficulty, 1 hardest to 18 easiest. Decides where shots fall.</dd><dt>Handicap</dt><dd>Usual shots over par. Off 19: one shot a hole, two on the hardest.</dd><dt>Gross, net, points</dt><dd>Gross: strokes. Net: gross less shots. Points: 2 for net par, 1 more per stroke under, 1 less per stroke over, minimum 0.</dd><dt>Marker</dt><dd>Tournament only. Allotted by admin to record and endorse your card.</dd><dt>0, no score</dt><dd>Hole not finished. 0 points.</dd></dl></div>
   <div class="sec"><button class="btn alt wide" data-a="logout">Sign out</button></div>` + nav();
 }
 
+// ---------- stats for one player ----------
+function vStats(pid) {
+  const p = P(pid) || { name: '' }, h = H[pid] || { hist: [] }, own = pid === S.me, s = stats(pid);
+  const rs = DB.rounds.filter(r => r.playerId === pid && r.approved && E.complete(r)).sort((a, b) => a.date.localeCompare(b.date)), r18 = rs.filter(r => r.kind === '18');
+  // handicap trend
+  const pts = h.hist.filter(x => x.index != null).slice(-20); let trend = '<p class="fine" style="margin:6px 0 0">Shows after 4 approved rounds.</p>';
+  if (pts.length >= 2) { const v = pts.map(x => x.index), lo = Math.min(...v), hi = Math.max(...v), W = 320, Hh = 96, X = i => 8 + i * (W - 16) / (v.length - 1), Y = y => hi === lo ? Hh / 2 : 10 + (hi - y) * (Hh - 20) / (hi - lo);
+    trend = `<div class="box" style="padding:10px 12px"><svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="Handicap over the last ${v.length} rounds"><polyline fill="none" stroke="var(--fair)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${v.map((y, i) => X(i).toFixed(1) + ',' + Y(y).toFixed(1)).join(' ')}"/>${v.map((y, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${i === v.length - 1 ? 4.500 : 2.200}" fill="var(--fair)"/>`).join('')}</svg><p style="display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)"><span>${shortD(pts[0].date)}: ${v[0].toFixed(1)}</span><span>Low ${lo.toFixed(1)}, high ${hi.toFixed(1)}</span><span><b style="color:var(--ink)">Now ${v[v.length - 1].toFixed(1)}</b></span></p></div>`; }
+  // hole by hole
+  const hs = Array.from({ length: 18 }, (_, i) => ({ i, n: 0, s: 0 })); rs.forEach(r => { const g = E.eff(r), rg = E.RANGE[r.kind]; for (let i = rg[0]; i < rg[1]; i++) { if (g[i] == null || g[i] === -1) continue; hs[i].n++; hs[i].s += g[i] - r.holes[i].par; } });
+  const pl = hs.filter(x => x.n).map(x => ({ i: x.i, a: x.s / x.n })), by = pl.slice().sort((a, b) => b.a - a.a), f = a => (a > 0.04 ? '+' : a < -0.04 ? '\u2212' : '') + Math.abs(a).toFixed(1);
+  const holes = pl.length ? `<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:6px">${hs.map(x => `<div style="background:var(--card);padding:6px 2px;text-align:center"><span style="font-size:13.5px;color:var(--ink2)">Hole ${x.i + 1}</span><b style="display:block;font:500 24px/1 var(--num);padding-top:4px">${x.n ? f(x.s / x.n) : '\u2013'}</b></div>`).join('')}</div>
+    <p class="fine" style="margin-left:0">Average strokes to par. ${by.length >= 6 ? `Hardest: ${by.slice(0, 3).map(x => x.i + 1).join(', ')}. Easiest: ${by.slice(-3).reverse().map(x => x.i + 1).join(', ')}.` : ''} No-score holes left out.</p>` : '<p class="fine" style="margin:6px 0 0">No approved rounds yet.</p>';
+  // last five
+  const last = rs.slice(-5).reverse().map(r => { const T = E.calcRound(r).T; return `<button class="row" data-a="view" data-id="${r.id}"><div class="nm">${shortD(r.date)}<small>${KIND[r.kind]}, gross ${T.g}</small></div><span class="pt">${T.p}</span></button>`; }).join('');
+  // head to head
+  const others = DB.players.filter(x => x.active && !x.pending && x.id !== pid).sort(byName), o = S.h2h && P(S.h2h) ? S.h2h : ''; let hh = '';
+  if (o) { let w = 0, l = 0, t = 0, a = 0, b = 0; r18.forEach(r => { const q = DB.rounds.find(x => x.playerId === o && x.date === r.date && x.approved && x.kind === '18' && E.complete(x)); if (!q) return; const x = E.calcRound(r).T.p, y = E.calcRound(q).T.p; a += x; b += y; if (x > y) w++; else if (x < y) l++; else t++; }); const n = w + l + t;
+    hh = n ? `<div class="stat"><div><b>${w}</b><span>${own ? 'You' : esc(p.name)} ahead</span></div><div><b>${t}</b><span>Level</span></div><div><b>${l}</b><span>${esc(nm(o))} ahead</span></div></div><p class="fine" style="margin-left:0">${n} day${n > 1 ? 's' : ''} both played 18 holes. Average points ${(a / n).toFixed(1)} against ${(b / n).toFixed(1)}.</p>` : '<p class="fine" style="margin:6px 0 0">No day when both played 18 holes.</p>'; }
+  return `<div class="bar"><button class="back" data-a="statsBack">${IC.back}${S.ao ? 'Players' : 'Me'}</button></div><div class="pagehd"><h1>${own ? 'My stats' : esc(p.name)}</h1><p>${h.index == null ? 'No handicap yet.' : 'Handicap ' + h.index.toFixed(1) + '.'} Approved cards only.</p></div>
+  <div class="sec"><h2>Handicap trend</h2>${trend}</div>
+  <div class="sec"><h2>Form</h2><div class="stat"><div><b>${s.n18}</b><span>18-hole rounds</span></div><div><b>${s.avg}</b><span>Average points</span></div><div><b>${s.best}</b><span>Best points</span></div></div>${last ? `<div class="rows" style="margin-top:8px">${last}</div>` : ''}</div>
+  <div class="sec"><h2>Hole by hole</h2>${holes}</div>
+  <div class="sec"><h2>Head-to-head</h2><label class="fld"><span>Against</span><select class="in" data-i="h2h"><option value="">Select player</option>${others.map(x => `<option value="${x.id}"${x.id === o ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>${hh}</div>` + (S.ao ? '' : nav());
+}
+
 // ---------- admin ----------
 function vAdmin() {
-  if (!S.adm) return bar('Admin', '') + `<div class="sec"><label class="fld"><span>Admin PIN</span><input class="in pin" id="adP" type="password" inputmode="numeric" maxlength="8"></label><p class="err" id="adE"></p><button class="btn pri wide" data-a="adLogin">Open admin</button></div>` + nav();
-  const seg = `<div class="seg">${[['inbox', 'Cards'], ['matches', 'Tournaments'], ['players', 'Players'], ['course', 'Course'], ['settings', 'Settings']].map(x => `<button data-a="at" data-t="${x[0]}" class="${S.at === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>`;
+  const reqs = DB.players.filter(p => p.pending).sort(byName), nreq = reqs.length;
+  const seg = `<div class="seg seg3">${[['inbox', 'Cards'], ['matches', 'Tournaments'], ['players', 'Players' + (nreq ? ' (' + nreq + ')' : '')], ['notices', 'Notices'], ['course', 'Course'], ['settings', 'Settings']].map(x => `<button data-a="at" data-t="${x[0]}" class="${S.at === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}</div>`;
   let b = '';
   if (S.at === 'inbox') { const w = DB.rounds.filter(r => !r.approved && (r.sent || r.end === 'disputed')).sort((a, c) => c.date.localeCompare(a.date)), open = DB.rounds.filter(r => !r.approved && !r.sent && r.date < TODAY()), rec = DB.rounds.filter(r => r.approved).sort((a, c) => String(c.approvedAt).localeCompare(String(a.approvedAt))).slice(0, 8), isClean = r => E.complete(r) && !E.checks(r, course(r.courseId)).length && (!r.matchId || !E.cleanReason(DB, r)), clean = w.filter(isClean);
     const row = (r, btns) => { const T = E.calcRound(r).T, why = r.approved || !r.matchId ? '' : E.cleanReason(DB, r), fl = E.checks(r, course(r.courseId)); return `<div class="row" style="flex-wrap:wrap"><div class="nm">${esc(nm(r.playerId))}<small>${shortD(r.date)}, ${KIND[r.kind].toLowerCase()}, ${T.thru} of ${T.holes} holes</small>${r.approved ? `<span class="chip ok">Approved${r.autoApproved ? ' on marker' : ''}</span>` : why ? `<span class="chip bad">${esc(why)}</span>` : fl.length ? '' : `<span class="chip ok">${r.matchId ? 'Clean' : 'Daily card, clean'}</span>`}${fl.slice(why && fl[0] === why ? 1 : 0).map(f => `<span class="chip bad">${esc(f)}</span>`).join('')}</div><span class="pt">${T.p}</span><div style="display:flex;gap:8px;width:100%;padding-bottom:6px">${btns}</div></div>`; };
-    b = `<div class="sec"><h2>Pending <span style="font:500 14px var(--ui)">${w.length}</span></h2>${clean.length > 1 ? `<button class="btn go wide" style="margin-top:6px" data-a="apAll">Approve ${clean.length} clean cards</button>` : ''}<div class="rows">${w.map(r => row(r, `<button class="btn go sm grow" data-a="ap" data-id="${r.id}" ${E.complete(r) ? '' : 'disabled'}>Approve</button><button class="btn alt sm" data-a="ret" data-id="${r.id}">Return</button><button class="btn alt sm" data-a="view" data-id="${r.id}">Card</button>`)).join('') || '<div class="row"><div class="nm"><small>None.</small></div></div>'}</div></div>
+    b = `<div class="sec"><h2>Pending <span style="font:500 14px var(--ui)">${w.length}</span></h2>${clean.length > 1 ? `<button class="btn go wide" style="margin-top:6px" data-a="apAll">Approve ${clean.length} clean cards</button>` : ''}<div class="rows">${w.map(r => row(r, `<button class="btn go sm grow" data-a="ap" data-id="${r.id}" ${E.complete(r) ? '' : 'disabled'}>Approve</button><button class="btn alt sm" data-a="view" data-id="${r.id}">Card, edit</button>`)).join('') || '<div class="row"><div class="nm"><small>None.</small></div></div>'}</div></div>
     ${open.length ? `<div class="sec"><h2>Not sent</h2><div class="rows">${open.map(r => row(r, `<button class="btn alt sm" data-a="view" data-id="${r.id}">Card</button><button class="btn warn sm" data-a="delR" data-id="${r.id}">Delete</button>`)).join('')}</div></div>` : ''}
     <div class="sec"><h2>Approved</h2><div class="rows">${rec.map(r => row(r, `<button class="btn alt sm" data-a="view" data-id="${r.id}">Card</button><button class="btn alt sm" data-a="ret" data-id="${r.id}">Reopen</button>`)).join('') || '<div class="row"><div class="nm"><small>None.</small></div></div>'}</div></div>`; }
-  else if (S.at === 'matches') { const e = S.edit, act = DB.players.filter(p => p.active);
+  else if (S.at === 'matches') { const e = S.edit, act = DB.players.filter(p => p.active).sort(byName);
     b = e ? `<div class="sec"><h2>${e.id ? 'Edit tournament' : 'New tournament'}</h2><label class="fld"><span>Name</span><input class="in" id="mN" value="${esc(e.name)}" maxlength="40"></label><label class="fld"><span>Date</span><input class="in" id="mD" type="date" value="${e.date}"></label>
       <h2 style="margin-top:16px">Markers <button data-a="pair">Auto pair</button></h2><p class="fine" style="margin:0">Marker enters and endorses. Auto pair: two players mark each other.</p>${act.map(p => `<label class="fld"><span>${esc(p.name)}: marker</span><select class="in" data-mk="${p.id}"><option value="">None</option>${act.filter(q => q.id !== p.id).map(q => `<option value="${q.id}"${e.markers[p.id] === q.id ? ' selected' : ''}>${esc(q.name)}</option>`).join('')}</select></label>`).join('')}
       <p class="err" id="mE"></p><div style="display:flex;gap:8px"><button class="btn alt" data-a="mCancel">Cancel</button><button class="btn pri grow" data-a="mSave">Save</button></div></div>`
       : `<div class="sec"><button class="btn pri wide" data-a="mNew">New tournament</button><div class="rows" style="margin-top:10px">${DB.matches.slice().sort((a, c) => c.date.localeCompare(a.date)).map(m => `<div class="row"><div class="nm">${esc(m.name)}<small>${fmtD(m.date)}, ${Object.values(m.markers).filter(Boolean).length} markers</small></div><button class="btn alt sm" data-a="mEdit" data-id="${m.id}">Edit</button><button class="btn warn sm" data-a="mDel" data-id="${m.id}">Delete</button></div>`).join('') || '<div class="row"><div class="nm"><small>None.</small></div></div>'}</div><p class="fine" style="margin-left:0">Other days: self-marked cards come to you.</p></div>`; }
   else if (S.at === 'players') { const e = S.edit;
-    b = `<div class="sec"><h2>${e && e.id ? 'Edit player' : 'Add player'}</h2><label class="fld"><span>Name with rank</span><input class="in" id="pN" maxlength="40" value="${e ? esc(e.name) : ''}"></label><div style="display:flex;gap:10px"><label class="fld" style="flex:1"><span>4-digit PIN</span><input class="in" id="pP" inputmode="numeric" maxlength="4" value="${e ? esc(e.pin) : ''}"></label><label class="fld" style="flex:1"><span>Fixed handicap</span><input class="in" id="pF" inputmode="decimal" maxlength="4" placeholder="Automatic" value="${e ? esc(e.fixed) : ''}"></label></div><p class="err" id="pE"></p><div style="display:flex;gap:8px">${e ? '<button class="btn alt" data-a="pCancel">Cancel</button>' : ''}<button class="btn pri grow" data-a="pSave">${e && e.id ? 'Save player' : 'Add player'}</button></div>
-    <div class="rows" style="margin-top:14px">${DB.players.map(p => `<div class="row"><div class="nm">${esc(p.name)}${p.active ? '' : ' (removed)'}<small>PIN ${esc(p.pin)}, handicap ${H[p.id].index == null ? 'not yet' : H[p.id].index.toFixed(1)}${H[p.id].manual != null ? ' fixed' : ''}</small></div><button class="btn alt sm" data-a="pEdit" data-id="${p.id}">Edit</button><button class="btn ${p.active ? 'warn' : 'alt'} sm" data-a="pTog" data-id="${p.id}">${p.active ? 'Remove' : 'Restore'}</button></div>`).join('')}</div></div>`; }
+    b = (nreq ? `<div class="sec"><h2>Requests <span style="font:500 14px var(--ui)">${nreq}</span></h2><div class="rows">${reqs.map(p => `<div class="row" style="flex-wrap:wrap"><div class="nm">${esc(p.name)}<small>Asked ${p.requested ? shortD(String(p.requested).slice(0, 10)) : ''}</small></div><div style="display:flex;gap:8px;width:100%;padding-bottom:6px"><button class="btn go sm grow" data-a="pOk" data-id="${p.id}">Approve</button><button class="btn warn sm" data-a="pNo" data-id="${p.id}">Reject</button></div></div>`).join('')}</div></div>` : '') + `<div class="sec"><h2>${e && e.id ? 'Edit player' : 'Add player'}</h2><label class="fld"><span>Name</span><input class="in" id="pN" maxlength="40" value="${e ? esc(e.name) : ''}"></label><div style="display:flex;gap:10px"><label class="fld" style="flex:1"><span>${e && e.id ? 'New PIN (blank: keep)' : '4-digit PIN'}</span><input class="in" id="pP" inputmode="numeric" maxlength="4" autocomplete="off"></label><label class="fld" style="flex:1"><span>Handicap</span><input class="in" id="pF" inputmode="decimal" maxlength="4" placeholder="Automatic" value="${e ? esc(e.fixed !== '' && e.fixed != null ? e.fixed : e.start || '') : ''}"></label></div><label class="fld"><span>That handicap applies</span><select class="in" id="pM"><option value="start">Until 3 rounds, then calculated</option><option value="fixed"${e && e.fixed !== '' && e.fixed != null ? ' selected' : ''}>Always (fixed)</option></select></label><p class="err" id="pE"></p><div style="display:flex;gap:8px">${e ? '<button class="btn alt" data-a="pCancel">Cancel</button>' : ''}<button class="btn pri grow" data-a="pSave">${e && e.id ? 'Save player' : 'Add player'}</button></div>
+    <div class="rows" style="margin-top:14px">${DB.players.filter(p => !p.pending).sort((a, b) => (a.active ? 0 : 1) - (b.active ? 0 : 1) || byName(a, b)).map(p => `<div class="row" style="flex-wrap:wrap"><div class="nm">${esc(p.name)}${p.active ? '' : ' (removed)'}<small>${p.hasPin || p.pin ? '' : 'No PIN set. '}Handicap ${H[p.id].index == null ? 'not yet' : H[p.id].index.toFixed(1)}${H[p.id].manual != null ? ', fixed' : H[p.id].auto == null && H[p.id].start != null ? ', starting' : ''}</small></div><div style="display:flex;gap:8px;width:100%;padding-bottom:6px"><button class="btn alt sm" data-a="stats" data-id="${p.id}">Stats</button><button class="btn alt sm" data-a="pEdit" data-id="${p.id}">Edit</button><button class="btn ${p.active ? 'warn' : 'alt'} sm" data-a="pTog" data-id="${p.id}">${p.active ? 'Remove' : 'Restore'}</button></div></div>`).join('')}</div></div>`; }
+  else if (S.at === 'notices') { const ns = (DB.notices || []).slice().sort((a, c) => String(c.created).localeCompare(String(a.created))), t = TODAY();
+    b = `<div class="sec"><h2>New notice</h2><label class="fld"><span>Title</span><input class="in" id="nT" maxlength="60"></label><label class="fld"><span>Text</span><textarea class="in" id="nX" maxlength="400" rows="3" style="height:auto;padding:10px 12px"></textarea></label><label class="fld"><span>Show until (blank: until deleted)</span><input class="in" id="nU" type="date" min="${t}"></label><p class="err" id="nE"></p><button class="btn pri wide" data-a="nSave">Post notice</button>
+    <div class="rows" style="margin-top:14px">${ns.map(n => `<div class="row"><div class="nm">${esc(n.title)}<small>${n.until ? (n.until < t ? 'Ended ' : 'Until ') + shortD(n.until) : 'Until deleted'}${n.text ? '. ' + esc(n.text) : ''}</small></div><button class="btn warn sm" data-a="nDel" data-id="${n.id}">Delete</button></div>`).join('') || '<div class="row"><div class="nm"><small>None.</small></div></div>'}</div></div>`; }
   else if (S.at === 'course') { const c = course();
     b = `<div class="sec"><label class="fld"><span>Course name</span><input class="in" id="cN" value="${esc(c.name)}" maxlength="40"></label><h2 style="margin-top:14px">Holes</h2><p class="fine" style="margin:0">Yards, par, stroke index. Applies to new rounds only.</p>
     ${c.holes.map((h, i) => `<div style="display:flex;gap:6px;align-items:center;margin-top:6px"><b style="font:500 24px var(--num);width:26px;padding-top:3px">${i + 1}</b><input class="in" style="height:42px" data-h="d${i}" inputmode="numeric" value="${h.d}" aria-label="Hole ${i + 1} yards"><input class="in" style="height:42px" data-h="p${i}" inputmode="numeric" value="${h.par}" aria-label="Hole ${i + 1} par"><input class="in" style="height:42px" data-h="s${i}" inputmode="numeric" value="${h.si}" aria-label="Hole ${i + 1} stroke index"></div>`).join('')}
@@ -548,94 +678,196 @@ function vAdmin() {
     <p class="err" id="cE"></p><button class="btn pri wide" data-a="cSave">Save course</button></div>`; }
   else b = `<div class="sec"><h2>Approval</h2><div class="rows"><div class="row"><div class="nm">Auto-approve endorsed tournament cards<small>Only if complete and unflagged. Daily cards always come to you.</small></div><button class="btn ${DB.settings.auto ? 'go' : 'alt'} sm" data-a="setAuto">${DB.settings.auto ? 'On' : 'Off'}</button></div></div></div>
     <div class="sec"><h2>Handicap method</h2><div class="seg" style="margin:6px 0 0"><button data-a="setH" data-t="last8" class="${DB.settings.hcp !== 'whs' ? 'on' : ''}">Average of last 8</button><button data-a="setH" data-t="whs" class="${DB.settings.hcp === 'whs' ? 'on' : ''}">WHS best of 20</button></div></div>
-    <div class="sec"><h2>Admin PIN</h2><label class="fld"><span>New PIN, 4 to 8 digits</span><input class="in" id="apN" inputmode="numeric" maxlength="8"></label><p class="err" id="apE"></p><button class="btn alt wide" data-a="setPin">Change admin PIN</button></div>
-    <div class="sec"><h2>Data</h2><button class="btn alt wide" data-a="csv">Export cards (CSV)</button><button class="btn alt wide" style="margin-top:8px" data-a="backup">Backup</button><p class="fine" style="margin-left:0">Master copy: the club Google Sheet. <span data-net>${netLabel()}</span>.</p></div>`;
+    <div class="sec"><h2>Admin PIN</h2><label class="fld"><span>New PIN, 6 to 8 digits</span><input class="in pin" id="apN" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label class="fld"><span>Repeat</span><input class="in pin" id="apN2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><p class="err" id="apE"></p><button class="btn alt wide" data-a="setPin">Change admin PIN</button><p class="fine" style="margin-left:0">Other admin phones are signed out.</p></div>
+    <div class="sec"><h2>Display</h2>${bigRow()}</div>
+    <div class="sec"><h2>Data</h2><button class="btn alt wide" data-a="csv">Export cards (CSV)</button><button class="btn alt wide" style="margin-top:8px" data-a="backup">Backup</button><button class="btn alt wide" style="margin-top:8px" data-a="archive">Archive old cards</button><p class="err" id="arE"></p><p class="fine" style="margin-left:0">${DB.rounds.length} cards in use. Archive moves approved cards from before this year to the Archive tab; each player's last 20 stay. ${LOCALMODE ? 'Offline demo: everything is kept on this device.' : 'Master copy: the club Google Sheet.'} <span data-net>${netLabel()}</span>.</p></div>`;
   return bar('Admin', `<button class="btn alt sm" data-a="adOut">${S.ao ? 'Sign out' : 'Close admin'}</button>`) + seg + b + nav();
 }
 
 // ---------- render ----------
 function R(keep) {
   const y = window.scrollY; let h;
-  if (S.ao) { const r = S.view && DB.rounds.find(x => x.id === S.view); h = r ? vCard(r, true) : (S.view = null, vAdmin()); }
+  if (S.ao && S.needPin) h = `<div class="hero">${IC.badge.replace(/34/g, '84')}<h1>Gunners Tee</h1><p>AEPDTA golf scores</p></div><div class="sec"><h2>Set the admin PIN</h2><p class="fine" style="margin:0 0 4px">The starting PIN 0000 cannot be kept. Choose 6 to 8 digits.</p><label class="fld"><span>New PIN</span><input class="in pin" id="apN" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label class="fld"><span>Repeat</span><input class="in pin" id="apN2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><p class="err" id="apE"></p><div style="display:flex;gap:8px"><button class="btn alt" data-a="logout">Back</button><button class="btn pri grow" data-a="setPin">Set PIN</button></div></div>`;
+  else if (S.ao) { const r = S.view && DB.rounds.find(x => x.id === S.view); h = r ? vCard(r, true) : (S.view = null, S.stats && P(S.stats) ? vStats(S.stats) : vAdmin()); }
   else if (!S.me) h = vLogin();
   else if (S.view) { const r = DB.rounds.find(x => x.id === S.view); h = r ? vCard(r, true) + nav() : (S.view = null, vHome()); }
+  else if (S.stats === S.me) h = vStats(S.me);
   else h = S.tab === 'home' ? vHome() : S.tab === 'play' ? vPlay() : S.tab === 'tables' ? vTables() : S.tab === 'admin' ? vAdmin() : S.tab === 'tour' ? vTour() : vMe();
   $('#app').innerHTML = h; window.scrollTo(0, keep ? y : 0);
 }
 const val = id => { const e = document.getElementById(id); return e ? e.value.trim() : ''; }, msg = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
 const curRound = () => S.play && roundOn(S.play.who, S.play.date);
 let advT;
-function locNow(r) { r.locs.push(S.pos ? { lat: S.pos.lat, lng: S.pos.lng, acc: S.pos.acc, t: Date.now() } : { lat: null, t: Date.now() }); if (r.locs.length > 60) r.locs.shift(); }
-function geo() { try { navigator.geolocation && navigator.geolocation.getCurrentPosition(p => { S.pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy }; }, () => { }, { enableHighAccuracy: true, maximumAge: 60000, timeout: 15000 }); } catch (e) { } }
+function locNow(r) { // the place of each save: logged at once if a fresh position is in hand, and filled in when the phone answers
+  const e = { lat: null, t: Date.now() }, p = S.pos && Date.now() - S.pos.t < 60000 ? S.pos : null; if (p) { e.lat = p.lat; e.lng = p.lng; e.acc = p.acc; }
+  r.locs.push(e); if (r.locs.length > 60) r.locs.shift(); const id = r.id;
+  geo(q => { const rr = DB.rounds.find(x => x.id === id), ee = rr && !rr.approved && (rr.locs || []).find(x => x.t === e.t); if (!ee) return; ee.lat = q.lat; ee.lng = q.lng; ee.acc = q.acc; store(); later(1500); }, 0);
+}
+function geo(cb, age) { try { navigator.geolocation && navigator.geolocation.getCurrentPosition(p => { S.pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }; if (cb) cb(S.pos); }, () => { }, { enableHighAccuracy: true, maximumAge: age == null ? 30000 : age, timeout: 25000 }); } catch (e) { } }
 
-const A_del = id => A.delR({ id });
+// unapproved cards of a tournament become ordinary daily cards: no marker, the admin approves
+function freeCards(mid, date) { DB.rounds.forEach(r => { if (r.matchId !== mid || r.approved || (date && r.date !== date)) return; r.matchId = null; r.markerId = null; r.mk = blank(); r.mkTimes = blank(); r.end = null; r.endNote = ''; r.endAuto = false; }); }
+// ---------- share: a picture of the card, with the text as a fall-back ----------
+function shareX() { const b = document.getElementById('shareBox'); if (b) b.remove(); if (S.share) { try { URL.revokeObjectURL(S.share.url); } catch (e) { } S.share = null; } }
+function shareCount(r) { const c = E.calcRound(r), rg = E.RANGE[r.kind], n = { bi: 0, pa: 0, bo: 0, db: 0, x: 0 }; for (let i = rg[0]; i < rg[1]; i++) { const g = c.rows[i].g, par = r.holes[i].par; if (g == null) continue; if (g === 'X') n.x++; else if (g < par) n.bi++; else if (g === par) n.pa++; else if (g === par + 1) n.bo++; else n.db++; } return { c, n }; }
+function shareText(r) { const { c, n } = shareCount(r), T = c.T; return ['Gunners Tee, AEPDTA', `${nm(r.playerId)}, ${fmtD(r.date)}, ${KIND[r.kind].toLowerCase()}`, `Gross ${T.g}, net ${T.n}, ${T.p} points (handicap ${r.ph})`, `Birdies or better ${n.bi}, pars ${n.pa}, bogeys ${n.bo}, doubles or worse ${n.db}${n.x ? ', no score ' + n.x : ''}`, r.approved ? 'Approved' : 'Not yet approved'].join('\n'); }
+async function copyText(text) { try { await navigator.clipboard.writeText(text); toast('Text copied. Paste it in WhatsApp.'); } catch (e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) { } ta.remove(); toast(ok ? 'Text copied. Paste it in WhatsApp.' : 'Could not copy on this phone.'); } }
+async function stickerBlob(r) { // 1080 x 1350 picture drawn on a canvas: name, points, gross, net, every hole
+  try { if (document.fonts && document.fonts.load) await Promise.all([document.fonts.load('600 100px Teko'), document.fonts.load('500 100px Teko')]); } catch (e) { }
+  const W = 1080, Hh = r.kind === '18' ? 1350 : 1170, cv = document.createElement('canvas'); cv.width = W; cv.height = Hh; const x = cv.getContext('2d'), { c, n } = shareCount(r), T = c.T, rg = E.RANGE[r.kind];
+  const INK = '#14213D', RED = '#C8202F', BRASS = '#B8892B', FAIR = '#17553A', CHALK = '#EEF2E8', SOFT = '#C9D0DC', UI = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const tk = (w, px) => `${w} ${px}px Teko, ${UI}`, ui = (w, px) => `${w} ${px}px ${UI}`;
+  const rr = (X, Y, w, h, rad) => { x.beginPath(); x.moveTo(X + rad, Y); x.arcTo(X + w, Y, X + w, Y + h, rad); x.arcTo(X + w, Y + h, X, Y + h, rad); x.arcTo(X, Y + h, X, Y, rad); x.arcTo(X, Y, X + w, Y, rad); x.closePath(); };
+  const fit = (t, font, px, max) => { let p = px; x.font = font(p); while (x.measureText(t).width > max && p > 40) { p -= 4; x.font = font(p); } return p; };
+  x.fillStyle = INK; x.fillRect(0, 0, W, Hh);
+  // fairway band behind the lower half
+  x.fillStyle = FAIR; x.fillRect(0, 700, W, Hh - 700);
+  // header: badge and name of the app
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(110, 108, 52, 0, 7); x.fill(); x.fillStyle = INK; x.beginPath(); x.arc(110, 105, 26, 0, 7); x.fill();
+  x.strokeStyle = '#FF6B77'; x.lineWidth = 4.5; x.lineCap = 'round'; x.beginPath(); x.arc(110, 105, 12, 0, 7); x.stroke(); [[0, -36, 0, -20], [0, 20, 0, 36], [-36, 0, -20, 0], [20, 0, 36, 0]].forEach(l => { x.beginPath(); x.moveTo(110 + l[0], 105 + l[1]); x.lineTo(110 + l[2], 105 + l[3]); x.stroke(); });
+  x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.textAlign = 'left'; x.font = tk(600, 78); x.fillText('Gunners Tee', 186, 122); x.font = ui(400, 30); x.fillStyle = SOFT; x.fillText('AEPDTA golf', 188, 162);
+  x.fillStyle = RED; x.fillRect(0, 200, W, 10); x.fillStyle = BRASS; x.fillRect(0, 210, W, 6);
+  // player and round
+  const name = nm(r.playerId), np = fit(name, p => tk(600, p), 150, W - 120); x.fillStyle = '#fff'; x.font = tk(600, np); x.fillText(name, 60, 370);
+  x.fillStyle = SOFT; x.font = ui(400, 36); x.fillText(fmtD(r.date) + ', ' + KIND[r.kind].toLowerCase(), 62, 426);
+  // points tile and the three numbers
+  x.fillStyle = BRASS; rr(60, 470, 430, 200, 18); x.fill(); x.fillStyle = INK; x.textAlign = 'center'; x.font = tk(600, 190); x.fillText(String(T.p), 205, 632); x.textAlign = 'left'; x.font = ui(600, 34); x.fillText('points', 318, 578); x.font = ui(400, 26); x.fillText('Stableford', 318, 616);
+  [['Gross', T.thru ? T.g : '\u2013'], ['Net', T.thru ? T.n : '\u2013'], ['Handicap', r.ph]].forEach((s, i) => { const X = 540 + i * 170; x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = tk(600, 104); x.fillText(String(s[1]), X + 70, 590); x.fillStyle = SOFT; x.font = ui(400, 28); x.fillText(s[0], X + 70, 636); });
+  x.textAlign = 'left';
+  // the card, hole by hole
+  const two = r.kind === '18', rows = two ? [[0, 9, 'Out'], [9, 18, 'In']] : [[rg[0], rg[1], r.kind === 'F9' ? 'Out' : 'In']], ph = two ? 420 : 230, py = 740;
+  x.fillStyle = CHALK; rr(40, py, W - 80, ph, 20); x.fill();
+  rows.forEach((rw, k) => { const y0 = py + 26 + k * 190, cw = 92, x0 = 62; let sum = 0;
+    for (let i = rw[0]; i < rw[1]; i++) { const cx = x0 + (i - rw[0]) * cw + cw / 2, row = c.rows[i], g = row.g, par = r.holes[i].par; if (row.ga) sum += row.ga;
+      x.textAlign = 'center'; x.fillStyle = '#4B576C'; x.font = ui(500, 26); x.fillText(String(i + 1), cx, y0 + 26);
+      if (g == null) continue; const cy = y0 + 96; x.lineWidth = 4;
+      if (g !== 'X' && g < par) { x.strokeStyle = RED; x.beginPath(); x.arc(cx, cy, 36, 0, 7); x.stroke(); if (g <= par - 2) { x.beginPath(); x.arc(cx, cy, 27, 0, 7); x.stroke(); } }
+      else if (g === 'X' || g > par) { x.strokeStyle = INK; x.strokeRect(cx - 33, cy - 35, 66, 70); if (g === 'X' || g >= par + 2) x.strokeRect(cx - 25, cy - 27, 50, 54); }
+      x.fillStyle = g !== 'X' && g < par ? RED : INK; x.font = tk(600, g === 'X' || g > 9 ? 54 : 66); x.fillText(String(g), cx, cy + 24); }
+    x.fillStyle = '#F6ECD2'; rr(x0 + 9 * cw + 6, y0 + 4, 126, 150, 12); x.fill(); x.fillStyle = '#4B576C'; x.font = ui(500, 26); x.fillText(rw[2], x0 + 9 * cw + 69, y0 + 30); x.fillStyle = INK; x.font = tk(600, 84); x.fillText(sum ? String(sum) : '\u2013', x0 + 9 * cw + 69, y0 + 124); });
+  // counts
+  const items = [[n.bi, n.bi === 1 ? 'birdie or better' : 'birdies or better'], [n.pa, n.pa === 1 ? 'par' : 'pars'], [n.bo, n.bo === 1 ? 'bogey' : 'bogeys']]; let cx = 60; const cyy = py + ph + 70;
+  items.forEach(it => { x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = tk(600, 70); const w1 = x.measureText(String(it[0])).width; x.fillText(String(it[0]), cx, cyy); x.font = ui(400, 30); x.fillStyle = '#D6E6DC'; x.fillText(it[1], cx + w1 + 12, cyy - 8); cx += w1 + 12 + x.measureText(it[1]).width + 44; });
+  // foot: approval and where it came from
+  const ok = !!r.approved, lab = ok ? 'Approved' : 'Awaiting approval'; x.font = ui(600, 30); const lw = x.measureText(lab).width + 48; x.fillStyle = ok ? '#fff' : 'rgba(255,255,255,.18)'; rr(60, Hh - 84, lw, 54, 27); x.fill(); x.fillStyle = ok ? FAIR : '#fff'; x.fillText(lab, 84, Hh - 47);
+  x.textAlign = 'right'; x.fillStyle = '#D6E6DC'; x.font = ui(400, 30); x.fillText('gunnerstee.in', W - 60, Hh - 47);
+  return new Promise(res => cv.toBlob(res, 'image/png'));
+}
+
 const A = {
   async login() {
-    const who = val('lgN'), pin = val('lgP'); if (!who) return msg('lgE', 'Select name.'); if (!pin) return msg('lgE', 'Enter PIN.'); if (S.wait) return;
-    S.wait = true; msg('lgE', 'Signing in\u2026'); const keep = DB.names; DB = fresh(); DB.names = keep; CRED = { who, pin };
+    const who = (S.lg || {}).who, pin = val('lgP'); if (!who) return msg('lgE', 'Select name.'); if (!pin) return msg('lgE', 'Enter PIN.'); if (S.wait) return;
+    const keepData = DB.owner === who && unsent() > 0, names0 = DB.names; // scores left unsent by this same player stay and go up now
+    S.wait = true; msg('lgE', 'Signing in\u2026'); if (!keepData) { DB = fresh(); DB.names = names0; } CRED = { who, pin };
     const out = await sync(); S.wait = false;
-    if (out !== 'ok') { CRED = null; DB = fresh(); DB.names = keep; return msg('lgE', out === 'auth' ? 'Wrong PIN.' : out === 'offline' ? 'No connection.' : 'Server error. Try again.' + (NET.err ? ' ' + NET.err : '')); }
-    try { localStorage.setItem(MEKEY, JSON.stringify(CRED)); } catch (e) { }
-    S.view = null; S.edit = null; S.play = null;
-    if (who === 'admin') { S.ao = true; S.adm = true; S.me = null; S.tab = 'admin'; } else { S.me = who; S.tab = 'home'; }
+    if (out !== 'ok') { CRED = null; if (!keepData) { DB = fresh(); DB.names = names0; } return msg('lgE', out === 'auth' ? 'Wrong PIN.' : out === 'locked' ? 'Too many wrong tries. Wait 10 minutes.' : out === 'offline' ? offMsg() : 'Server error. Tell the admin.' + (NET.err ? ' (' + NET.err + ')' : '')); }
+    DB.owner = who; store(); try { localStorage.setItem(MEKEY, JSON.stringify(CRED)); } catch (e) { }
+    S.view = null; S.edit = null; S.play = null; S.lg = null;
+    if (who === 'admin') { S.ao = true; S.adm = true; S.me = null; S.tab = 'admin'; S.at = 'inbox'; } else { S.me = who; S.tab = 'home'; }
     R();
   },
-  logout(force) { if (force !== true && pending() && !confirm(pending() + ' change(s) not sent yet. Sign out and lose them?')) return; CRED = null; const keep = DB.names; DB = fresh(); DB.names = keep; store(); S.me = null; S.adm = false; S.ao = false; S.edit = null; S.play = null; S.view = null; NET.newPin = NET.newAdminPin = null; try { localStorage.removeItem(MEKEY); } catch (e) { } R(); names(); },
+  logout(force) { if (force !== true && pending() && !confirm(pending() + ' change(s) not sent yet. Sign out and lose them?')) return; CRED = null; const keep = DB.names; DB = fresh(); DB.names = keep; store(); S.me = null; S.adm = false; S.ao = false; S.edit = null; S.play = null; S.view = null; S.stats = null; S.lg = null; S.needPin = false; NET.newPin = NET.newAdminPin = NET.pinOld = null; NET.archive = false; try { localStorage.removeItem(MEKEY); } catch (e) { } R(); },
   retry() { names(); },
-  tab(d) { S.tab = d.t; S.view = null; S.dispute = null; clearTimeout(advT); if (d.t === 'play') S.play = { who: S.me, hole: null, mode: 'hole', date: TODAY() }; R(); },
+  async syncNow() { if (!CRED) return; toast('Checking\u2026'); let o = await sync(); if (o === 'busy') { await new Promise(r => setTimeout(r, 1500)); o = NET.off ? 'offline' : 'ok'; } const n = pending(); toast(o === 'offline' ? offMsg() : o !== 'ok' ? 'Server error. Tell the admin.' : n ? n + ' still to send' : 'All saved'); if (!typing()) R(true); },
+  async share(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r) return; shareX(); toast('Making the card\u2026');
+    let blob = null; try { blob = await stickerBlob(r); } catch (e) { }
+    const text = shareText(r); if (!blob) return copyText(text);
+    const name = 'GunnersTee_' + nm(r.playerId).replace(/[^A-Za-z0-9]+/g, '_') + '_' + r.date + '.png', url = URL.createObjectURL(blob); let file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { }
+    S.share = { url, name, file, text, can: !!(file && navigator.canShare && navigator.canShare({ files: [file] })) };
+    const box = document.createElement('div'); box.id = 'shareBox'; box.innerHTML = `<div class="sb-in"><img src="${url}" alt="Score card picture for ${esc(nm(r.playerId))}"><div class="sb-btn">${S.share.can ? '<button class="btn go grow" data-a="shareGo">Share</button>' : ''}<a class="btn ${S.share.can ? 'alt' : 'go grow'}" href="${url}" download="${esc(name)}">Save picture</a><button class="btn alt" data-a="shareTxt">Copy text</button><button class="btn alt" data-a="shareX">Close</button></div></div>`;
+    document.body.appendChild(box); $('#toast').classList.remove('on'); },
+  async shareGo() { const sh = S.share; if (!sh || !sh.file) return; try { await navigator.share({ files: [sh.file] }); shareX(); } catch (e) { if (!e || e.name !== 'AbortError') toast('Could not share. Use Save picture.'); } },
+  shareTxt() { if (S.share) copyText(S.share.text); }, shareX() { shareX(); },
+  demoReset() { if (!LOCALMODE || !confirm('Erase the demo data on this device and start again?')) return; LOCAL.reset(); location.reload(); },
+  notice(d) { S.nOpen = S.nOpen === d.id ? null : d.id; const sn = seen(); if (sn.indexOf(d.id) < 0) { sn.push(d.id); try { localStorage.setItem('gt4_seen', JSON.stringify(sn.slice(-200))); } catch (e) { } } R(true); },
+  stats(d) { S.stats = d.id || S.me; S.h2h = ''; R(); }, statsBack() { S.stats = null; R(); },
+  nSave() { const t = val('nT'), x = val('nX'), u = val('nU'); if (!t) return msg('nE', 'Title required.'); (DB.notices = DB.notices || []).push({ id: 'n' + uid(), title: t.slice(0, 60), text: x.slice(0, 400), until: u, created: new Date().toISOString() }); save(); toast('Notice posted'); R(true); },
+  nDel(d) { if (!confirm('Delete this notice?')) return; DB.notices = (DB.notices || []).filter(n => n.id !== d.id); save(); R(true); },
+  pOk(d) { const p = P(d.id); if (!p) return; delete p.pending; delete p.requested; p.active = true; save(); toast(p.name + ' approved'); R(true); },
+  pNo(d) { const p = P(d.id); if (!p || !confirm('Reject ' + p.name + '?')) return; DB.players = DB.players.filter(x => x.id !== d.id); (DB.rej = DB.rej || []).push(d.id); save(); R(true); },
+  lgPick(d) { S.lg = { q: '', who: d.id, name: d.n }; R(); setTimeout(() => { const e = $('#lgP'); if (e) e.focus(); }, 50); },
+  lgReg() { S.lg = { reg: true }; R(); },
+  async reg() { const name = val('rgN').replace(/\s+/g, ' '), pin = val('rgP'); if (!/^[A-Za-z][A-Za-z .'-]{1,39}$/.test(name)) return msg('lgE', 'Name: letters only, 2 to 40.'); if (!/^\d{4}$/.test(pin)) return msg('lgE', 'PIN: 4 digits.'); if (S.wait) return; S.wait = true; msg('lgE', 'Sending\u2026');
+    let r; try { r = await call({ op: 'register', name, pin }); } catch (e) { r = { err: 'offline' }; } S.wait = false;
+    if (r.ok) { S.lg = { reg: true, done: true }; return R(); }
+    msg('lgE', ({ name: 'Name: letters only, 2 to 40.', pin: 'PIN: 4 digits.', taken: 'Name already in use. Add an initial.', busy: 'Too many requests. Try later.', offline: offMsg(), server: 'Server error. Tell the admin.', op: 'Not available yet.' })[r.err] || 'Not sent. Try again.'); },
+  lgClear() { S.lg = null; R(); setTimeout(() => { const e = $('#lgQ'); if (e) e.focus(); }, 50); },
+  tab(d) { S.tab = d.t; S.view = null; S.stats = null; S.nOpen = null; S.dispute = null; clearTimeout(advT); if (d.t === 'play') { S.play = { who: S.me, hole: null, mode: 'hole', date: TODAY() }; const r0 = roundOn(S.me, TODAY()); if (r0 && !r0.sent) geo(); } R(); },
   tours() { S.tab = 'tour'; S.view = null; R(); },
-  tables(d) { S.tab = 'tables'; S.tb = d.t; R(); }, tb(d) { S.tb = d.t; S.tm = TODAY().slice(0, 7); R(); },
+  tb(d) { S.tb = d.t; S.tm = TODAY().slice(0, 7); R(); },
   tm(d) { const [y, m] = S.tm.split('-').map(Number), x = new Date(y, m - 1 + (+d.n), 1); S.tm = ymd(x).slice(0, 7); R(true); },
   cal(d) { const [y, m] = S.cal.split('-').map(Number), x = new Date(y, m - 1 + (+d.n), 1); S.cal = ymd(x).slice(0, 7); R(true); }, day(d) { S.day = d.d; R(true); },
-  plan(d) { const i = DB.plans.findIndex(x => x.date === d.d && x.playerId === S.me); if (i >= 0) DB.plans.splice(i, 1); else DB.plans.push({ date: d.d, playerId: S.me, time: val('plT') }); DB.plans = DB.plans.filter(x => x.date >= addDays(TODAY(), -1)); save(); toast(i >= 0 ? 'Your name is off' : 'Your name is down for ' + fmtD(d.d)); R(true); },
   start(d) { const t = TODAY(), m = matchOn(t); if (roundOn(S.me, t)) return R(); newRound(S.me, { date: t, kind: m ? '18' : d.k, matchId: m ? m.id : null, markerId: m ? m.markers[S.me] || null : null, courseId: m ? m.courseId : null }); save(); geo(); S.play = { who: S.me, hole: null, mode: 'hole', date: t }; R(); },
-  who(d) { clearTimeout(advT); S.play = { who: d.id, hole: S.play && S.play.mode === 'hole' ? S.play.hole : null, mode: 'hole', date: TODAY() }; const r = curRound(); if (r && S.play.hole != null) { const rg = E.RANGE[r.kind]; if (S.play.hole < rg[0] || S.play.hole >= rg[1]) S.play.hole = null; } if (!r && d.id === S.me) S.play.hole = null; R(); },
+  who(d) { clearTimeout(advT); S.play = { who: d.id, hole: S.play && S.play.mode === 'hole' ? S.play.hole : null, mode: 'hole', date: (S.play && S.play.date) || TODAY() }; const r = curRound(); if (r && S.play.hole != null) { const rg = E.RANGE[r.kind]; if (S.play.hole < rg[0] || S.play.hole >= rg[1]) S.play.hole = null; } if (!r && d.id === S.me) S.play.hole = null; R(); },
   mark(d) { S.tab = 'play'; S.play = { who: d.id, hole: null, mode: 'hole', date: d.d || TODAY() }; const r = roundOn(d.id, S.play.date); if (r && (r.sent || E.complete(r))) S.play.mode = 'card'; R(); },
   mycard(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r) return; S.tab = 'play'; S.play = { who: S.me, hole: null, mode: 'card', date: r.date }; R(); },
   mode(d) { clearTimeout(advT); S.play.mode = d.m; if (d.m === 'hole' && S.play.hole == null) S.play.hole = E.RANGE[curRound().kind][0]; R(); },
-  jump(d) { clearTimeout(advT); const r = curRound(), rg = E.RANGE[r.kind], h = +d.h; if (h < rg[0] || h >= rg[1]) return; S.play.hole = h; S.play.mode = 'hole'; R(); },
-  score(d) { const r = curRound(), pl = S.play, asM = pl.who !== S.me, i = pl.hole, v = +d.v; if (!r || r.approved || (!asM && r.sent)) return; const arr = asM ? r.mk : r.gross, was = arr[i]; if (v < -1 || v === 0 || v > 30) return;
-    arr[i] = v; (asM ? r.mkTimes : r.times)[i] = new Date().toISOString(); locNow(r); if (r.end === 'disputed' || (r.end === 'ok' && !r.endAuto)) { r.end = null; r.endNote = ''; } touch(r); if (navigator.vibrate) navigator.vibrate(15); R(true);
-    clearTimeout(advT); const rg = E.RANGE[r.kind]; if (was == null && v < 10 && i < rg[1] - 1 && !(( asM ? r.gross : r.mk)[i] != null && (asM ? r.gross : r.mk)[i] !== v)) advT = setTimeout(() => { if (S.tab === 'play' && S.play === pl && pl.hole === i && pl.mode === 'hole') { pl.hole = i + 1; R(); } }, 1100); },
-  send(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || !E.complete(r)) return; r.sent = true; r.sentAt = new Date().toISOString(); touch(r); toast(r.approved ? 'Sent and approved' : r.markerId ? 'Sent to ' + nm(r.markerId) : 'Sent to admin'); R(); },
-  unsend(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || r.approved) return; r.sent = false; if (r.end === 'ok' && !r.endAuto) r.end = null; touch(r); R(); },
-  endorse(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || r.markerId !== S.me || !E.complete(r) || E.differs(r).length) return; r.end = 'ok'; r.endAuto = false; r.endAt = new Date().toISOString(); r.endNote = ''; if (!r.sent) { r.sent = true; r.sentAt = r.endAt; } touch(r); toast(r.approved ? 'Endorsed and approved' : 'Endorsed'); R(); },
+  jump(d) { clearTimeout(advT); S.play.pick = null; const r = curRound(), rg = E.RANGE[r.kind], h = +d.h; if (h < rg[0] || h >= rg[1]) return; S.play.hole = h; S.play.mode = 'hole'; R(); },
+  pick(d) { const r = curRound(), pl = S.play, asM = pl.who !== S.me, v = +d.v; if (!r || r.approved || (!asM && r.sent) || (asM ? r.mk : r.gross)[pl.hole] != null) return; if (v < -1 || v === 0 || v > 30) return; pl.pick = v; if (navigator.vibrate) navigator.vibrate(10); R(true); },
+  holeOk() { const r = curRound(), pl = S.play, asM = pl.who !== S.me, i = pl.hole, v = pl.pick; if (!r || v == null || r.approved || (!asM && r.sent)) return; const arr = asM ? r.mk : r.gross; if (arr[i] != null) return; // a confirmed hole stays as it is
+    arr[i] = v; (asM ? r.mkTimes : r.times)[i] = new Date().toISOString(); if (!asM) locNow(r); pl.pick = null; touch(r); if (navigator.vibrate) navigator.vibrate(20);
+    const rg = E.RANGE[r.kind]; let nx = -1; for (let k = i + 1; k < rg[1]; k++) if (arr[k] == null) { nx = k; break; } if (nx < 0) for (let k = rg[0]; k < i; k++) if (arr[k] == null) { nx = k; break; }
+    if (nx >= 0) pl.hole = nx; else pl.mode = 'card'; R(); },
+  aedit(d) { const r = DB.rounds.find(x => x.id === S.view); if (!S.ao || !r || r.approved) return; S.aedit = { id: r.id, h: +d.h }; R(true); }, aeditX() { S.aedit = null; R(true); },
+  ascore(d) { const e = S.aedit, r = e && DB.rounds.find(x => x.id === e.id), v = +d.v; if (!S.ao || !r || r.approved || v < -1 || v === 0 || v > 30) return; const from = r.gross[e.h]; if (from === v && (r.mk[e.h] == null || r.mk[e.h] === v)) return;
+    r.gross[e.h] = v; if (r.mk[e.h] != null) r.mk[e.h] = v; (r.edits = r.edits || []).push({ h: e.h, from: from == null ? null : from, to: v, at: new Date().toISOString() }); if (r.edits.length > 40) r.edits.shift(); save(); toast('Hole ' + (e.h + 1) + ' changed'); R(true); },
+  send(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || !E.complete(r)) return; r.sent = true; r.sentAt = new Date().toISOString(); touch(r); toast(r.approved ? 'Submitted and approved' : r.markerId ? 'Submitted to ' + nm(r.markerId) : 'Submitted to admin'); clearTimeout(advT); S.tab = 'home'; S.view = null; R(); },
+  endorse(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || r.markerId !== S.me || !E.complete(r) || E.differs(r).length) return; r.end = 'ok'; r.endAuto = false; r.endAt = new Date().toISOString(); r.endNote = ''; if (!r.sent) { r.sent = true; r.sentAt = r.endAt; } touch(r); toast(r.approved ? 'Endorsed and approved' : 'Endorsed'); clearTimeout(advT); S.tab = 'home'; S.view = null; R(); },
   dispute(d) { S.dispute = d.id; R(); setTimeout(() => { const e = $('#dsN'); if (e) e.focus(); }, 50); }, nodispute() { S.dispute = null; R(); },
-  disputeSend(d) { const r = DB.rounds.find(x => x.id === d.id), n = val('dsN'); if (!n) return msg('dsE', 'Give a reason.'); r.end = 'disputed'; r.endAuto = false; r.endNote = n.slice(0, 200); r.sent = false; S.dispute = null; touch(r); toast('Dispute sent'); S.tab = 'home'; R(); },
-  view(d) { S.view = d.id; R(); }, closeview() { S.view = null; R(); },
-  async pin() { const a = val('cp0'), b = val('cp1'); if (CRED.pin !== a) return msg('cpE', 'Wrong current PIN.'); if (!/^\d{4}$/.test(b)) return msg('cpE', 'New PIN: 4 digits.'); NET.newPin = b; msg('cpE', 'Saving\u2026'); const o = await sync(); if (NET.newPin) { NET.newPin = null; return msg('cpE', o === 'offline' ? 'No connection.' : 'Not saved. Try again.'); } toast('PIN changed'); R(true); },
-  admin() { S.tab = 'admin'; R(); }, adLogin() { if (val('adP') !== DB.settings.adminPin) return msg('adE', 'Wrong PIN.'); S.adm = true; R(); }, adOut() { if (S.ao) return A.logout(); S.adm = false; S.tab = 'me'; S.edit = null; R(); }, at(d) { S.at = d.t; S.edit = null; R(); },
+  disputeSend(d) { const r = DB.rounds.find(x => x.id === d.id), n = val('dsN'); if (!n) return msg('dsE', 'Give a reason.'); r.end = 'disputed'; r.endAuto = false; r.endNote = n.slice(0, 200); S.dispute = null; touch(r); toast('Dispute sent'); S.tab = 'home'; R(); },
+  view(d) { S.aedit = null; S.view = d.id; R(); }, closeview() { S.view = null; R(); },
+  async pin() { const a = val('cp0'), b = val('cp1'); if (!/^\d{4}$/.test(a)) return msg('cpE', 'Enter current PIN.'); if (!/^\d{4}$/.test(b)) return msg('cpE', 'New PIN: 4 digits.'); if (S.wait) return; S.wait = true; NET.newPin = b; NET.pinOld = a; msg('cpE', 'Saving\u2026'); const o = await sync(); S.wait = false;
+    if (o !== 'ok') return msg('cpE', o === 'offline' ? offMsg() : 'Not saved. Try again.'); if (NET.pinErr) return msg('cpE', NET.pinErr === 'wrong' ? 'Wrong current PIN.' : NET.pinErr === 'locked' ? 'Too many wrong tries. Wait 10 minutes.' : 'New PIN: 4 digits.'); toast('PIN changed'); R(true); },
+  adOut() { if (S.ao) return A.logout(); S.adm = false; S.tab = 'me'; S.edit = null; R(); }, at(d) { S.at = d.t; S.edit = null; S.stats = null; R(); },
   ap(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || !E.complete(r)) return; r.approved = true; r.sent = true; r.autoApproved = false; r.approvedAt = new Date().toISOString(); save(); toast('Approved'); R(true); },
   apAll() { let n = 0; DB.rounds.forEach(r => { if (!r.approved && r.sent && E.complete(r) && !E.checks(r, course(r.courseId)).length && (!r.matchId || !E.cleanReason(DB, r))) { r.approved = true; r.approvedAt = new Date().toISOString(); n++; } }); save(); toast(n + ' cards approved'); R(true); },
-  ret(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r) return; r.approved = false; r.autoApproved = false; r.sent = false; if (r.end === 'ok' && !r.endAuto) r.end = null; r.heldByAdmin = true; save(); toast('Returned to ' + nm(r.playerId)); R(true); },
+  ret(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r) return; r.approved = false; r.autoApproved = false; save(); toast('Reopened'); R(true); }, // stays with the admin, who can now change holes
   delR(d) { if (!confirm('Delete this card?')) return; DB.rounds = DB.rounds.filter(x => x.id !== d.id); delete DB.snap[d.id]; (DB.dels = DB.dels || []).push(d.id); save(); R(true); },
   mNew() { S.edit = { id: '', name: '', date: TODAY(), markers: {} }; R(); }, mEdit(d) { S.edit = JSON.parse(JSON.stringify(DB.matches.find(m => m.id === d.id))); R(); }, mCancel() { S.edit = null; R(); },
   mRead() { const e = S.edit; e.name = val('mN'); e.date = val('mD'); document.querySelectorAll('[data-mk]').forEach(s => { e.markers[s.dataset.mk] = s.value; }); },
-  pair() { A.mRead(); const a = DB.players.filter(p => p.active).map(p => p.id), e = S.edit; e.markers = {}; for (let i = 0; i + 1 < a.length; i += 2) { e.markers[a[i]] = a[i + 1]; e.markers[a[i + 1]] = a[i]; } if (a.length % 2 && a.length > 2) { const n = a.length; e.markers[a[n - 1]] = a[n - 3]; e.markers[a[n - 2]] = a[n - 1]; } R(true); },
-  mSave() { A.mRead(); const e = S.edit; if (!e.name) return msg('mE', 'Name required.'); if (!/^\d{4}-\d\d-\d\d$/.test(e.date)) return msg('mE', 'Date required.'); if (DB.matches.some(m => m.date === e.date && m.id !== e.id)) return msg('mE', 'Date already has a tournament.');
+  pair() { A.mRead(); const a = DB.players.filter(p => p.active).sort(byName).map(p => p.id), e = S.edit; e.markers = {}; for (let i = 0; i + 1 < a.length; i += 2) { e.markers[a[i]] = a[i + 1]; e.markers[a[i + 1]] = a[i]; } if (a.length % 2 && a.length > 2) { const n = a.length; e.markers[a[n - 1]] = a[n - 3]; e.markers[a[n - 2]] = a[n - 1]; } R(true); },
+  mSave() { A.mRead(); const e = S.edit, was = e.id && DB.matches.find(m => m.id === e.id), oldDate = was ? was.date : null; if (!e.name) return msg('mE', 'Name required.'); if (!/^\d{4}-\d\d-\d\d$/.test(e.date)) return msg('mE', 'Date required.'); if (DB.matches.some(m => m.date === e.date && m.id !== e.id)) return msg('mE', 'Date already has a tournament.');
     if (!e.id) { e.id = 't' + uid(); e.courseId = course().id; DB.matches.push(e); } else Object.assign(DB.matches.find(m => m.id === e.id), e);
+    if (oldDate && oldDate !== e.date) freeCards(e.id, oldDate);
     DB.rounds.forEach(r => { if (r.date !== e.date || r.approved) return; r.matchId = e.id; const mk = e.markers[r.playerId] || null; if (mk !== r.markerId) { r.markerId = mk; r.mk = blank(); r.mkTimes = blank(); r.end = null; E.settle(DB, r, new Date().toISOString()); } }); S.edit = null; save(); toast('Tournament saved'); R(); },
-  mDel(d) { if (!confirm('Delete tournament? Cards stay.')) return; DB.matches = DB.matches.filter(m => m.id !== d.id); save(); R(); },
+  mDel(d) { if (!confirm('Delete tournament? Cards stay.')) return; freeCards(d.id); DB.matches = DB.matches.filter(m => m.id !== d.id); save(); R(); },
   pEdit(d) { S.edit = Object.assign({}, P(d.id)); R(); }, pCancel() { S.edit = null; R(); },
-  pSave() { const n = val('pN'), pin = val('pP'), f = val('pF'), id = S.edit && S.edit.id; if (!n) return msg('pE', 'Name required.'); if (!/^\d{4}$/.test(pin)) return msg('pE', 'PIN: 4 digits.'); if (f !== '' && (isNaN(+f) || +f < -5 || +f > 54)) return msg('pE', 'Fixed handicap: up to 54, or blank.');
-    if (id) Object.assign(P(id), { name: n, pin, fixed: f }); else DB.players.push({ id: 'p' + uid(), name: n, pin, fixed: f, active: true }); S.edit = null; save(); toast('Saved'); R(); },
+  pSave() { const n = val('pN'), pin = val('pP'), f = val('pF'), fx = val('pM') === 'fixed', id = S.edit && S.edit.id; if (!n) return msg('pE', 'Name required.'); if (id ? (pin !== '' && !/^\d{4}$/.test(pin)) : !/^\d{4}$/.test(pin)) return msg('pE', 'PIN: 4 digits.'); if (f !== '' && (isNaN(+f) || +f < -5 || +f > 54)) return msg('pE', 'Handicap: up to 54, or blank.');
+    if (DB.players.some(x => x.id !== id && !x.pending && x.active && x.name.trim().toLowerCase() === n.toLowerCase())) return msg('pE', 'Name already in use.');
+    const o = { name: n, fixed: fx ? f : '', start: fx ? '' : f }; if (pin) o.pin = pin;
+    if (id) Object.assign(P(id), o); else DB.players.push(Object.assign({ id: 'p' + uid(), active: true }, o)); S.edit = null; save(); toast('Saved'); R(); },
   pTog(d) { const p = P(d.id); p.active = !p.active; save(); R(true); },
   cHere() { if (!navigator.geolocation) return msg('cE', 'No location on this device.'); navigator.geolocation.getCurrentPosition(p => { $('#cLa').value = p.coords.latitude.toFixed(5); $('#cLo').value = p.coords.longitude.toFixed(5); }, () => msg('cE', 'Location off.')); },
   cSave() { const c = course(), hs = []; for (let i = 0; i < 18; i++) { const g = k => +(($(`[data-h="${k}${i}"]`) || {}).value); hs.push({ d: g('d'), par: g('p'), si: g('s') }); }
     if (hs.some(h => !(h.d > 0 && h.d < 800) || [3, 4, 5, 6].indexOf(h.par) < 0)) return msg('cE', 'Each hole: yards and par 3 to 6.'); if (hs.map(h => h.si).sort((a, b) => a - b).join() !== Array.from({ length: 18 }, (_, i) => i + 1).join()) return msg('cE', 'Stroke index: 1 to 18, once each.');
     const la = val('cLa'), lo = val('cLo'); if ((la === '') !== (lo === '') || (la !== '' && (isNaN(+la) || isNaN(+lo)))) return msg('cE', 'Give both latitude and longitude, or neither.'); c.name = val('cN') || c.name; c.holes = hs; c.lat = la; c.lng = lo; save(); toast('Course saved'); R(true); },
   setAuto() { DB.settings.auto = !DB.settings.auto; save(); R(true); }, setH(d) { DB.settings.hcp = d.t; save(); R(true); },
-  async setPin() { const n = val('apN'); if (!/^\d{4,8}$/.test(n)) return msg('apE', '4 to 8 digits.'); NET.newAdminPin = n; msg('apE', 'Saving\u2026'); const o = await sync(); if (NET.newAdminPin) { NET.newAdminPin = null; return msg('apE', o === 'offline' ? 'No connection.' : 'Not saved. Try again.'); } toast('Admin PIN changed'); R(true); },
-  csv() { const q = s => '"' + String(s).replace(/"/g, '""') + '"', L = [['Date', 'Player', 'Round', 'Handicap', 'Gross', 'Net', 'Points', 'Marker', 'Status'].concat(Array.from({ length: 18 }, (_, i) => 'H' + (i + 1))).join(',')];
+  async setPin() { const n = val('apN'), again = val('apN2'); if (!/^\d{6,8}$/.test(n) || /^(\d)\1+$/.test(n)) return msg('apE', '6 to 8 digits, not all the same.'); if (n !== again) return msg('apE', 'The two entries differ.'); if (S.wait) return; S.wait = true; NET.newAdminPin = n; msg('apE', 'Saving\u2026'); const o = await sync(); S.wait = false;
+    if (o !== 'ok') return msg('apE', o === 'offline' ? offMsg() : 'Not saved. Try again.'); if (NET.pinErr) return msg('apE', '6 to 8 digits, not all the same.'); toast('Admin PIN set'); R(); },
+  async archive() { if (!confirm('Move approved cards from before this year to the Archive tab? Each player\'s last 20 stay.')) return; if (S.wait) return; S.wait = true; NET.archive = true; NET.archived = null; msg('arE', 'Working\u2026'); const o = await sync(); S.wait = false; NET.archive = false;
+    if (o !== 'ok') return msg('arE', o === 'offline' ? offMsg() : 'Not done. Try again.'); toast(NET.archived == null ? 'Not available yet' : NET.archived ? NET.archived + ' cards archived' : 'Nothing to archive'); R(true); },
+  big() { let on = false; try { on = localStorage.getItem('gt_big') !== '1'; localStorage.setItem('gt_big', on ? '1' : '0'); } catch (e) { } document.documentElement.classList.toggle('big', on); R(true); },
+  csv() { const q = s => { s = String(s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }, L = [['Date', 'Player', 'Round', 'Handicap', 'Gross', 'Net', 'Points', 'Marker', 'Status'].concat(Array.from({ length: 18 }, (_, i) => 'H' + (i + 1))).join(',')];
     DB.rounds.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(r => { const T = E.calcRound(r).T, g = E.eff(r); L.push([r.date, q(nm(r.playerId)), KIND[r.kind], r.ph, T.g, T.n, T.p, q(r.markerId ? nm(r.markerId) : ''), q(status(r)[1])].concat(g.map(x => x == null ? '' : x === -1 ? 0 : x)).join(',')); }); dl('GunnersTee_cards.csv', L.join('\n'), 'text/csv'); },
   backup() { dl('GunnersTee_backup_' + TODAY() + '.json', JSON.stringify(DB), 'application/json'); }
 };
 function dl(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const f = A[b.dataset.a]; if (f) f(b.dataset, b); });
-document.addEventListener('input', e => { const t = e.target, k = t.dataset && t.dataset.i; if (k === 'pin') { const ad = val('lgN') === 'admin'; t.value = t.value.replace(/\D/g, '').slice(0, ad ? 8 : 4); if (!ad && t.value.length === 4 && val('lgN')) A.login(); } if (k === 'drive') { t.value = t.value.replace(/\D/g, '').slice(0, 3); const r = curRound(); if (r && !r.sent && !r.approved && S.play.who === S.me) { r.drives[S.play.hole] = t.value ? +t.value : null; save(); } } });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lgP') A.login(); if (e.key === 'Enter' && e.target.id === 'adP') A.adLogin(); });
-load(); R(); if (CRED) sync(); else names();
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.i === 'h2h') { S.h2h = t.value; t.blur(); R(true); } });
+document.addEventListener('input', e => { const t = e.target, k = t.dataset && t.dataset.i; if (k === 'pin') { const ad = (S.lg || {}).who === 'admin'; t.value = t.value.replace(/\D/g, '').slice(0, ad ? 8 : 4); msg('lgE', ''); }
+  if (k === 'lgq') findNames(t.value); if (k === 'drive') { t.value = t.value.replace(/\D/g, '').slice(0, 3); const r = curRound(); if (r && !r.sent && !r.approved && S.play.who === S.me) { r.drives[S.play.hole] = t.value ? +t.value : null; store(); later(1500); } } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'lgP') A.login(); });
+load(); R(); if (CRED) sync();
+try { document.documentElement.classList.toggle('big', localStorage.getItem('gt_big') === '1'); } catch (e) { }
+(function () { // opening animation: once a day, tap to skip
+  const sp = document.getElementById('splash'); if (!sp) return;
+  let seen = false; try { seen = localStorage.getItem('gt_sp') === TODAY(); localStorage.setItem('gt_sp', TODAY()); } catch (e) { }
+  const off = () => { if (sp.parentNode) sp.remove(); };
+  if (seen || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return off();
+  const out = () => { sp.classList.add('out'); setTimeout(off, 340); };
+  sp.addEventListener('click', out); setTimeout(out, 1550);
+})();
 setInterval(() => { if (CRED && !document.hidden) sync(); }, 40000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && CRED) sync(); });
 window.addEventListener('online', () => { if (CRED) sync(); else names(); });
