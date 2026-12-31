@@ -363,6 +363,39 @@ const pending = () => unsent() + (CRED && CRED.who === 'admin' && DB.asnap && DB
 const netLabel = () => { const n = pending(); return NET.off ? (n ? `Offline, ${n} to send` : 'Offline') : n ? 'Sending' : 'Saved'; };
 function later(ms) { clearTimeout(NET.t); NET.t = setTimeout(sync, ms); }
 const LOCALMODE = API === 'local'; // the offline demo carries its own copy of the server rules
+// ---------- usage: totals without names go to Google Analytics; per-player figures go to the club sheet ----------
+const GA_ID = 'G-DH7J503VK4', GA_ON = !LOCALMODE && location.protocol === 'https:';
+window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); }
+if (GA_ON) { try { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(s); gtag('js', new Date()); gtag('config', GA_ID, { send_page_view: false }); } catch (e) { } }
+function track(ev, p) { if (GA_ON) { try { gtag('event', ev, p || {}); } catch (e) { } } } // never carries a name, PIN or score
+let gaScreen = '';
+function screenName() { return !S.me && !S.ao ? (S.lg && S.lg.reg ? 'join request' : 'sign-in') : S.ao ? (S.needPin ? 'admin set PIN' : S.view ? 'admin card' : S.stats ? 'admin player stats' : 'admin ' + (S.at || 'inbox')) : S.view ? 'card' : S.stats ? 'stats' : S.tab; }
+function gaSeen() { const n = screenName(); if (n === gaScreen) return; gaScreen = n; if (CRED) bump(n); track('page_view', { page_title: n, page_location: location.origin + '/' + n.replace(/ /g, '-') }); }
+const USEKEY = 'gt4_use'; let USE = { o: 0, s: 0, off: 0, fs: 0, f: {}, tr: [], force: false }, useOpened = false, useHid = 0, BAT = null, GEO_OK = false;
+try { const u = JSON.parse(localStorage.getItem(USEKEY)); if (u && u.o >= 0 && u.s >= 0) USE = { o: u.o, s: u.s, off: u.off > 0 ? u.off : 0, fs: u.fs > 0 ? u.fs : 0, f: u.f && typeof u.f === 'object' ? u.f : {}, tr: Array.isArray(u.tr) ? u.tr.slice(-150) : [], force: !!u.force }; } catch (e) { }
+const useSave = () => { try { localStorage.setItem(USEKEY, JSON.stringify(USE)); } catch (e) { } };
+function bump(k) { USE.f[k] = (USE.f[k] || 0) + 1; }
+try { navigator.getBattery && navigator.getBattery().then(b => { BAT = b; }).catch(() => { }); } catch (e) { } // Android only; iPhones do not give this
+function geoState() { try { navigator.permissions && navigator.permissions.query({ name: 'geolocation' }).then(p => { GEO_OK = p.state === 'granted'; if (GEO_OK && !S.pos) geo(null, 600000); }).catch(() => { }); } catch (e) { } } // position is read only if the player has already allowed it
+function useOpen() { if (useOpened) return; useOpened = true; USE.o++; useSave(); track('app_open'); geoState(); }
+function device() { const u = navigator.userAgent || '', os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS/.test(u) ? 'Mac' : 'Other', br = /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Edg/.test(u) ? 'Edge' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'browser'; let home = false; try { home = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { } return os + ', ' + br + ', ' + screen.width + 'x' + screen.height + (home ? ', on home screen' : ''); }
+function useBody() {
+  if (!(USE.o > 0 || USE.s >= 300 || USE.force)) return null;
+  const b = { o: USE.o, s: Math.round(USE.s), off: Math.round(USE.off), fs: USE.fs, f: Object.assign({}, USE.f), tr: USE.tr.slice(0, 100), dev: device() };
+  if (S.pos && Date.now() - S.pos.t < 900000) b.loc = { lat: +S.pos.lat.toFixed(5), lng: +S.pos.lng.toFixed(5), acc: Math.round(S.pos.acc || 0) };
+  if (BAT) { b.bat = Math.round(BAT.level * 100); b.chg = !!BAT.charging; }
+  try { const c = navigator.connection; if (c) b.net = c.type && c.type !== 'unknown' ? c.type : (c.effectiveType || ''); } catch (e) { }
+  return b;
+}
+function useDone(b) { USE.o = Math.max(0, USE.o - b.o); USE.s = Math.max(0, USE.s - b.s); USE.off = Math.max(0, USE.off - b.off); USE.fs = Math.max(0, USE.fs - b.fs); Object.keys(b.f).forEach(k => { const v = (USE.f[k] || 0) - b.f[k]; if (v > 0) USE.f[k] = v; else delete USE.f[k]; }); USE.tr.splice(0, b.tr.length); USE.force = false; useSave(); }
+let useTick = 0;
+setInterval(() => { if (CRED && !document.hidden) { USE.s += 5; if (NET.off || navigator.onLine === false) USE.off += 5; if (++useTick % 6 === 0) useSave(); } }, 5000);
+function trailPoint() { // during a round in play, with the app in front: where the phone is, about every two minutes
+  if (!CRED || !S.me || document.hidden || !(GEO_OK || S.pos)) return; const r = roundOn(S.me, TODAY()); if (!r || r.sent) return;
+  geo(p => { USE.tr.push({ t: Date.now(), lat: +p.lat.toFixed(5), lng: +p.lng.toFixed(5), acc: Math.round(p.acc || 0) }); if (USE.tr.length > 150) USE.tr.splice(0, USE.tr.length - 150); useSave(); }, 0);
+}
+setInterval(trailPoint, 120000);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { useHid = Date.now(); useSave(); } else if (CRED && useHid && Date.now() - useHid > 1800000) { useOpened = false; useOpen(); } }); // back after half an hour counts as a new opening
 async function call(body) {
   if (LOCALMODE) return LOCAL.post(body);
   const res = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); // fails only when the server cannot be reached at all
@@ -386,6 +419,7 @@ async function sync() {
   if (first) { if (nap) body.admin = { adminPin: nap }; }
   else if (isA && DB.since) { aS = asig(); if (aS !== DB.asnap) body.admin = { players: DB.players, matches: DB.matches, course: DB.courses[0], settings: DB.settings, notices: DB.notices || [], rejected: (DB.rej || []).slice() }; if (nap) body.admin = Object.assign(body.admin || {}, { adminPin: nap }); if (arc) body.admin = Object.assign(body.admin || {}, { archive: true }); }
   if (np && !isA) { body.newPin = np; body.pinOld = NET.pinOld; }
+  const use = first ? null : useBody(); if (use) body.use = use;
   let out = 'ok';
   try {
     const res = await call(body);
@@ -394,11 +428,13 @@ async function sync() {
     else {
       NET.off = false; NET.err = ''; NET.pinErr = res.pinErr || '';
       if (res.tok) { cred.tok = res.tok; delete cred.pin; try { localStorage.setItem(MEKEY, JSON.stringify(cred)); } catch (e) { } }
+      if (use && res.used) useDone(use);
       if (arc) { NET.archive = false; NET.archived = res.archived == null ? null : res.archived; }
       if (isA) S.needPin = !!res.setPin;
       if (!res.same) apply(res, sent, aS, dels, isA);
     }
   } catch (e) { NET.off = true; out = 'offline'; }
+  if (out === 'offline' || out === 'server') USE.fs = Math.min(500, USE.fs + 1);
   if (np) { NET.newPin = null; NET.pinOld = null; } if (nap) NET.newAdminPin = null;
   NET.busy = false; paint();
   if (NET.again || (out === 'ok' && pending())) { NET.again = false; later(800); }
@@ -686,6 +722,7 @@ function vAdmin() {
 
 // ---------- render ----------
 function R(keep) {
+  gaSeen();
   const y = window.scrollY; let h;
   if (S.ao && S.needPin) h = `<div class="hero">${IC.badge.replace(/34/g, '84')}<h1>Gunners Tee</h1><p>AEPDTA golf scores</p></div><div class="sec"><h2>Set the admin PIN</h2><p class="fine" style="margin:0 0 4px">The starting PIN 0000 cannot be kept. Choose 6 to 8 digits.</p><label class="fld"><span>New PIN</span><input class="in pin" id="apN" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><label class="fld"><span>Repeat</span><input class="in pin" id="apN2" type="password" inputmode="numeric" maxlength="8" autocomplete="off"></label><p class="err" id="apE"></p><div style="display:flex;gap:8px"><button class="btn alt" data-a="logout">Back</button><button class="btn pri grow" data-a="setPin">Set PIN</button></div></div>`;
   else if (S.ao) { const r = S.view && DB.rounds.find(x => x.id === S.view); h = r ? vCard(r, true) : (S.view = null, S.stats && P(S.stats) ? vStats(S.stats) : vAdmin()); }
@@ -762,6 +799,7 @@ const A = {
     const out = await sync(); S.wait = false;
     if (out !== 'ok') { CRED = null; if (!keepData) { DB = fresh(); DB.names = names0; } return msg('lgE', out === 'auth' ? 'Wrong PIN.' : out === 'locked' ? 'Too many wrong tries. Wait 10 minutes.' : out === 'offline' ? offMsg() : 'Server error. Tell the admin.' + (NET.err ? ' (' + NET.err + ')' : '')); }
     DB.owner = who; store(); try { localStorage.setItem(MEKEY, JSON.stringify(CRED)); } catch (e) { }
+    track('login', { method: who === 'admin' ? 'admin' : 'player' }); useOpen(); later(1500);
     S.view = null; S.edit = null; S.play = null; S.lg = null;
     if (who === 'admin') { S.ao = true; S.adm = true; S.me = null; S.tab = 'admin'; S.at = 'inbox'; } else { S.me = who; S.tab = 'home'; }
     R();
@@ -769,7 +807,7 @@ const A = {
   logout(force) { if (force !== true && pending() && !confirm(pending() + ' change(s) not sent yet. Sign out and lose them?')) return; CRED = null; const keep = DB.names; DB = fresh(); DB.names = keep; store(); S.me = null; S.adm = false; S.ao = false; S.edit = null; S.play = null; S.view = null; S.stats = null; S.lg = null; S.needPin = false; NET.newPin = NET.newAdminPin = NET.pinOld = null; NET.archive = false; try { localStorage.removeItem(MEKEY); } catch (e) { } R(); },
   retry() { names(); },
   async syncNow() { if (!CRED) return; toast('Checking\u2026'); let o = await sync(); if (o === 'busy') { await new Promise(r => setTimeout(r, 1500)); o = NET.off ? 'offline' : 'ok'; } const n = pending(); toast(o === 'offline' ? offMsg() : o !== 'ok' ? 'Server error. Tell the admin.' : n ? n + ' still to send' : 'All saved'); if (!typing()) R(true); },
-  async share(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r) return; shareX(); toast('Making the card\u2026');
+  async share(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r) return; track('share_card'); bump('share card'); shareX(); toast('Making the card\u2026');
     let blob = null; try { blob = await stickerBlob(r); } catch (e) { }
     const text = shareText(r); if (!blob) return copyText(text);
     const name = 'GunnersTee_' + nm(r.playerId).replace(/[^A-Za-z0-9]+/g, '_') + '_' + r.date + '.png', url = URL.createObjectURL(blob); let file = null; try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { }
@@ -797,7 +835,7 @@ const A = {
   tb(d) { S.tb = d.t; S.tm = TODAY().slice(0, 7); R(); },
   tm(d) { const [y, m] = S.tm.split('-').map(Number), x = new Date(y, m - 1 + (+d.n), 1); S.tm = ymd(x).slice(0, 7); R(true); },
   cal(d) { const [y, m] = S.cal.split('-').map(Number), x = new Date(y, m - 1 + (+d.n), 1); S.cal = ymd(x).slice(0, 7); R(true); }, day(d) { S.day = d.d; R(true); },
-  start(d) { const t = TODAY(), m = matchOn(t); if (roundOn(S.me, t)) return R(); newRound(S.me, { date: t, kind: m ? '18' : d.k, matchId: m ? m.id : null, markerId: m ? m.markers[S.me] || null : null, courseId: m ? m.courseId : null }); save(); geo(); S.play = { who: S.me, hole: null, mode: 'hole', date: t }; R(); },
+  start(d) { const t = TODAY(), m = matchOn(t); if (roundOn(S.me, t)) return R(); track('round_start', { round_type: m ? 'tournament' : d.k === '18' ? '18 holes' : 'nine holes' }); newRound(S.me, { date: t, kind: m ? '18' : d.k, matchId: m ? m.id : null, markerId: m ? m.markers[S.me] || null : null, courseId: m ? m.courseId : null }); save(); geo(); S.play = { who: S.me, hole: null, mode: 'hole', date: t }; R(); },
   who(d) { clearTimeout(advT); S.play = { who: d.id, hole: S.play && S.play.mode === 'hole' ? S.play.hole : null, mode: 'hole', date: (S.play && S.play.date) || TODAY() }; const r = curRound(); if (r && S.play.hole != null) { const rg = E.RANGE[r.kind]; if (S.play.hole < rg[0] || S.play.hole >= rg[1]) S.play.hole = null; } if (!r && d.id === S.me) S.play.hole = null; R(); },
   mark(d) { S.tab = 'play'; S.play = { who: d.id, hole: null, mode: 'hole', date: d.d || TODAY() }; const r = roundOn(d.id, S.play.date); if (r && (r.sent || E.complete(r))) S.play.mode = 'card'; R(); },
   mycard(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r) return; S.tab = 'play'; S.play = { who: S.me, hole: null, mode: 'card', date: r.date }; R(); },
@@ -811,7 +849,7 @@ const A = {
   aedit(d) { const r = DB.rounds.find(x => x.id === S.view); if (!S.ao || !r || r.approved) return; S.aedit = { id: r.id, h: +d.h }; R(true); }, aeditX() { S.aedit = null; R(true); },
   ascore(d) { const e = S.aedit, r = e && DB.rounds.find(x => x.id === e.id), v = +d.v; if (!S.ao || !r || r.approved || v < -1 || v === 0 || v > 30) return; const from = r.gross[e.h]; if (from === v && (r.mk[e.h] == null || r.mk[e.h] === v)) return;
     r.gross[e.h] = v; if (r.mk[e.h] != null) r.mk[e.h] = v; (r.edits = r.edits || []).push({ h: e.h, from: from == null ? null : from, to: v, at: new Date().toISOString() }); if (r.edits.length > 40) r.edits.shift(); save(); toast('Hole ' + (e.h + 1) + ' changed'); R(true); },
-  send(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || !E.complete(r)) return; r.sent = true; r.sentAt = new Date().toISOString(); touch(r); toast(r.approved ? 'Submitted and approved' : r.markerId ? 'Submitted to ' + nm(r.markerId) : 'Submitted to admin'); clearTimeout(advT); S.tab = 'home'; S.view = null; R(); },
+  send(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || !E.complete(r)) return; USE.force = true; track('card_submit', { round_type: r.matchId ? 'tournament' : r.kind === '18' ? '18 holes' : 'nine holes' }); r.sent = true; r.sentAt = new Date().toISOString(); touch(r); toast(r.approved ? 'Submitted and approved' : r.markerId ? 'Submitted to ' + nm(r.markerId) : 'Submitted to admin'); clearTimeout(advT); S.tab = 'home'; S.view = null; R(); },
   endorse(d) { const r = DB.rounds.find(x => x.id === d.id); if (!r || r.markerId !== S.me || !E.complete(r) || E.differs(r).length) return; r.end = 'ok'; r.endAuto = false; r.endAt = new Date().toISOString(); r.endNote = ''; if (!r.sent) { r.sent = true; r.sentAt = r.endAt; } touch(r); toast(r.approved ? 'Endorsed and approved' : 'Endorsed'); clearTimeout(advT); S.tab = 'home'; S.view = null; R(); },
   dispute(d) { S.dispute = d.id; R(); setTimeout(() => { const e = $('#dsN'); if (e) e.focus(); }, 50); }, nodispute() { S.dispute = null; R(); },
   disputeSend(d) { const r = DB.rounds.find(x => x.id === d.id), n = val('dsN'); if (!n) return msg('dsE', 'Give a reason.'); r.end = 'disputed'; r.endAuto = false; r.endNote = n.slice(0, 200); S.dispute = null; touch(r); toast('Dispute sent'); S.tab = 'home'; R(); },
@@ -868,6 +906,7 @@ try { document.documentElement.classList.toggle('big', localStorage.getItem('gt_
   const out = () => { sp.classList.add('out'); setTimeout(off, 340); };
   sp.addEventListener('click', out); setTimeout(out, 1550);
 })();
+if (CRED) useOpen();
 setInterval(() => { if (CRED && !document.hidden) sync(); }, 40000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && CRED) sync(); });
 window.addEventListener('online', () => { if (CRED) sync(); else names(); });
